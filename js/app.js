@@ -778,8 +778,12 @@
 
       // --- 詳細カード ---
       document.getElementById('act-close-genealogy').addEventListener('click', () => this._closeCard());
-      document.getElementById('act-expand-genealogy').addEventListener('click', () => {
-        this.genCard.classList.toggle('is-expanded');
+      const expandCardBtn = document.getElementById('act-expand-genealogy');
+      expandCardBtn.addEventListener('click', () => {
+        const expanded = this.genCard.classList.toggle('is-sheet-expanded');
+        expandCardBtn.classList.toggle('is-active', expanded);
+        expandCardBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        expandCardBtn.title = expanded ? 'パネルを元の大きさに戻す' : 'パネルを拡大';
       });
 
       // --- データモーダル ---
@@ -1657,7 +1661,7 @@
 
       // 7. 沿革（原文）
       if (p.intro) {
-        html += `<div class="section-subhead"><span>州府沿革（原典）</span></div><div style="font-size:12px;line-height:1.7;max-height:190px;overflow-y:auto;white-space:pre-wrap;background:rgba(255,255,255,0.55);border:1px solid rgba(43,38,34,0.1);border-radius:8px;padding:8px 10px;">${escHtml(p.intro)}</div>`;
+        html += `<div class="section-subhead"><span>州府沿革（原典）</span></div><div style="font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(255,255,255,0.55);border:1px solid rgba(43,38,34,0.1);border-radius:8px;padding:8px 10px;">${escHtml(p.intro)}</div>`;
       }
 
       return html;

@@ -1360,9 +1360,37 @@ h2 {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   touch-action: pan-y;
+  padding-right: 2px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 106, 88, 0.55) rgba(43, 38, 34, 0.06);
+}
+
+/* 詳細カード内の要素を縦flexで潰さない（長文の州府沿革・八到が最終行までスクロール可能になる） */
+.genealogy-body > * {
+  flex-shrink: 0;
+}
+
+.genealogy-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.genealogy-body::-webkit-scrollbar-track {
+  background: rgba(43, 38, 34, 0.06);
+  border-radius: 999px;
+}
+
+.genealogy-body::-webkit-scrollbar-thumb {
+  background: rgba(122, 106, 88, 0.55);
+  border-radius: 999px;
+}
+
+.genealogy-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 106, 88, 0.8);
 }
 
 .genealogy-body .genealogy-list {
