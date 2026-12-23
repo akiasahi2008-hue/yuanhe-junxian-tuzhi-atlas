@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元和郡県図志 · 唐・元和八年天下輿図（十道・節度使觀察使・唐宋比較GIS）</title>
+  <meta name="description" content="唐・李吉甫撰『元和郡県図志』現存三十四巻を固有表現抽出・空間構造化した歴史地理情報システム。唐十道・四十三鎮（節度使／觀察使）・二百五十七州府・一千二百八十八県・二千七百五十七山川古跡・千六百八到里程を地図化し、北宋『太平寰宇記』の宋初十三道・州府・皇朝戸口・四至八到と重ねて唐宋の政区・戸口・距離変遷を比較する。" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .back-to-portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #8b2500;
+      color: #fff !important;
+      text-decoration: none !important;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(139, 37, 0, 0.25);
+      transition: all 0.15s ease;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+    .back-to-portal-btn:hover {
+      background: #a02c00;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(139, 37, 0, 0.35);
+    }
+
+    /* 『元和郡県図志』専用拡張スタイル */
+    .mode-switch-group {
+      display: inline-flex;
+      background: rgba(43, 38, 34, 0.06);
+      border: 1px solid rgba(43, 38, 34, 0.14);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mode-switch-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .mode-switch-btn.is-active {
+      background: #fff;
+      color: var(--vermilion);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(43, 38, 34, 0.12);
+    }
+    #lm-cat-bar {
+      position: absolute;
+      top: 56px;
+      left: 14px;
+      z-index: 22;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: rgba(251, 248, 241, 0.94);
+      border: 1px solid rgba(181, 69, 47, 0.25);
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: 0 6px 20px rgba(43, 38, 34, 0.12);
+      backdrop-filter: blur(6px);
+      max-width: min(620px, calc(100% - 28px));
+    }
+    .lm-cat-pill {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(43, 38, 34, 0.14);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .lm-cat-pill.is-active {
+      background: var(--vermilion);
+      color: #fff;
+      border-color: var(--vermilion);
+      font-weight: 600;
+    }
+    #compare-bar {
+      position: absolute;
+      top: 12px;
+      left: 274px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(251, 248, 241, 0.95);
+      border: 1px solid rgba(181, 69, 47, 0.3);
+      border-radius: 999px;
+      padding: 3px 6px 3px 11px;
+      box-shadow: 0 4px 14px rgba(43, 38, 34, 0.12);
+      backdrop-filter: blur(6px);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    #compare-bar .cmp-title {
+      color: var(--vermilion);
+      font-weight: 700;
+      font-family: var(--serif-stack);
+      margin-right: 2px;
+    }
+    .cmp-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cmp-btn:hover { color: var(--text-main); background: rgba(181,69,47,0.08); }
+    .cmp-btn.is-active {
+      background: var(--vermilion);
+      color: #fff;
+      font-weight: 600;
+      border-color: var(--vermilion);
+    }
+    .stat-grid-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(43, 38, 34, 0.11);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .stat-card .stat-lbl { font-size: 11px; color: var(--text-muted); }
+    .stat-card .stat-val { font-size: 15px; font-weight: 700; color: var(--text-main); font-family: var(--serif-stack); margin-top: 2px; }
+    .stat-card .stat-sub { font-size: 10.5px; color: var(--vermilion); }
+    .hh-bar-wrap {
+      margin: 8px 0;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(43, 38, 34, 0.12);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .hh-bar-track {
+      height: 8px;
+      border-radius: 4px;
+      background: #e2d9c8;
+      overflow: hidden;
+      display: flex;
+      margin: 5px 0;
+    }
+    .hh-bar-zhu { background: #b5452f; height: 100%; }
+    .hh-bar-ke { background: #d98a3c; height: 100%; }
+    .hh-bar-yuanhe { background: #2e5f85; height: 100%; }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    .info-tag {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(181, 69, 47, 0.09);
+      color: #7a2e1d;
+      border: 1px solid rgba(181, 69, 47, 0.2);
+      cursor: pointer;
+    }
+    .info-tag:hover { background: rgba(181, 69, 47, 0.18); }
+    .info-tag.county-tag { background: rgba(46, 95, 133, 0.1); color: #1f496b; border-color: rgba(46, 95, 133, 0.24); }
+    .info-tag.cit-tag { background: rgba(92, 107, 69, 0.12); color: #3a4726; border-color: rgba(92, 107, 69, 0.25); font-size: 10.5px; }
+    .pref-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(43, 38, 34, 0.06);
+      transition: background 0.12s;
+    }
+    .pref-list-item:hover { background: rgba(181, 69, 47, 0.08); }
+    .pref-list-item.is-selected { background: rgba(181, 69, 47, 0.15); border-left: 3px solid var(--vermilion); }
+    .sizhi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .sizhi-row:hover { background: rgba(181, 69, 47, 0.08); }
+    #atlas-svg .inv-scale { transform: scale(var(--inv-k, 1)); transform-origin: 0px 0px; }
+    .dao-dock-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px 6px;
+      scrollbar-width: thin;
+      flex: 1;
+    }
+    .dao-pill-btn {
+      border: 1px solid rgba(43, 38, 34, 0.16);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
+      font-family: var(--serif-stack);
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .dao-pill-btn:hover { background: #fff; border-color: var(--vermilion); }
+    .dao-pill-btn.is-active {
+      background: var(--vermilion);
+      color: #fff;
+      border-color: var(--vermilion);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(181, 69, 47, 0.28);
+    }
+    .dao-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    #nav-bar .brand-group { display: flex; align-items: center; min-width: 0; flex-shrink: 1; overflow: hidden; }
+    #nav-bar .brand-group h1 { min-width: 0; overflow: hidden; }
+    #nav-bar .subtitle-mark { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #nav-bar .control-strip { flex-shrink: 0; }
+    #viewport-frame.is-camera-moving #camera-rig { pointer-events: none; }
+    .dao-poly { fill-opacity: 0.16; stroke-width: 1.5; stroke-dasharray: 4 2; vector-effect: non-scaling-stroke; }
+    .dao-poly:hover { fill-opacity: 0.26; }
+    .zhen-poly { fill-opacity: 0.10; stroke: none; }
+    .zhen-hull { fill: none; stroke-width: 1.8; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; }
+    .zhen-label { font-family: var(--calligraphy-stack); font-size: 11.5px; font-weight: 600; paint-order: stroke fill; stroke: #f6f1e6; stroke-width: 2.6px; }
+    .pref-poly { fill-opacity: 0.14; stroke: rgba(65, 52, 42, 0.42); stroke-width: 0.8; vector-effect: non-scaling-stroke; cursor: pointer; }
+    .pref-poly:hover { fill-opacity: 0.36; stroke: #b5452f; stroke-width: 1.6; }
+    .pref-poly.is-selected { fill-opacity: 0.45; stroke: #b5452f; stroke-width: 2.2; }
+    .song-pref-poly { fill-opacity: 0.05; stroke: rgba(46, 95, 133, 0.55); stroke-width: 0.75; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; cursor: pointer; }
+    .song-pref-poly:hover { fill-opacity: 0.24; stroke: #2e5f85; stroke-width: 1.5; }
+    .song-pref-poly.is-selected { fill-opacity: 0.30; stroke: #2e5f85; stroke-width: 2.0; }
+    .song-dao-poly { fill-opacity: 0.07; stroke: #2e5f85; stroke-width: 1.6; stroke-dasharray: 9 5; vector-effect: non-scaling-stroke; }
+    .net-edge { stroke: rgba(143, 75, 50, 0.32); stroke-width: 1.0; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .net-edge-active { stroke: #b5452f; stroke-width: 2.2; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .song-net-edge { stroke: rgba(46, 95, 133, 0.25); stroke-width: 1.0; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .section-subhead {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--vermilion);
+      margin: 12px 0 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(181, 69, 47, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pipeline-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 18, 0.55);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+    .pipeline-modal {
+      background: #fbf8f1;
+      border: 1px solid rgba(181, 69, 47, 0.35);
+      border-radius: 14px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    /* 唐宋比較モード用バブル */
+    .hh-bubble { cursor: pointer; }
+    .hh-bubble:hover circle { filter: brightness(1.08); }
+    /* 元和郡県図志 固有の調整 */
+    #gesture-guide { display: none !important; }
+    #nav-bar .brand-group { flex: 0 0 auto; overflow: visible; }
+    #nav-bar .brand-group h1 { overflow: visible; }
+    #nav-bar .control-strip { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+    .font-scale-widget { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .font-step-btn {
+      border: 1px solid rgba(43, 38, 34, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      line-height: 1.5;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .font-step-btn:hover { border-color: var(--vermilion); color: var(--vermilion); }
+    #inp-font-scale { width: 84px; accent-color: var(--vermilion); cursor: pointer; }
+    .font-scale-pct { font-size: 11px; min-width: 30px; color: var(--text-secondary); }
+    .dynasty-title-row { flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    #dynasty-title { font-size: clamp(20px, 2vw, 27px) !important; line-height: 1.24; }
+    .span-label { font-size: 11.5px; }
+    @media (max-width: 1240px) {
+      #nav-bar { gap: 6px; padding: 8px 10px; }
+      #nav-bar .toolbar-divider { display: none; }
+      #nav-bar .control-strip { gap: 4px; }
+      .mode-switch-btn { padding: 4px 7px; font-size: 11.5px; }
+      #inp-font-scale { width: 56px; }
+      #nav-bar .action-btn { padding: 5px 8px; }
+    }
+    @media (max-width: 1100px) {
+      #compare-bar { left: auto; right: 10px; top: 54px; }
+      #nav-bar .subtitle-mark { display: none; }
+    }
+    @media (max-width: 960px) {
+      .back-to-portal-btn { padding: 4px 8px; margin-right: 2px; }
+      .back-to-portal-btn span { font-size: 0; }
+      .back-to-portal-btn span::before { content: "←"; font-size: 13px; }
+      #inp-font-scale { width: 44px; }
+    }
+    @media (max-width: 760px) {
+      .mode-switch-btn { padding: 4px 6px; font-size: 11px; }
+      #compare-bar { top: 8px; right: 8px; left: auto; }
+      #compare-bar .cmp-title { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="atlas-shell">
+    <header id="nav-bar">
+      <div class="brand-group">
+        <a href="../史書.html" class="back-to-portal-btn" title="中国史書ポータルへ戻る">
+          <span>← 史書ポータル</span>
+        </a>
+        <h1 id="site-heading">
+          <a class="home-link" id="act-home" href="./" title="全体表示にリセット">
+            <span class="seal-mark" id="txt-seal">元和郡県図志</span>
+          </a>
+          <span class="subtitle-mark" id="txt-subtitle">唐・元和八年天下輿図（現存三十四巻）</span>
+        </h1>
+      </div>
+
+      <div class="control-strip" role="toolbar" aria-label="解析モードとレイヤー切替">
+        <div class="mode-switch-group" role="group" aria-label="解析表示モード">
+          <button type="button" class="mode-switch-btn is-active" data-mode="polity" title="唐十道・節度使／觀察使・州府・県の標準歴史輿図モード">輿図政区</button>
+          <button type="button" class="mode-switch-btn" data-mode="compare" title="唐（元和）十道・節度使と北宋（太平寰宇記）初十三道・州府を重ねる唐宋比較モード">唐宋比較</button>
+          <button type="button" class="mode-switch-btn" data-mode="household" title="開元戸・元和戸・宋皇朝戸（主戸・客戸）を比較する戸口バブル">唐宋戸口</button>
+          <button type="button" class="mode-switch-btn" data-mode="network" title="『八到』記載の里程ネットワークと宋『四至八到』を比較">八到里程網</button>
+          <button type="button" class="mode-switch-btn" data-mode="landmarks" title="固有表現抽出で得た山川・故城・陵墓・祠廟マップ">山川古跡</button>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <div class="font-scale-widget" title="地図および解説パネルの文字サイズを調整（50%〜180%）">
+          <button type="button" id="act-font-dec" class="font-step-btn" title="文字を小さく (A-)">A-</button>
+          <input type="range" id="inp-font-scale" min="50" max="180" step="5" value="100" aria-label="文字サイズ調整" />
+          <button type="button" id="act-font-inc" class="font-step-btn font-step-inc" title="文字を大きく (A+)">A+</button>
+          <span id="lbl-font-scale" class="font-scale-pct" title="クリックで100%にリセット">100%</span>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <button id="act-layers-menu" class="action-btn subtle layers-trigger-btn" type="button" aria-expanded="false" aria-controls="layers-popover">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.8L1.5 5.2 8 8.6l6.5-3.4L8 1.8zM1.5 8.2L8 11.6l6.5-3.4M1.5 11.2L8 14.6l6.5-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>レイヤー</span>
+          <span class="caret-mark" aria-hidden="true">▾</span>
+        </button>
+
+        <button id="act-data-modal" class="action-btn subtle" type="button" title="構造化データ・GeoJSON・解析統計・パイプラインを表示">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 13.5h11M8 2v8.5M4.8 7.5L8 10.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>データ</span>
+        </button>
+
+        <a href="https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas" target="_blank" rel="noopener noreferrer" class="action-btn subtle" title="GitHub リポジトリを開く（オープンソース・構造化データ・解析スクリプト）" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+          <svg height="13" width="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div id="layers-popover" class="layers-popover is-hidden" role="dialog" aria-label="地図レイヤー設定">
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading">唐・元和郡県図志レイヤー</div>
+          <div class="layers-pop-grid">
+            <label class="layer-chip"><input type="checkbox" id="chk-daos" checked /><span>唐十道疆域</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-zhen" /><span>節度使・觀察使境 (43鎮)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-prefectures" checked /><span>州府境 (257)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-settlements" checked /><span>州府治所名</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-network" /><span>八到里程網 (1,600)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-counties" /><span>管轄県 (1,288)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-landmarks" /><span>山川古跡 (2,757)</span></label>
+          </div>
+        </div>
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading">北宋・太平寰宇記 比較レイヤー（宋初十三道）</div>
+          <div class="layers-pop-grid">
+            <label class="layer-chip"><input type="checkbox" id="chk-song-daos" /><span>宋初十三道疆域</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-song-prefs" /><span>宋州府境 (389)</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-song-settlements" /><span>宋州府治所名</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-song-network" /><span>宋四至八到網 (1,670)</span></label>
+          </div>
+        </div>
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading">山川・現代参照レイヤー</div>
+          <div class="layers-pop-grid">
+            <label class="layer-chip"><input type="checkbox" id="chk-terrain" checked /><span>山川水系・地形</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-provinces" checked /><span>現代省界</span></label>
+            <label class="layer-chip"><input type="checkbox" id="chk-prov-names" /><span>現代省名</span></label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace-body">
+      <div id="viewport-frame">
+        <div id="svg-stage-wrap">
+          <svg id="atlas-svg" class="terrain-active" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="元和郡県図志 歴史地図">
+            <defs>
+              <linearGradient id="terrain-fade-h" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <linearGradient id="terrain-fade-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <marker id="arrow-vermilion" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b5452f" />
+              </marker>
+            </defs>
+            <rect id="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
+            <g id="camera-rig">
+              <g id="grp-terrain">
+                <image id="terrain-relief-img" href="assets/terrain_relief.webp" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-h)" />
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-v)" />
+              </g>
+              <g id="grp-provinces"></g>
+              <g id="grp-song-daos"></g>
+              <g id="grp-daos"></g>
+              <g id="grp-zhen"></g>
+              <g id="grp-song-prefs"></g>
+              <g id="grp-prefectures"></g>
+              <g id="grp-rivers"></g>
+              <g id="grp-song-network"></g>
+              <g id="grp-network"></g>
+              <g id="grp-households"></g>
+              <g id="grp-prov-names" class="is-hidden"></g>
+              <g id="grp-counties"></g>
+              <g id="grp-landmarks"></g>
+              <g id="grp-settlements"></g>
+              <g id="grp-song-settlements"></g>
+              <g id="grp-active-rays"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div id="map-search-box" role="search" aria-label="州府・節度使・県・山川古跡を検索">
+          <div class="search-input-wrap">
+            <svg class="search-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input id="inp-map-search" type="search" autocomplete="off" placeholder="州府 / 節度使 / 県 / 山川古跡（例: 京兆府, 汴州, 藍田, 終南山）" />
+          </div>
+          <ul id="map-search-results" class="search-results-list is-hidden" role="listbox"></ul>
+        </div>
+
+        <div id="compare-bar" class="is-hidden" role="group" aria-label="唐宋比較表示切替">
+          <span class="cmp-title">唐宋重畳</span>
+          <button type="button" class="cmp-btn is-active" data-cmp="both">重ねる</button>
+          <button type="button" class="cmp-btn" data-cmp="tang">唐のみ</button>
+          <button type="button" class="cmp-btn" data-cmp="song">宋のみ</button>
+        </div>
+
+        <div id="lm-cat-bar" class="is-hidden" role="toolbar" aria-label="山川古跡カテゴリフィルタ">
+          <button type="button" class="lm-cat-pill is-active" data-cat="ALL">すべて (2,757)</button>
+          <button type="button" class="lm-cat-pill" data-cat="山岳">⛰ 山岳</button>
+          <button type="button" class="lm-cat-pill" data-cat="水系">💧 水系</button>
+          <button type="button" class="lm-cat-pill" data-cat="故城">🏯 故城</button>
+          <button type="button" class="lm-cat-pill" data-cat="関津">⛩ 関津</button>
+          <button type="button" class="lm-cat-pill" data-cat="陵墓">🪦 陵墓</button>
+          <button type="button" class="lm-cat-pill" data-cat="祠廟">🛕 祠廟</button>
+          <button type="button" class="lm-cat-pill" data-cat="古跡">📜 古跡</button>
+        </div>
+
+        <div id="map-key" aria-live="polite"></div>
+
+        <div id="canvas-br-dock">
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button id="act-zoom-in" class="canvas-reset-btn" type="button" title="拡大 (ズームイン)" style="padding:5px 10px;font-weight:700;font-size:14px;">＋</button>
+            <button id="act-zoom-out" class="canvas-reset-btn" type="button" title="縮小 (ズームアウト)" style="padding:5px 10px;font-weight:700;font-size:14px;">－</button>
+            <button id="act-reset-camera" class="canvas-reset-btn" type="button" title="全体表示にリセット">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>
+              <span>全体表示</span>
+            </button>
+          </div>
+          <div id="scale-bar-box" aria-hidden="true">
+            <div class="scale-label" id="scale-label-text">500 km (約1,111唐里)</div>
+            <div class="scale-ruler" id="scale-ruler-bar"></div>
+          </div>
+        </div>
+
+        <button id="act-toggle-pane" type="button" title="側欄を折りたたむ / 開く"><span class="tp-arrow" aria-hidden="true">›</span><span class="tp-label">全図</span></button>
+
+        <!-- 州府・節度使・県・山川古跡 詳細ポップアップカード -->
+        <div id="genealogy-card" class="is-hidden" role="dialog" aria-label="元和郡県図志 考証詳細">
+          <div class="genealogy-header">
+            <div class="genealogy-heading-group">
+              <div class="genealogy-tag" id="txt-genealogy-kicker">元和郡県図志 · 州府考証</div>
+              <div id="genealogy-heading" class="genealogy-title"></div>
+            </div>
+            <div class="genealogy-header-actions">
+              <button id="act-expand-genealogy" class="icon-close gen-expand-btn" type="button" title="パネルを拡大/縮小">⤢</button>
+              <button id="act-close-genealogy" class="icon-close" type="button" title="閉じる">
+                <svg class="ico-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="genealogy-sub" class="genealogy-sub"></div>
+          <div id="genealogy-body" class="genealogy-body"></div>
+        </div>
+
+        <div id="hover-tip" class="is-hidden" role="tooltip"></div>
+
+        <div id="gesture-guide">ホイールで拡大縮小（拡大すると管轄1,288県・山川2,757箇所が自動表示） · 州府クリックで『元和郡県図志』原文・八到・戸口と宋『太平寰宇記』比較を表示</div>
+      </div>
+
+      <aside id="chronicle-pane" aria-label="十道・節度使・州府詳細">
+        <button id="polity-backbar" class="polity-backbar is-hidden" type="button">← 全十道総覧へ戻る</button>
+        <div class="dynasty-banner" id="dynasty-banner-bar">
+          <div class="dynasty-title-row">
+            <h2 id="dynasty-title">唐十道・節度使觀察使総覧</h2>
+            <span id="dynasty-span" class="span-label">元和八年（813）・現存三十四巻</span>
+          </div>
+          <div class="seat-row">
+            <span class="seat-tag" id="txt-seat-label">中樞</span>
+            <span id="dynasty-seat">上都京兆府 · 東都河南府 · 十道43鎮</span>
+          </div>
+        </div>
+
+        <p id="dynasty-summary" class="dynasty-desc"></p>
+
+        <div id="dao-stats-container"></div>
+
+        <div class="milestone-section">
+          <h3 id="txt-milestones-heading">収録州府一覧</h3>
+          <div id="prefecture-list-container"></div>
+        </div>
+
+        <div class="disclaimer-box">
+          ※本図は四庫全書本『元和郡県図志』現存34巻（巻19・20・23・24・26・35・36欠、巻18半欠・巻25二頁欠）を底本に、固有表現抽出・大唐六典／唐書地理志・CHGIS・『太平寰宇記』北宋データとの突合により構築した歴史GISです。唐戸口は開元戸・元和戸、宋戸口は太平寰宇記の皇朝戸（主戸・客戸）によります。
+        </div>
+      </aside>
+    </main>
+
+    <footer id="scrubber-dock" aria-label="十道ナビゲーション">
+      <div class="dao-dock-strip" id="dao-dock-list"></div>
+      <div class="year-stepper">
+        <button id="act-vol-prev" class="step-nav-btn" type="button" title="前の道へ">‹</button>
+        <span class="unit-label" id="lbl-active-dao" style="min-width:76px;text-align:center;font-weight:600;">全道総覧</span>
+        <button id="act-vol-next" class="step-nav-btn" type="button" title="次の道へ">›</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- データ・パイプライン成果物モーダル -->
+  <div id="pipeline-modal-wrap" class="pipeline-modal-backdrop is-hidden" role="dialog" aria-label="解析パイプラインとデータ出力">
+    <div class="pipeline-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(43,38,34,0.15);padding-bottom:10px;margin-bottom:12px;">
+        <h2 style="font-family:var(--serif-stack);color:var(--vermilion);font-size:18px;">『元和郡県図志』GIS構築パイプライン ＆ 構造化データ一覧</h2>
+        <button id="act-close-modal" class="icon-close" type="button">✕</button>
+      </div>
+      <div style="font-size:13px;line-height:1.65;color:var(--text-main);">
+        <p style="margin-top:0;">唐・元和八年（813）李吉甫撰『元和郡県図志』の現存34巻をテキスト化し、固有表現抽出（NER）・十道／節度使觀察使／州府／県／八到里程／山川古跡の構造化、北宋『太平寰宇記』との唐宋比較データセットを構築しました。</p>
+
+        <!-- GitHub リポジトリ リンク -->
+        <div style="margin:12px 0 16px;padding:12px 16px;background:rgba(43,38,34,0.05);border:1px solid rgba(181,69,47,0.22);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-weight:700;color:var(--text-main);font-size:13.5px;display:flex;align-items:center;gap:7px;">
+              <svg height="17" width="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              <span>GitHub リポジトリ（オープンソース・全データ・解析スクリプト）</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">
+              現存34巻の翻刻テキスト、GeoJSON、CSV、唐宋比較データ、解析パイプラインの全コードを公開しています。
+            </div>
+          </div>
+          <a href="https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:var(--vermilion);color:#fff;text-decoration:none;font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:7px;box-shadow:0 2px 6px rgba(181,69,47,0.3);white-space:nowrap;transition:all 0.15s ease;">
+            <span>GitHub を開く</span>
+            <span style="font-size:11px;">↗</span>
+          </a>
+        </div>
+
+        <div class="stat-grid-box">
+          <div class="stat-card">
+            <div class="stat-lbl">① 漢文テキスト・NER構造化</div>
+            <div class="stat-val">現存34巻 / 257州府</div>
+            <div class="stat-sub">43鎮（節度使・觀察使等）・1,288県・2,757山川古跡</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">② 八到里程・唐宋比較</div>
+            <div class="stat-val">1,600 里程エッジ</div>
+            <div class="stat-sub">宋側突合 229州府 / 唐里≈0.45km換算・宋里≈0.372km</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:13.5px;color:var(--vermilion);margin:12px 0 6px;">生成済みファイル</h3>
+        <ul style="margin:0;padding-left:18px;font-size:12.5px;">
+          <li><strong>構造化JSON / CSV (<code>data/</code>)</strong>:
+            <a href="data/yuanhe_prefectures.csv" download>yuanhe_prefectures.csv</a> /
+            <a href="data/yuanhe_prefectures.json" download>yuanhe_prefectures.json</a> /
+            <a href="data/yuanhe_distance_network.csv" download>yuanhe_distance_network.csv</a> /
+            <a href="data/yuanhe_counties.csv" download>yuanhe_counties.csv</a> /
+            <a href="data/yuanhe_landmarks.csv" download>yuanhe_landmarks.csv</a> /
+            <a href="data/yuanhe_song_compare.json" download>yuanhe_song_compare.json</a>
+          </li>
+          <li><strong>GeoJSON (<code>geojson/</code>)</strong>:
+            <a href="geojson/dao_regions.geojson" download>dao_regions.geojson</a>（唐十道） /
+            <a href="geojson/zhen_regions.geojson" download>zhen_regions.geojson</a>（節度使・觀察使） /
+            <a href="geojson/prefectures.geojson" download>prefectures.geojson</a> /
+            <a href="geojson/distance_network.geojson" download>distance_network.geojson</a> /
+            <a href="geojson/counties.geojson" download>counties.geojson</a> /
+            <a href="geojson/landmarks.geojson" download>landmarks.geojson</a>
+          </li>
+          <li><strong>宋側比較データ (<code>geojson/</code>)</strong>:
+            <a href="geojson/song_daos.geojson" download>song_daos.geojson</a>（宋初十三道） /
+            <a href="geojson/song_prefectures.geojson" download>song_prefectures.geojson</a>（宋州府389）
+          </li>
+          <li><strong>再現スクリプト (<code>scripts/</code>)</strong>:
+            <a href="scripts/02_parse_and_ner.py" download>02_parse_and_ner.py</a>（原文→構造化JSON）→
+            <a href="scripts/03_build_atlas_data.py" download>03_build_atlas_data.py</a>（地図データ・比較データ生成）
+          </li>
+          <li><strong>GitHub リポジトリ</strong>:
+            <a href="https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas" target="_blank" rel="noopener noreferrer">https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas</a>
+          </li>
+          <li><strong>原典テキスト</strong>: <a href="https://zh.wikisource.org/wiki/元和郡縣圖志" target="_blank" rel="noopener noreferrer">Wikisource『元和郡縣圖志』</a>（四庫全書本）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/china_geo_data.js?v=20261223e"></script>
+  <script src="js/yuanhe_atlas_data.js?v=20261223e"></script>
+  <script src="js/search_norm.js?v=20261223e"></script>
+  <script src="js/app.js?v=20261223e"></script>
+</body>
+</html>
