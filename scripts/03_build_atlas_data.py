@@ -26,6 +26,15 @@ TP_REF = TP_BASE / "data" / "reference_geo.json"
 
 TANG_LI_KM = 0.45  # 唐里→km の概算換算
 
+# 沿革（原典）の現代語訳データ（任意。存在すれば intro_ja としてバンドルに含める）
+INTRO_JA_PATH = DATA / "yuanhe_intro_ja.json"
+INTRO_JA = {"prefectures": {}, "counties": {}}
+if INTRO_JA_PATH.exists():
+    _ja = json.loads(INTRO_JA_PATH.read_text(encoding="utf-8"))
+    INTRO_JA["prefectures"] = _ja.get("prefectures") or {}
+    INTRO_JA["counties"] = _ja.get("counties") or {}
+    print(f"loaded intro_ja: prefectures={len(INTRO_JA['prefectures'])} counties={len(INTRO_JA['counties'])}")
+
 # ------------------------------------------------------------------ 基本ユーティリティ
 def haversine(lon1, lat1, lon2, lat2):
     R = 6371.0088
@@ -425,6 +434,7 @@ for s in states:
         "north_south_li": s.get("north_south_li"),
         "gongfu": s.get("gongfu") or "",
         "intro": (s.get("intro") or "").strip("　 \n，,"),
+        "intro_ja": (INTRO_JA["prefectures"].get(name) or "").strip(),
         "badao": s.get("badao") or [],
         "county_names": s.get("county_names") or [],
         "coord": [round(coord[0], 4), round(coord[1], 4)],
@@ -513,6 +523,7 @@ for i, c in enumerate(counties_raw):
         "direction": c.get("direction") or "",
         "distance_li": c.get("distance_li"),
         "intro": (c.get("intro") or "").strip("　 \n，,"),
+        "intro_ja": (INTRO_JA["counties"].get(f"{c['state']}|{c['name']}") or "").strip(),
         "coord": [round(coord[0], 4), round(coord[1], 4)],
         "coord_source": coord_source,
         "landmark_count": c.get("landmark_count", 0),
@@ -814,7 +825,7 @@ write_csv(DATA / "yuanhe_prefectures.csv", [
     "east_west_li", "north_south_li", "county_names", "coord", "coord_source",
     "song_name", "song_dao", "song_total", "song_zhu", "song_ke", "song_tang"])
 write_csv(DATA / "yuanhe_counties.csv", county_records,
-          ["id", "name", "bare", "prefecture", "zhen", "dao_id", "vol", "rank", "direction", "distance_li", "coord", "coord_source", "landmark_count"])
+          ["id", "name", "bare", "prefecture", "zhen", "dao_id", "vol", "rank", "direction", "distance_li", "intro", "intro_ja", "coord", "coord_source", "landmark_count"])
 write_csv(DATA / "yuanhe_daos.json.csv", [], []) if False else None
 write_csv(DATA / "yuanhe_distance_network.csv", [
     {**{k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in e.items()}}

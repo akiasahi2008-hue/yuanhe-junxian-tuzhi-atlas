@@ -1586,6 +1586,23 @@
       return html;
     }
 
+    _introBlockHtml(title, introZh, introJa, isPref = false) {
+      const zh = (introZh || '').trim();
+      const ja = (introJa || '').trim();
+      const boxCls = isPref ? 'intro-box is-pref' : 'intro-box';
+      if (!zh && !ja) {
+        return `<div class="section-subhead"><span>${escHtml(title)}</span></div><div class="${boxCls}"><span style="color:var(--text-muted);">沿革本文の抽出なし</span></div>`;
+      }
+      const heading = ja ? `${title}（現代語訳）` : `${title}（原典）`;
+      let html = `<div class="section-subhead"><span>${escHtml(heading)}</span></div><div class="${boxCls}">`;
+      html += `<div class="intro-modern">${escHtml(ja || zh)}</div>`;
+      if (ja && zh) {
+        html += `<details class="intro-original"><summary>漢文原文を表示</summary><div class="intro-original-text">${escHtml(zh)}</div></details>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
     _prefDetailHtml(pref) {
       const p = pref;
       const song = p.song;
@@ -1659,9 +1676,9 @@
         html += `<div class="section-subhead"><span>貢賦</span></div><div style="font-size:11.5px;line-height:1.65;background:rgba(255,255,255,0.55);border:1px solid rgba(43,38,34,0.1);border-radius:8px;padding:7px 9px;white-space:pre-wrap;">${escHtml(p.gongfu)}</div>`;
       }
 
-      // 7. 沿革（原文）
-      if (p.intro) {
-        html += `<div class="section-subhead"><span>州府沿革（原典）</span></div><div style="font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(255,255,255,0.55);border:1px solid rgba(43,38,34,0.1);border-radius:8px;padding:8px 10px;">${escHtml(p.intro)}</div>`;
+      // 7. 沿革（現代語訳＋折りたたみ漢文原文）
+      if (p.intro || p.intro_ja) {
+        html += this._introBlockHtml('州府沿革', p.intro, p.intro_ja, true);
       }
 
       return html;
@@ -1715,10 +1732,7 @@
       }
       html += `<button type="button" class="info-tag" data-act="dao" data-dao-id="${escHtml(county.dao_id)}">${escHtml(county.dao)}</button></div>`;
 
-      html += `<div class="section-subhead"><span>県建置沿革（原典）</span></div>`;
-      html += `<div style="font-size:12.5px;line-height:1.75;background:rgba(255,255,255,0.62);padding:9px 11px;border-radius:8px;border-left:3px solid #2e5f85;white-space:pre-wrap;">${
-        county.intro ? escHtml(county.intro) : '<span style="color:var(--text-muted);">沿革本文の抽出なし</span>'
-      }</div>`;
+      html += this._introBlockHtml('県建置沿革', county.intro, county.intro_ja, false);
 
       html += `<div class="section-subhead"><span>${escHtml(county.name)}内の山川・古跡</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">${lms.length}件</span></div>`;
       if (lms.length) {
@@ -2132,7 +2146,7 @@
         if (matches(c.name) || (c.bare && c.bare !== c.name && matches(c.bare))) {
           add(
             `【唐・県】${c.name}（${c.prefecture}・${c.dao}）`,
-            (c.intro || '').slice(0, 56),
+            (c.intro_ja || c.intro || '').slice(0, 56),
             () => this.openCountyDetail(c, true)
           );
         }
