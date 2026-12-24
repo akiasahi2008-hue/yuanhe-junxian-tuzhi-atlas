@@ -82,7 +82,7 @@ VOL_STATE_ZHEN_OVERRIDE = {
     ("卷02", "鳳翔府"): "鳳翔節度使", ("卷02", "隴州"): "鳳翔節度使",
     ("卷38", "安南"): "安南都護府", ("卷38", "愛州"): "安南都護府", ("卷38", "驩州"): "安南都護府",
     ("卷38", "峰州"): "安南都護府", ("卷38", "陸州"): "安南都護府", ("卷38", "演州"): "安南都護府",
-    ("卷38", "附貢州"): "安南都護府",
+    ("卷38", "附貢七州"): "安南都護府",
     ("卷28", "洪州"): "江南西道觀察使", ("卷28", "饒州"): "江南西道觀察使", ("卷28", "虔州"): "江南西道觀察使",
     ("卷28", "吉州"): "江南西道觀察使", ("卷28", "江州"): "江南西道觀察使", ("卷28", "袁州"): "江南西道觀察使",
     ("卷28", "信州"): "江南西道觀察使", ("卷28", "撫州"): "江南西道觀察使",
@@ -114,7 +114,7 @@ ZHEN_DESC = {
     "淄青節度使": "鄆州を理所とし、河南道東部12州を管轄する平盧・淄青の大鎮。",
     "河中節度使": "河中府を理所とし、絳州・晉州・慈州・隰州を管轄する黄河中流の要鎮。",
     "河東節度使": "太原府を理所とし、汾州以下11州を管轄する北都の節度使。",
-    "澤潞節度使": "潞州を理所とし、澤州・邢州・洺州・礠州を管轄する太行山脈の要鎮。",
+    "澤潞節度使": "潞州を理所とし、澤州・邢州・洺州・磁州を管轄する太行山脈の要鎮。",
     "河陽三城懷州節度使": "懷州を理所とする河陽三城の節度使。",
     "魏博節度使": "魏州を理所とし、相州・博州・衛州・貝州・澶州を管轄する河北三鎮の雄。",
     "恒冀節度使": "恒州を理所とし、冀州・深州・趙州・德州・棣州を管轄する成徳軍の地。",
@@ -199,6 +199,18 @@ def clean_wiki(w: str) -> str:
     return w
 
 
+def normalize_source_text(w: str) -> str:
+    """底本（Wikisource四庫全書本）の異体字・伝写崩れを通行字に正規化する。
+    原文/*.wikitext 自体は不改変。UIの注記（meta.notes）にも明記。"""
+    # 潞州巻15「開元戶六元四千二百七十六」→「六萬四千二百七十六」（元は萬のOCR崩れ）
+    # 年号「上元二年」等を誤変換しないよう、後続が位取り＋単位の数値に限定
+    w = re.sub(r"([一二三四五六七八九十百千萬])元(?=[一二三四五六七八九]?[百千十])", r"\1萬", w)
+    # 異体字・字形崩れ：礠→磁（磁州）、滬→瀘（瀘州・瀘川・西瀘）、鬆→松（松州・長松・昌松等）
+    for src, dst in (("礠", "磁"), ("滬", "瀘"), ("鬆", "松")):
+        w = w.replace(src, dst)
+    return w
+
+
 def parse_intro_meta(text: str) -> dict:
     """冒頭行から 開元戶 / 元和戶 / 鄉 / 今為...理所 を抽出"""
     info = {"kaiyuan_hu": None, "yuanhe_hu": None, "kaiyuan_xiang": None, "yuanhe_xiang": None,
@@ -245,10 +257,15 @@ def parse_jing(text: str):
 
 
 def parse_badao(text: str):
-    """八到：... から (direction, target, li, raw) を抽出"""
-    m = re.search(r"八到[：:]\s*([^\n]*)", text)
+    """八到：... から (direction, target, li, raw) を抽出。
+    「八到；」の全角セミコロン表記（疊州）、および八到見出しがなく
+    州境・府境の行に四至里程が書かれるもの（宣州・眉州）にも対応。"""
+    m = re.search(r"八到[：:；;]\s*([^\n]*)", text)
     if not m:
-        return []
+        # 宣州（卷28）・眉州（卷32）は「州境：西北至上都…」の下に八到内容を記載
+        m = re.search(r"(?:州境|府境)[：:；;]\s*([^\n]*)", text)
+        if not m or "至" not in m.group(1) or "里" not in m.group(1):
+            return []
     seg = m.group(1).strip()
     # {{*|...}} 由来の外側カッコを剥がす
     if seg.startswith("（") and seg.endswith("）"):
@@ -472,6 +489,7 @@ def parse():
             continue
         raw = fn.read_text(encoding="utf-8")
         raw = clean_wiki(raw)
+        raw = normalize_source_text(raw)
         body = raw.split("\n", 1)[1] if "\n" in raw else ""
         volname = f"卷{vol:02d}"
         dao = VOL_DAO[vol]
@@ -481,6 +499,10 @@ def parse():
         pending_counties = []  # state dicts waiting for counties (京兆府)
         for sec in sections:
             title = sec["title"]
+            orig_title = title
+            # 卷38「附貢州」は安南都護府管内の朝貢七小州（長州ほか）の集合見出し
+            if volname == "卷38" and title == "附貢州":
+                title = "附貢七州"
             text_raw = "\n".join(sec["lines"])
             text_clean = re.sub(r"\n{2,}", "\n", text_raw).strip()
             if sec["zhen_marker"]:
@@ -535,8 +557,9 @@ def parse():
                 "gongfu": "",
             }
             # intro: head line + 管州 line を除く歴史叙述
+            # 附貢州節は1行目（長州）も小州の記事なので本文に含める
             hist_parts = []
-            for l in lines[1:]:
+            for l in (lines if orig_title == "附貢州" else lines[1:]):
                 if re.match(r"^管州", l) or re.match(r"^管縣", l):
                     continue
                 if re.match(r"^(府境|州境|八到|貢[、，]?賦|貢賦)", l):
@@ -552,6 +575,12 @@ def parse():
 
             # 県・古跡が同一H2セクション内に続く場合（卷18等）
             _parse_counties("\n".join(lines), st, volname, dao, counties, landmarks)
+            if orig_title == "附貢州":
+                # 七小州（長州・郡州・諒州・武安州・唐林州・武定州・貢州）の管県16県を保持
+                st["county_names"] = [
+                    "文陽", "銅蔡", "長山", "其常", "郡口", "安樂", "文諒", "長上",
+                    "武安", "臨江", "唐林", "安遠", "扶耶", "潭洏", "武興", "古都",
+                ]
 
     # 保存
     ids = {s["name"]: s["id"] for s in states}

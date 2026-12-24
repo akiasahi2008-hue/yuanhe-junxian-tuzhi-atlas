@@ -11093,7 +11093,7 @@
   "tortuosity": 1.158
  },
  {
-  "source": "礠州",
+  "source": "磁州",
   "target": "京兆府",
   "target_raw": "上都",
   "target_detail": "上都",
@@ -11116,7 +11116,7 @@
   "tortuosity": 1.266
  },
  {
-  "source": "礠州",
+  "source": "磁州",
   "target": "河南府",
   "target_raw": "東都",
   "target_detail": "東都",
@@ -11139,7 +11139,7 @@
   "tortuosity": 1.057
  },
  {
-  "source": "礠州",
+  "source": "磁州",
   "target": "相州",
   "target_raw": "相州",
   "target_detail": "相州",
@@ -11162,7 +11162,7 @@
   "tortuosity": 0.509
  },
  {
-  "source": "礠州",
+  "source": "磁州",
   "target": "洺州",
   "target_raw": "洺州",
   "target_detail": "洺州",
@@ -11185,7 +11185,7 @@
   "tortuosity": 0.692
  },
  {
-  "source": "礠州",
+  "source": "磁州",
   "target": "潞州",
   "target_raw": "潞州",
   "target_detail": "潞州",
@@ -11554,12 +11554,12 @@
  },
  {
   "source": "相州",
-  "target": "礠州",
-  "target_raw": "礠州",
-  "target_detail": "礠州",
+  "target": "磁州",
+  "target_raw": "磁州",
+  "target_detail": "磁州",
   "direction": "北",
   "distance_li": 65,
-  "raw": "北至礠州六十五里",
+  "raw": "北至磁州六十五里",
   "dao_id": "hebei",
   "vol": "卷16",
   "resolved": true,
@@ -16293,12 +16293,12 @@
  },
  {
   "source": "扶州",
-  "target": "鬆州",
-  "target_raw": "鬆州驛",
-  "target_detail": "鬆州驛",
+  "target": "松州",
+  "target_raw": "松州驛",
+  "target_detail": "松州驛",
   "direction": "西南",
   "distance_li": 330,
-  "raw": "西南至鬆州驛路三百三十里",
+  "raw": "西南至松州驛路三百三十里",
   "dao_id": "shannan",
   "vol": "卷22",
   "resolved": true,
@@ -20084,6 +20084,141 @@
   "geodesic_km": 122.9,
   "expected_km": 98.5,
   "tortuosity": 0.801
+ },
+ {
+  "source": "宣州",
+  "target": "京兆府",
+  "target_raw": "上都",
+  "target_detail": "上都",
+  "direction": "西北",
+  "distance_li": 3010,
+  "raw": "西北至上都取和，滁路三千一十里，取潤州路三千七十里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": true,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": [
+   108.94,
+   34.26
+  ],
+  "geodesic_km": 989.3,
+  "expected_km": 1354.5,
+  "tortuosity": 1.369
+ },
+ {
+  "source": "宣州",
+  "target": "河南府",
+  "target_raw": "東都",
+  "target_detail": "東都",
+  "direction": "西北",
+  "distance_li": 2150,
+  "raw": "西北至東都取和、滁路二千一百五十里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": true,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": [
+   112.45,
+   34.62
+  ],
+  "geodesic_km": 716.3,
+  "expected_km": 967.5,
+  "tortuosity": 1.351
+ },
+ {
+  "source": "宣州",
+  "target": "潤州",
+  "target_raw": "潤州",
+  "target_detail": "潤州",
+  "direction": "正北微東",
+  "distance_li": 400,
+  "raw": "正北微東至潤州四百里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": true,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": [
+   119.56,
+   31.92
+  ],
+  "geodesic_km": 132.4,
+  "expected_km": 180.0,
+  "tortuosity": 1.36
+ },
+ {
+  "source": "宣州",
+  "target": "池州",
+  "target_raw": "池州",
+  "target_detail": "池州",
+  "direction": "西南",
+  "distance_li": 340,
+  "raw": "西南至池州三百四十里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": true,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": [
+   117.44,
+   30.34
+  ],
+  "geodesic_km": 142.5,
+  "expected_km": 153.0,
+  "tortuosity": 1.074
+ },
+ {
+  "source": "宣州",
+  "target": "歙州",
+  "target_raw": "歙州",
+  "target_detail": "歙州",
+  "direction": "正南微西逾嶺",
+  "distance_li": 380,
+  "raw": "正南微西逾嶺至歙州三百八十里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": true,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": [
+   118.08,
+   29.67
+  ],
+  "geodesic_km": 156.2,
+  "expected_km": 171.0,
+  "tortuosity": 1.095
+ },
+ {
+  "source": "宣州",
+  "target": "廬州",
+  "target_raw": "廬州",
+  "target_detail": "廬州",
+  "direction": "西渡江",
+  "distance_li": 640,
+  "raw": "西渡江至廬州六百四十里",
+  "dao_id": "jiangnan",
+  "vol": "卷28",
+  "resolved": false,
+  "source_coord": [
+   118.75,
+   30.95
+  ],
+  "target_coord": null,
+  "geodesic_km": null,
+  "expected_km": null,
+  "tortuosity": null
  },
  {
   "source": "歙州",
@@ -25404,12 +25539,12 @@
  },
  {
   "source": "戎州",
-  "target": "滬州",
-  "target_raw": "滬州水",
-  "target_detail": "滬州水",
+  "target": "瀘州",
+  "target_raw": "瀘州水",
+  "target_detail": "瀘州水",
   "direction": "東北",
   "distance_li": 310,
-  "raw": "東北至滬州水路三百一十里",
+  "raw": "東北至瀘州水路三百一十里",
   "dao_id": "jiannan",
   "vol": "卷31",
   "resolved": true,
@@ -25679,7 +25814,145 @@
   "tortuosity": 0.022
  },
  {
-  "source": "鬆州",
+  "source": "眉州",
+  "target": "京兆府",
+  "target_raw": "上都",
+  "target_detail": "上都",
+  "direction": "東北",
+  "distance_li": 2210,
+  "raw": "東北至上都二千二百一十里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   108.94,
+   34.26
+  ],
+  "geodesic_km": 689.0,
+  "expected_km": 994.5,
+  "tortuosity": 1.443
+ },
+ {
+  "source": "眉州",
+  "target": "河南府",
+  "target_raw": "東都",
+  "target_detail": "東都",
+  "direction": "東北",
+  "distance_li": 3070,
+  "raw": "東北至東都三千七十里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   112.45,
+   34.62
+  ],
+  "geodesic_km": 975.7,
+  "expected_km": 1381.5,
+  "tortuosity": 1.416
+ },
+ {
+  "source": "眉州",
+  "target": "陵州",
+  "target_raw": "陵州",
+  "target_detail": "陵州",
+  "direction": "東",
+  "distance_li": 70,
+  "raw": "東至陵州七十里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   104.14,
+   30.0
+  ],
+  "geodesic_km": 52.0,
+  "expected_km": 31.5,
+  "tortuosity": 0.606
+ },
+ {
+  "source": "眉州",
+  "target": "邛州",
+  "target_raw": "邛州",
+  "target_detail": "邛州",
+  "direction": "正西微北",
+  "distance_li": 170,
+  "raw": "正西微北至邛州一百七十里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   103.44,
+   30.48
+  ],
+  "geodesic_km": 53.4,
+  "expected_km": 76.5,
+  "tortuosity": 1.433
+ },
+ {
+  "source": "眉州",
+  "target": "蜀州",
+  "target_raw": "蜀州",
+  "target_detail": "蜀州",
+  "direction": "西北",
+  "distance_li": 170,
+  "raw": "西北至蜀州一百七十里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   103.67,
+   30.63
+  ],
+  "geodesic_km": 68.2,
+  "expected_km": 76.5,
+  "tortuosity": 1.122
+ },
+ {
+  "source": "眉州",
+  "target": "成都府",
+  "target_raw": "成都府",
+  "target_detail": "成都府",
+  "direction": "北",
+  "distance_li": 200,
+  "raw": "北至成都府二百里",
+  "dao_id": "jiannan",
+  "vol": "卷32",
+  "resolved": true,
+  "source_coord": [
+   103.6,
+   30.02
+  ],
+  "target_coord": [
+   104.07,
+   30.67
+  ],
+  "geodesic_km": 85.2,
+  "expected_km": 90.0,
+  "tortuosity": 1.056
+ },
+ {
+  "source": "松州",
   "target": "京兆府",
   "target_raw": "上都",
   "target_detail": "上都",
@@ -25702,7 +25975,7 @@
   "tortuosity": 1.622
  },
  {
-  "source": "鬆州",
+  "source": "松州",
   "target": "河南府",
   "target_raw": "東都",
   "target_detail": "東都",
@@ -25725,7 +25998,7 @@
   "tortuosity": 1.464
  },
  {
-  "source": "鬆州",
+  "source": "松州",
   "target": "翼州",
   "target_raw": "翼州",
   "target_detail": "翼州",
@@ -25748,7 +26021,7 @@
   "tortuosity": 1.207
  },
  {
-  "source": "鬆州",
+  "source": "松州",
   "target": "扶州",
   "target_raw": "扶州",
   "target_detail": "扶州",
@@ -25771,7 +26044,7 @@
   "tortuosity": 1.52
  },
  {
-  "source": "鬆州",
+  "source": "松州",
   "target": "當州",
   "target_raw": "當州",
   "target_detail": "當州",
@@ -25794,7 +26067,7 @@
   "tortuosity": 1.715
  },
  {
-  "source": "鬆州",
+  "source": "松州",
   "target": "茂州",
   "target_raw": "茂州",
   "target_detail": "茂州",
@@ -25892,7 +26165,7 @@
   "target_detail": "綿州",
   "direction": "東",
   "distance_li": 370,
-  "raw": "東至綿州取鬆嶺關路三百七十里",
+  "raw": "東至綿州取松嶺關路三百七十里",
   "dao_id": "jiannan",
   "vol": "卷32",
   "resolved": true,
@@ -26094,12 +26367,12 @@
  },
  {
   "source": "翼州",
-  "target": "鬆州",
-  "target_raw": "鬆州",
-  "target_detail": "鬆州",
+  "target": "松州",
+  "target_raw": "松州",
+  "target_detail": "松州",
   "direction": "北",
   "distance_li": 180,
-  "raw": "北至鬆州一百八十里",
+  "raw": "北至松州一百八十里",
   "dao_id": "jiannan",
   "vol": "卷32",
   "resolved": true,
@@ -26347,12 +26620,12 @@
  },
  {
   "source": "當州",
-  "target": "鬆州",
-  "target_raw": "鬆州",
-  "target_detail": "鬆州",
+  "target": "松州",
+  "target_raw": "松州",
+  "target_detail": "松州",
   "direction": "東北",
   "distance_li": 300,
-  "raw": "東北至鬆州三百里",
+  "raw": "東北至松州三百里",
   "dao_id": "jiannan",
   "vol": "卷32",
   "resolved": true,
@@ -27278,7 +27551,7 @@
  },
  {
   "source": "巂州",
-  "target": "東瀘水",
+  "target": "瀘州",
   "target_raw": "東瀘水",
   "target_detail": "東瀘水",
   "direction": "西",
@@ -27286,19 +27559,22 @@
   "raw": "西至東瀘水二百里",
   "dao_id": "jiannan",
   "vol": "卷32",
-  "resolved": false,
+  "resolved": true,
   "source_coord": [
    102.26,
    27.89
   ],
-  "target_coord": null,
-  "geodesic_km": null,
-  "expected_km": null,
-  "tortuosity": null
+  "target_coord": [
+   105.44,
+   28.87
+  ],
+  "geodesic_km": 329.6,
+  "expected_km": 90.0,
+  "tortuosity": 0.273
  },
  {
   "source": "巂州",
-  "target": "瀘渡",
+  "target": "瀘州",
   "target_raw": "瀘渡",
   "target_detail": "瀘渡",
   "direction": "南",
@@ -27306,15 +27582,18 @@
   "raw": "南至瀘渡四百五十里",
   "dao_id": "jiannan",
   "vol": "卷32",
-  "resolved": false,
+  "resolved": true,
   "source_coord": [
    102.26,
    27.89
   ],
-  "target_coord": null,
-  "geodesic_km": null,
-  "expected_km": null,
-  "tortuosity": null
+  "target_coord": [
+   105.44,
+   28.87
+  ],
+  "geodesic_km": 329.6,
+  "expected_km": 202.5,
+  "tortuosity": 0.614
  },
  {
   "source": "巂州",
@@ -28027,7 +28306,7 @@
   "target_detail": "茂州",
   "direction": "西",
   "distance_li": 370,
-  "raw": "西至茂州取鬆嶺路三百七十里",
+  "raw": "西至茂州取松嶺路三百七十里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -28272,12 +28551,12 @@
  },
  {
   "source": "渝州",
-  "target": "滬州",
-  "target_raw": "滬州水",
-  "target_detail": "滬州水",
+  "target": "瀘州",
+  "target_raw": "瀘州水",
+  "target_detail": "瀘州水",
   "direction": "西南",
   "distance_li": 700,
-  "raw": "西南至滬州水路七百里",
+  "raw": "西南至瀘州水路七百里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -28453,12 +28732,12 @@
  },
  {
   "source": "合州",
-  "target": "滬州",
-  "target_raw": "滬州",
-  "target_detail": "滬州",
+  "target": "瀘州",
+  "target_raw": "瀘州",
+  "target_detail": "瀘州",
   "direction": "西南",
   "distance_li": 590,
-  "raw": "西南至滬州五百九十里",
+  "raw": "西南至瀘州五百九十里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -28727,11 +29006,11 @@
  {
   "source": "榮州",
   "target": "相州",
-  "target_raw": "滬州水陸路相兼",
-  "target_detail": "滬州水陸路相兼",
+  "target_raw": "瀘州水陸路相兼",
+  "target_detail": "瀘州水陸路相兼",
   "direction": "東南",
   "distance_li": 540,
-  "raw": "東南至滬州水陸路相兼五百四十里",
+  "raw": "東南至瀘州水陸路相兼五百四十里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -28978,7 +29257,7 @@
   "tortuosity": 1.39
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "京兆府",
   "target_raw": "上都",
   "target_detail": "上都",
@@ -29001,7 +29280,7 @@
   "tortuosity": 0.414
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "河南府",
   "target_raw": "東都",
   "target_detail": "東都",
@@ -29024,7 +29303,7 @@
   "tortuosity": 1.872
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "渝州",
   "target_raw": "渝州水",
   "target_detail": "渝州水",
@@ -29047,7 +29326,7 @@
   "tortuosity": 2.381
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "合州",
   "target_raw": "合州",
   "target_detail": "合州",
@@ -29070,7 +29349,7 @@
   "tortuosity": 1.807
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "榮州",
   "target_raw": "榮州",
   "target_detail": "榮州",
@@ -29093,7 +29372,7 @@
   "tortuosity": 2.045
  },
  {
-  "source": "滬州",
+  "source": "瀘州",
   "target": "戎州",
   "target_raw": "戎州水路",
   "target_detail": "戎州水路",
@@ -29232,12 +29511,12 @@
  },
  {
   "source": "龍州",
-  "target": "鬆州",
-  "target_raw": "鬆州",
-  "target_detail": "鬆州",
+  "target": "松州",
+  "target_raw": "松州",
+  "target_detail": "松州",
   "direction": "東",
   "distance_li": 320,
-  "raw": "東至鬆州三百二十里",
+  "raw": "東至松州三百二十里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -29370,12 +29649,12 @@
  },
  {
   "source": "昌州",
-  "target": "滬州",
-  "target_raw": "滬州",
-  "target_detail": "滬州",
+  "target": "瀘州",
+  "target_raw": "瀘州",
+  "target_detail": "瀘州",
   "direction": "正南",
   "distance_li": 380,
-  "raw": "正南至滬州取合江縣路三百八十里",
+  "raw": "正南至瀘州取合江縣路三百八十里",
   "dao_id": "jiannan",
   "vol": "卷33",
   "resolved": true,
@@ -35117,6 +35396,144 @@
   "geodesic_km": 109.9,
   "expected_km": 135.0,
   "tortuosity": 1.228
+ },
+ {
+  "source": "疊州",
+  "target": "京兆府",
+  "target_raw": "上都",
+  "target_detail": "上都",
+  "direction": "東",
+  "distance_li": 1700,
+  "raw": "東至上都一千七百里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   108.94,
+   34.26
+  ],
+  "geodesic_km": 526.7,
+  "expected_km": 765.0,
+  "tortuosity": 1.452
+ },
+ {
+  "source": "疊州",
+  "target": "河南府",
+  "target_raw": "東都",
+  "target_detail": "東都",
+  "direction": "東",
+  "distance_li": 2560,
+  "raw": "東至東都二千五百六十里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   112.45,
+   34.62
+  ],
+  "geodesic_km": 849.4,
+  "expected_km": 1152.0,
+  "tortuosity": 1.356
+ },
+ {
+  "source": "疊州",
+  "target": "宕州",
+  "target_raw": "宕州",
+  "target_detail": "宕州",
+  "direction": "東南沿流",
+  "distance_li": 250,
+  "raw": "東南沿流至宕州二百五十里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   104.39,
+   34.05
+  ],
+  "geodesic_km": 107.8,
+  "expected_km": 112.5,
+  "tortuosity": 1.044
+ },
+ {
+  "source": "疊州",
+  "target": "黃州",
+  "target_raw": "黃河上党項岸",
+  "target_detail": "黃河上党項岸",
+  "direction": "西",
+  "distance_li": 280,
+  "raw": "西至黃河上党項岸二百八十里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   114.78,
+   31.04
+  ],
+  "geodesic_km": 1133.6,
+  "expected_km": 126.0,
+  "tortuosity": 0.111
+ },
+ {
+  "source": "疊州",
+  "target": "芳州",
+  "target_raw": "故芳州",
+  "target_detail": "故芳州",
+  "direction": "東南",
+  "distance_li": 140,
+  "raw": "東南至故芳州一百四十里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   103.8,
+   34.0
+  ],
+  "geodesic_km": 53.9,
+  "expected_km": 63.0,
+  "tortuosity": 1.169
+ },
+ {
+  "source": "疊州",
+  "target": "洮州",
+  "target_raw": "洮州",
+  "target_detail": "洮州",
+  "direction": "東北",
+  "distance_li": 180,
+  "raw": "東北至洮州一百八十里",
+  "dao_id": "longyou",
+  "vol": "卷39",
+  "resolved": true,
+  "source_coord": [
+   103.22,
+   34.06
+  ],
+  "target_coord": [
+   103.37,
+   34.62
+  ],
+  "geodesic_km": 63.8,
+  "expected_km": 81.0,
+  "tortuosity": 1.27
  },
  {
   "source": "芳州",
