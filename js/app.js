@@ -509,6 +509,11 @@
       if (this._detailTimer) clearTimeout(this._detailTimer);
       this._detailTimer = setTimeout(() => {
         this._detailTimer = 0;
+        // ズーム変化時は州府ラベルの間引き・衝突回避を再計算
+        if (this._settlementK !== this.camera.k) {
+          this.renderSettlementsLayer();
+          this.renderSongSettlementsLayer();
+        }
         this.renderDynamicDetailLayers();
         this._refreshActiveRays();
       }, delayMs);
@@ -938,6 +943,10 @@
       this.camera.y = my - (my - this.camera.y) * ratio;
       this.camera.k = nextK;
       this._applyCamera();
+      if (this._settlementK !== this.camera.k) {
+        this.renderSettlementsLayer();
+        this.renderSongSettlementsLayer();
+      }
       this.renderDynamicDetailLayers();
       this._refreshActiveRays();
     }
@@ -949,6 +958,10 @@
       this.camera.x = 500 - sx * nextK;
       this.camera.y = 350 - sy * nextK;
       this._applyCamera();
+      if (this._settlementK !== this.camera.k) {
+        this.renderSettlementsLayer();
+        this.renderSongSettlementsLayer();
+      }
       this.renderDynamicDetailLayers();
     }
 
@@ -1006,6 +1019,10 @@
       this._openCardType = null;
       this.genCard.classList.add('is-hidden');
       this.grpActiveRays.innerHTML = '';
+      if (this._settlementK != null) {
+        this.renderSettlementsLayer();
+        this.renderSongSettlementsLayer();
+      }
     }
 
     _closeCard() {
@@ -1248,27 +1265,111 @@
       this.grpHouseholds.innerHTML = html;
     }
 
+    _pickSettlementLabels(candidates, k, obstacles = []) {
+      // 画面ピクセル相当の座標でラベル矩形の衝突回避を行い、優先度の高いラベルを残す。
+      // candidates: { key, name, sx, sy, fSize, r, priority, force, weight, above }
+      // 返り値: Map(key -> { dx, dy, anchor })。上→右→左→下の順に空き位置を探す。
+      const visualBoost = k > 1.0 ? Math.min(1.65, Math.pow(k, 0.24)) : 1.0;
+      const invK = visualBoost / Math.max(1.0, k);
+      const eff = k * invK * (this.fontScale || 1.0);
+      const sorted = candidates.slice().sort((a, b) =>
+        (a.priority - b.priority) || ((b.weight || 0) - (a.weight || 0))
+      );
+      const boxes = obstacles.slice();
+      const chosen = new Map();
+      const placedBoxes = [];
+      for (const c of sorted) {
+        const above = c.above != null ? c.above : -(c.r + 2.6);
+        const gap = c.r + 1.6;
+        const opts = [
+          { dx: 0, dy: above, anchor: 'middle' },
+          { dx: gap, dy: c.fSize * 0.32, anchor: 'start' },
+          { dx: -gap, dy: c.fSize * 0.32, anchor: 'end' },
+          { dx: 0, dy: c.r + 2.6 + c.fSize * 0.72, anchor: 'middle' },
+        ];
+        const halfW = (c.name.length * c.fSize * 0.5 + 1.2) * eff;
+        const halfH = c.fSize * 0.6 * eff;
+        const boxFor = (o) => {
+          const px = (c.sx * k) + o.dx * eff;
+          const py = (c.sy * k) + o.dy * eff;
+          let x1;
+          let x2;
+          if (o.anchor === 'middle') { x1 = px - halfW; x2 = px + halfW; }
+          else if (o.anchor === 'start') { x1 = px; x2 = px + halfW * 2; }
+          else { x1 = px - halfW * 2; x2 = px; }
+          return { x1, x2, y1: py - halfH, y2: py + halfH };
+        };
+        let placed = null;
+        for (const o of opts) {
+          const box = boxFor(o);
+          let hit = false;
+          for (const b of boxes) {
+            if (box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1) { hit = true; break; }
+          }
+          if (!hit) {
+            placed = { box, opt: o };
+            break;
+          }
+        }
+        if (!placed && c.force) {
+          const o = opts[0];
+          placed = { box: boxFor(o), opt: o };
+        }
+        if (placed) {
+          boxes.push(placed.box);
+          placedBoxes.push(placed.box);
+          chosen.set(c.key, placed.opt);
+        }
+      }
+      chosen._boxes = placedBoxes;
+      return chosen;
+    }
+
     renderSettlementsLayer() {
+      this._settlementK = this.camera.k;
+      this._tangLabelBoxes = [];
       if (!this._tangDaoVisible() || !this.chkSettlements.checked) {
         this.grpSettlements.innerHTML = '';
         return;
       }
-      const showAllLabels = this.camera.k >= 1.65;
-      let html = '';
+      const k = this.camera.k;
+      const showAllLabels = k >= 1.65;
+      const items = [];
+      const candidates = [];
       for (const p of this.data.prefectures) {
         if (this.activeDaoId !== 'ALL' && p.dao_id !== this.activeDaoId) continue;
         const isCap = TANG_CAPITALS.has(p.name);
         const isFu = !isCap && p.name.endsWith('府');
-        const showLabel = showAllLabels || isCap || isFu;
+        const isSel = !!(this.selectedPref && (this.selectedPref === p || this.selectedPref.id === p.id));
         const r = isCap ? 4.0 : isFu ? 3.0 : 2.3;
-        const fill = isCap ? '#b5452f' : isFu ? '#8f3524' : '#3a322b';
-        const fSize = isCap ? 11.0 : isFu ? 9.6 : 8.5;
-        html += `<g class="pref-node" data-pref-id="${escHtml(p.id)}" transform="translate(${p._sx.toFixed(3)},${p._sy.toFixed(3)})" style="cursor:pointer">
+        const fSize = isSel ? (isCap ? 11.6 : isFu ? 10.2 : 9.2) : (isCap ? 11.0 : isFu ? 9.6 : 8.5);
+        const showLabel = showAllLabels || isCap || isFu || isSel;
+        items.push({ p, isCap, isFu, isSel, r, fSize });
+        if (showLabel) {
+          candidates.push({
+            key: p.id, name: p.name, sx: p._sx, sy: p._sy, fSize, r,
+            priority: isSel ? 0 : isCap ? 1 : isFu ? 2 : 3,
+            force: isSel,
+            weight: (p.kaiyuan_hu || 0) + (p.yuanhe_hu || 0),
+            above: -(r + 2.6),
+          });
+        }
+      }
+      const shown = this._pickSettlementLabels(candidates, k);
+      this._tangLabelBoxes = shown._boxes || [];
+      let html = '';
+      for (const { p, isCap, isFu, isSel, r, fSize } of items) {
+        const labelPos = shown.get(p.id);
+        const fill = isSel ? '#b5452f' : isCap ? '#b5452f' : isFu ? '#8f3524' : '#3a322b';
+        const labelFill = isSel ? '#9c2c18' : isCap ? '#9c2c18' : '#2b2622';
+        const fontW = isSel ? '800' : (isCap || isFu ? '700' : '500');
+        const strokeW = isSel ? 3.0 : 2.4;
+        html += `<g class="pref-node${isSel ? ' is-selected-pref' : ''}" data-pref-id="${escHtml(p.id)}" transform="translate(${p._sx.toFixed(3)},${p._sy.toFixed(3)})" style="cursor:pointer">
           <g class="inv-scale">
             <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="#fbf8f1" stroke-width="0.8"/>
             ${
-              showLabel
-                ? `<text x="0" y="${(-r - 2.6).toFixed(1)}" text-anchor="middle" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${isCap || isFu ? '700' : '500'}" fill="${isCap ? '#9c2c18' : '#2b2622'}" stroke="rgba(251,248,241,0.85)" stroke-width="2.4" paint-order="stroke fill">${escHtml(p.name)}</text>`
+              labelPos
+                ? `<text x="${labelPos.dx.toFixed(1)}" y="${labelPos.dy.toFixed(1)}" text-anchor="${labelPos.anchor}" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${fontW}" fill="${labelFill}" stroke="rgba(251,248,241,0.85)" stroke-width="${strokeW}" paint-order="stroke fill">${escHtml(p.name)}</text>`
                 : ''
             }
           </g>
@@ -1282,22 +1383,43 @@
         this.grpSongSettlements.innerHTML = '';
         return;
       }
+      const k = this.camera.k;
       const both = this.displayMode === 'compare' && this.compareFilter === 'both';
-      const showAllLabels = !both || this.camera.k >= 1.6;
-      let html = '';
+      const showAllLabels = !both || k >= 1.6;
+      const items = [];
+      const candidates = [];
       for (const sp of this.data.song_prefs) {
         if (!this._songPrefVisible(sp)) continue;
         const isCap = SONG_CAPITALS.has(sp.name);
         const isFu = !isCap && (SONG_FU.has(sp.name) || sp.name.endsWith('府'));
-        const showLabel = showAllLabels || isCap || isFu;
+        const isSel = !!(this.selectedSongPref && (this.selectedSongPref === sp || this.selectedSongPref.name === sp.name));
         const r = isCap ? 3.6 : isFu ? 2.6 : 1.9;
-        const fSize = isCap ? 10.0 : isFu ? 9.2 : 8.0;
-        html += `<g class="song-pref-node" data-song-pref-id="${escHtml(sp.name)}" transform="translate(${sp._sx.toFixed(3)},${sp._sy.toFixed(3)})" style="cursor:pointer">
+        const fSize = isSel ? (isCap ? 10.6 : isFu ? 9.8 : 8.6) : (isCap ? 10.0 : isFu ? 9.2 : 8.0);
+        const showLabel = showAllLabels || isCap || isFu || isSel;
+        items.push({ sp, isCap, isFu, isSel, r, fSize });
+        if (showLabel) {
+          candidates.push({
+            key: sp.name, name: sp.name, sx: sp._sx, sy: sp._sy, fSize, r,
+            priority: isSel ? 0 : isCap ? 1 : isFu ? 2 : 3,
+            force: isSel,
+            weight: sp.total || 0,
+            above: -(r + 2.4),
+          });
+        }
+      }
+      const shown = this._pickSettlementLabels(candidates, k, this._tangLabelBoxes || []);
+      let html = '';
+      for (const { sp, isCap, isFu, isSel, r, fSize } of items) {
+        const labelPos = shown.get(sp.name);
+        const fill = isSel ? '#174a75' : isCap ? '#1f496b' : '#2e5f85';
+        const fontW = isSel ? '800' : (isCap || isFu ? '700' : '500');
+        const strokeW = isSel ? 2.8 : 2.2;
+        html += `<g class="song-pref-node${isSel ? ' is-selected-pref' : ''}" data-song-pref-id="${escHtml(sp.name)}" transform="translate(${sp._sx.toFixed(3)},${sp._sy.toFixed(3)})" style="cursor:pointer">
           <g class="inv-scale">
-            <circle cx="0" cy="0" r="${r}" fill="${isCap ? '#1f496b' : '#2e5f85'}" stroke="#fbf8f1" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="#fbf8f1" stroke-width="0.8"/>
             ${
-              showLabel
-                ? `<text x="0" y="${(-r - 2.4).toFixed(1)}" text-anchor="middle" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${isCap || isFu ? '700' : '500'}" fill="#1f496b" stroke="rgba(251,248,241,0.85)" stroke-width="2.2" paint-order="stroke fill">${escHtml(sp.name)}</text>`
+              labelPos
+                ? `<text x="${labelPos.dx.toFixed(1)}" y="${labelPos.dy.toFixed(1)}" text-anchor="${labelPos.anchor}" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${fontW}" fill="#1f496b" stroke="rgba(251,248,241,0.85)" stroke-width="${strokeW}" paint-order="stroke fill">${escHtml(sp.name)}</text>`
                 : ''
             }
           </g>
@@ -1698,6 +1820,7 @@
       }
       this.renderPrefectures();
       this.renderSongPrefs();
+      this.renderSettlementsLayer();
       this.renderDynamicDetailLayers();
       this._refreshActiveRays();
       this.updateSidePane();
@@ -1845,6 +1968,7 @@
       }
       this.renderPrefectures();
       this.renderSongPrefs();
+      this.renderSongSettlementsLayer();
       this.renderDynamicDetailLayers();
       this._refreshActiveRays();
       this.updateSidePane();
@@ -1917,9 +2041,13 @@
         html += `<button type="button" class="info-tag" data-act="dao" data-dao-id="${escHtml(tangDao.id)}">対応する唐道: ${escHtml(tangDao.name)}</button>`;
       }
       html += `</div>`;
+      const sdNoBreakGap = (sd.song_total_households || 0) - (sd.song_zhu_households || 0) - (sd.song_ke_households || 0);
+      const sdBreakNote = sdNoBreakGap > 0
+        ? `<div class="stat-note" title="内訳記載のない宋州府（合計${fmtNum(sdNoBreakGap)}戸）は主戸・客戸に不算入です。" style="font-size:10px;color:var(--text-muted);margin-top:3px;line-height:1.45;cursor:help;">※内訳記載のない州府（${fmtNum(sdNoBreakGap)}戸）は主客内訳に不算入</div>`
+        : '';
       html += `<div class="stat-grid-box">
         <div class="stat-card"><div class="stat-lbl">宋州府数</div><div class="stat-val">${sd.prefecture_count} 州府</div><div class="stat-sub">${escHtml(sd.vols)}</div></div>
-        <div class="stat-card"><div class="stat-lbl">宋皇朝戸</div><div class="stat-val">${fmtOrDash(sd.song_total_households)}</div><div class="stat-sub">主戸 ${fmtOrDash(sd.song_zhu_households)} ／ 客戸 ${fmtOrDash(sd.song_ke_households)}</div></div>
+        <div class="stat-card"${sdBreakNote ? ` title="主戸・客戸の内訳記載がない宋州府（合計${fmtNum(sdNoBreakGap)}戸）は主客内訳に不算入"` : ''}><div class="stat-lbl">宋皇朝戸</div><div class="stat-val">${fmtOrDash(sd.song_total_households)}</div><div class="stat-sub">主戸 ${fmtOrDash(sd.song_zhu_households)} ／ 客戸 ${fmtOrDash(sd.song_ke_households)}</div>${sdBreakNote}</div>
         <div class="stat-card"><div class="stat-lbl">唐・開元戸（宋書所引）</div><div class="stat-val">${fmtOrDash(sd.tang_households)}</div><div class="stat-sub">『太平寰宇記』引唐戸</div></div>
         <div class="stat-card"><div class="stat-lbl">唐・元和戸</div><div class="stat-val">${tangDao ? fmtOrDash(tangDao.yuanhe_hu) : '—'}</div><div class="stat-sub">${tangDao ? escHtml(tangDao.name) : ''}</div></div>
       </div>`;
@@ -1980,10 +2108,20 @@
 
         const resolved = this.data.edges.filter((e) => e._x1 != null && e.tortuosity != null);
         const avgT = resolved.length ? resolved.reduce((s, e) => s + e.tortuosity, 0) / resolved.length : null;
+        const songNoBreakPrefs = this.data.prefectures.filter((p) => {
+          if (!p.song) return false;
+          const tot = p.song.total || 0;
+          const brk = (p.song.zhu || 0) + (p.song.ke || 0);
+          return tot > 0 && brk === 0;
+        });
+        const songNoBreakTotal = songNoBreakPrefs.reduce((s, p) => s + (p.song.total || 0), 0);
+        const songBreakNote = songNoBreakPrefs.length
+          ? `<div class="stat-note" title="『太平寰宇記』に主戸・客戸の内訳記載がない${songNoBreakPrefs.length}州府（合計${fmtNum(songNoBreakTotal)}戸）は主戸・客戸の集計対象外です。そのため皇朝戸総計（${fmtNum(meta.song_matched_total)}戸）と主戸＋客戸（${fmtNum((meta.song_matched_zhu || 0) + (meta.song_matched_ke || 0))}戸）は一致しません。" style="font-size:10px;color:var(--text-muted);margin-top:3px;line-height:1.45;cursor:help;">※主客内訳の記載がない${songNoBreakPrefs.length}州府（${fmtNum(songNoBreakTotal)}戸）は内訳に不算入</div>`
+          : '';
         statsHtml += `<div class="stat-grid-box">
           <div class="stat-card"><div class="stat-lbl">唐・州府 / 管轄県</div><div class="stat-val">${meta.prefecture_count} 州府 / ${meta.county_count} 県</div><div class="stat-sub">十道・${meta.zhen_count}鎮（節度使・觀察使等）</div></div>
           <div class="stat-card"><div class="stat-lbl">開元戸 → 元和戸</div><div class="stat-val">${fmtNum(meta.kaiyuan_total)} → ${fmtNum(meta.yuanhe_total)}</div><div class="stat-sub">元和／開元 ${fmtPct(pctChange(meta.yuanhe_total, meta.kaiyuan_total))}</div></div>
-          <div class="stat-card"><div class="stat-lbl">宋突合 ${meta.matched_song_count}州府 皇朝戸</div><div class="stat-val">${fmtNum(meta.song_matched_total)} 戸</div><div class="stat-sub">主戸 ${fmtNum(meta.song_matched_zhu)} ／ 客戸 ${fmtNum(meta.song_matched_ke)}</div></div>
+          <div class="stat-card" title="主戸・客戸の内訳記載がない${songNoBreakPrefs.length}州府（${fmtNum(songNoBreakTotal)}戸）は主客内訳に不算入"><div class="stat-lbl">宋突合 ${meta.matched_song_count}州府 皇朝戸</div><div class="stat-val">${fmtNum(meta.song_matched_total)} 戸</div><div class="stat-sub">主戸 ${fmtNum(meta.song_matched_zhu)} ／ 客戸 ${fmtNum(meta.song_matched_ke)}</div>${songBreakNote}</div>
           <div class="stat-card"><div class="stat-lbl">八到里程エッジ</div><div class="stat-val">${fmtNum(meta.edge_count)} 件</div><div class="stat-sub">座標解消 ${fmtNum(resolved.length)} ・平均迂回比 ${avgT != null ? avgT.toFixed(2) : '—'}</div></div>
         </div>`;
 
