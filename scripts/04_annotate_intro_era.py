@@ -502,9 +502,11 @@ def resolve_era_start(era: str, yr: int, left_ctx: str) -> tuple[int, int] | Non
     if era in ("太和", "大和"):
         if yr >= 10:
             return (477, 23)
-        if re.search(r"(魏の明帝|曹魏|明帝の?太和|黄初|青竜|景初)", left_ctx[-45:]):
+        if re.search(r"(魏の明帝|曹魏|明帝の?太和|黄初|青竜|景初|魏略|郝昭|陳倉|諸葛亮|司馬宣王|曹真|曹休)", left_ctx[-70:]):
             return (227, 7)
-        if re.search(r"(東晋|海西公|興寧|咸安)", left_ctx[-45:]):
+        if re.search(r"(東晋|海西公|興寧|咸安|桓公|宣武|桓温|枋頭|慕容暐)", left_ctx[-70:]):
+            return (366, 6)
+        if re.search(r"(晋の太和)", left_ctx[-25:]):
             return (366, 6)
         if re.search(r"(後魏|北魏|元魏|孝文|献文|太武|真君|皇興|延興|承明)", left_ctx[-80:]):
             return (477, 23)

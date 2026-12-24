@@ -35,6 +35,18 @@ if INTRO_JA_PATH.exists():
     INTRO_JA["counties"] = _ja.get("counties") or {}
     print(f"loaded intro_ja: prefectures={len(INTRO_JA['prefectures'])} counties={len(INTRO_JA['counties'])}")
 
+# 山川古跡の解説現代語訳（任意。存在すれば desc_ja としてバンドルに含める）
+LANDMARKS_JA_PATH = DATA / "yuanhe_landmarks_ja.json"
+LANDMARKS_JA = {}
+if LANDMARKS_JA_PATH.exists():
+    _lja = json.loads(LANDMARKS_JA_PATH.read_text(encoding="utf-8"))
+    LANDMARKS_JA = _lja.get("landmarks") or {}
+    print(f"loaded landmark translations: {len(LANDMARKS_JA)}")
+
+def landmark_ja_key(lm):
+    raw = f"{lm.get('state', '')}|{lm.get('county', '')}|{lm.get('name', '')}|{lm.get('desc', '')}"
+    return hashlib.md5(raw.encode("utf-8")).hexdigest()
+
 # ------------------------------------------------------------------ 基本ユーティリティ
 def haversine(lon1, lat1, lon2, lat2):
     R = 6371.0088
@@ -588,6 +600,7 @@ for i, lm in enumerate(landmarks_raw):
     landmark_records.append([
         lm["name"], lm["category"], lm["county"], lm["state"], lm["dao_id"], lm["vol"],
         d, li, round(lon, 4), round(lat, 4), desc,
+        (LANDMARKS_JA.get(landmark_ja_key(lm)) or "").strip(),
     ])
 
 # ------------------------------------------------------------------ 八到エッジ
@@ -759,6 +772,7 @@ meta = {
     "prefecture_count": len(pref_records),
     "county_count": len(county_records),
     "landmark_count": len(landmark_records),
+    "landmark_ja_count": sum(1 for l in landmark_records if l[11]),
     "edge_count": len(edge_records),
     "resolved_edge_count": sum(1 for e in edge_records if e["resolved"]),
     "zhen_count": len(zhen_records),
@@ -832,9 +846,9 @@ write_csv(DATA / "yuanhe_distance_network.csv", [
     "source_coord", "target_coord", "geodesic_km", "expected_km", "tortuosity"])
 write_csv(DATA / "yuanhe_landmarks.csv", [
     {"name": l[0], "category": l[1], "county": l[2], "prefecture": l[3], "dao_id": l[4], "vol": l[5],
-     "direction": l[6], "distance_li": l[7], "lng": l[8], "lat": l[9], "desc": l[10]}
+     "direction": l[6], "distance_li": l[7], "lng": l[8], "lat": l[9], "desc": l[10], "desc_ja": l[11]}
     for l in landmark_records
-], ["name", "category", "county", "prefecture", "dao_id", "vol", "direction", "distance_li", "lng", "lat", "desc"])
+], ["name", "category", "county", "prefecture", "dao_id", "vol", "direction", "distance_li", "lng", "lat", "desc", "desc_ja"])
 
 # ------------------------------------------------------------------ GeoJSON
 print("writing geojson...")
@@ -908,7 +922,7 @@ features = []
 for l in landmark_records:
     features.append(feat({"type": "Point", "coordinates": [l[8], l[9]]}, {
         "name": l[0], "category": l[1], "county": l[2], "prefecture": l[3], "dao_id": l[4],
-        "vol": l[5], "direction": l[6], "distance_li": l[7],
+        "vol": l[5], "direction": l[6], "distance_li": l[7], "desc": l[10], "desc_ja": l[11],
     }))
 (GEO / "landmarks.geojson").write_text(json.dumps(fc(features), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

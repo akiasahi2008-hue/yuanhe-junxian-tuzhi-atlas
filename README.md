@@ -36,9 +36,10 @@
    - **山川古跡**：2,757箇所の山川古跡をカテゴリ別に表示
    - 拡大に応じて1,288県・2,757山川古跡が自動表示され、州府・県・古跡・節度使・宋州府の詳細カードを閲覧可能。
 
-5. **沿革の現代語訳と漢文原文の併載**
-   - 州府沿革189件・県建置沿革1,259件（計1,448件、約22万字）について、AI翻訳による現代日本語訳を収録。年号には西暦を括弧で併記（例：開皇三年（583年））。
-   - 詳細カードの「州府沿革」「県建置沿革」は現代語訳を既定表示し、末尾の「▶ 漢文原文を表示」を開くと底本の漢文原文を参照可能。
+5. **沿革・山川古跡解説の現代語訳と漢文原文の併載**
+   - 州府沿革189件・県建置沿革1,259件（計1,448件、約22万字）に加え、山川古跡2,757件の解説文についても、AI翻訳による現代日本語訳を収録。年号には西暦を括弧で併記（例：開皇三年（583年））。
+   - 詳細カードの「州府沿革」「県建置沿革」および山川古跡の解説は現代語訳を既定表示し、末尾の「▶ 漢文原文を表示」を開くと底本の漢文原文を参照可能。
+   - 県詳細の山川古跡一覧・検索結果のプレビューも現代語訳を表示します。
 
 ---
 
@@ -64,6 +65,7 @@
 │   ├── yuanhe_edges.json / yuanhe_distance_network.csv
 │   ├── yuanhe_daos.json / yuanhe_zhen.json
 │   ├── yuanhe_intro_ja.json       # 沿革（州府189・県1,259）の現代語訳＋西暦注記
+│   ├── yuanhe_landmarks_ja.json   # 山川古跡2,757件の解説現代語訳＋西暦注記
 │   └── yuanhe_song_compare.json  # 宋側突合・比較データ
 ├── geojson/                       # 標準RFC 7946 GeoJSON（8ファイル）
 │   ├── dao_regions.geojson        # 唐十道
@@ -107,6 +109,7 @@ python scripts/03_build_atlas_data.py # 現代語訳の読込・宋突合・座�
 ```
 
 - `data/yuanhe_intro_ja.json` は『元和郡県図志』の沿革原文（州府189件・県1,259件）を現代日本語に翻訳したもので、`intro_ja` として `data/yuanhe_prefectures.json`・`data/yuanhe_counties_enriched.json`・`js/yuanhe_atlas_data.js` に取り込まれます。ファイルが無い場合は原文のみ表示になります。
+- `data/yuanhe_landmarks_ja.json` は山川古跡2,757件の解説原文を現代日本語に翻訳したもので、`desc_ja` として `data/yuanhe_landmarks.csv`・`data/yuanhe_landmarks_enriched.json`・`geojson/landmarks.geojson`・`js/yuanhe_atlas_data.js` に取り込まれます。ファイルが無い場合は原文のみ表示になります。
 
 - `02_parse_and_ner.py` は、州境・八到・開元戸／元和戸・郷数・貢賦・管県・県の等級／方位／里程・山川古跡を正規表現とルールベースで抽出します。
 - `03_build_atlas_data.py` は、兄弟プロジェクト『太平寰宇記』GIS の `js/taiping_atlas_data.js` と `data/reference_geo.json` を読み込み、宋側州府との突合（229/257州府）、唐宋の道対応、戸口・距離、州府ポリゴン・県座標・古跡座標を生成します。太平寰宇記データの場所は環境変数 `TAIPING_BASE` で変更できます（既定：`../太平寰宇記`）。

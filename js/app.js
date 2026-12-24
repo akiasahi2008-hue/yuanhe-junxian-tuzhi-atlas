@@ -287,6 +287,7 @@
             lon: lm[8],
             lat: lm[9],
             desc: lm[10] || '',
+            desc_ja: lm[11] || '',
           };
         }
         lm.idx = i;
@@ -1865,7 +1866,7 @@
             <div style="font-size:12px;font-weight:600;"><span style="color:${col};">●</span> 【${escHtml(lm.c)}】${escHtml(lm.n)}
               <span style="font-weight:400;color:var(--vermilion);font-size:11px;">${lm.dir ? `県の${escHtml(lm.dir)}${lm.li != null ? fmtNum(lm.li) + '里' : ''}` : ''}</span>
             </div>
-            <div style="font-size:11px;color:var(--text-secondary);line-height:1.55;margin-top:2px;">${escHtml((lm.desc || '').slice(0, 110))}${(lm.desc || '').length > 110 ? '…' : ''}</div>
+            <div style="font-size:11px;color:var(--text-secondary);line-height:1.55;margin-top:2px;">${escHtml(((lm.desc_ja || lm.desc) || '').slice(0, 110))}${((lm.desc_ja || lm.desc) || '').length > 110 ? '…' : ''}</div>
           </div>`;
         }
       } else {
@@ -1901,9 +1902,19 @@
         ${county ? `<button type="button" class="info-tag county-tag" data-act="county" data-cnty-idx="${county._idx}" style="font-family:inherit;">${escHtml(lm.cnty)}の県詳細</button>` : ''}
         ${parentPref ? `<button type="button" class="info-tag" data-act="pref" data-pref-id="${escHtml(parentPref.id)}">${escHtml(lm.p)}の州府詳細</button>` : ''}
       </div>`;
-      html += `<div style="font-size:13px;line-height:1.75;background:rgba(255,255,255,0.65);padding:10px 12px;border-radius:8px;border-left:3px solid var(--vermilion);white-space:pre-wrap;">${
-        lm.desc ? escHtml(lm.desc) : '<span style="color:var(--text-muted);">解説本文の抽出なし</span>'
-      }</div>`;
+      const lmZh = (lm.desc || '').trim();
+      const lmJa = (lm.desc_ja || '').trim();
+      const lmHasJa = !!lmJa && lmJa !== lmZh;
+      if (!lmZh && !lmJa) {
+        html += `<div class="intro-box is-landmark"><span style="color:var(--text-muted);">解説本文の抽出なし</span></div>`;
+      } else {
+        html += `<div class="section-subhead"><span>${lmHasJa ? '解説（現代語訳）' : '解説（原典）'}</span></div>`;
+        html += `<div class="intro-box is-landmark"><div class="intro-modern">${escHtml(lmHasJa ? lmJa : lmZh)}</div>`;
+        if (lmHasJa) {
+          html += `<details class="intro-original"><summary>漢文原文を表示</summary><div class="intro-original-text">${escHtml(lmZh)}</div></details>`;
+        }
+        html += `</div>`;
+      }
       html += `<div style="font-size:10.5px;color:var(--text-muted);line-height:1.6;margin-top:8px;">座標は『元和郡県図志』の距離・方位記事と州治／県治の座標から推定した参考値です。現代の地形図上の正確な遺跡位置を示すものではありません。</div>`;
       this.genBody.innerHTML = html;
       this.genBody.scrollTop = 0;
@@ -2294,7 +2305,7 @@
         if (matches(lm.n)) {
           add(
             `【${lm.c}】${lm.n}（${lm.p}${lm.cnty}）`,
-            (lm.desc || '').slice(0, 60),
+            ((lm.desc_ja || lm.desc) || '').slice(0, 60),
             () => this.openLandmarkDetail(lm, true)
           );
         }
