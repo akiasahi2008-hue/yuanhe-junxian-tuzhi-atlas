@@ -183,6 +183,10 @@ ALIAS = {
     "沁州": "威勝軍",      # 唐・沁州→宋・威勝軍
     "恒州": "鎮州",        # 唐・恒州→宋・鎮州
     "單于大都護府": "振武軍",  # 唐・單于大都護府＝振武節度使理所→宋・振武軍
+    "儀州": "遼州",        # 唐・河東道 儀州＝宋・河東道 遼州（樂平郡）
+    "安南": "交州",        # 唐・安南都護府＝宋・嶺南道 交州（交趾郡）
+    "峰州": "峯州",        # 異体字（承化郡・嘉寧）
+    "武州": "階州",        # 唐・隴右道 武州→景福元年改称・宋・隴右道 階州（武都郡）
 }
 
 # 宋側データ欠損（太平寰宇記JSに州府エントリなし）の唐州について、
@@ -219,7 +223,23 @@ MANUAL_COORDS = {
 }
 
 # 宋側データに同名異地の州があり、そのまま突合すると位置を誤るもの
-FORCE_UNMATCHED = {"儀州", "景州"}
+FORCE_UNMATCHED = {"景州"}
+
+GEOMETRY_NOTE = "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）"
+
+# 道別の現存巻・欠巻内訳（原文/目録.wikitext に照合、全40巻＝現存34巻＋欠巻6巻）
+DAO_VOL_META = {
+    "guannei": {"extant_vol_count": 4, "missing_vols": [], "missing_note": "", "is_missing_dao": False},
+    "henan":   {"extant_vol_count": 7, "missing_vols": [], "missing_note": "", "is_missing_dao": False},
+    "hedong":  {"extant_vol_count": 4, "missing_vols": [], "missing_note": "", "is_missing_dao": False},
+    "hebei":   {"extant_vol_count": 3, "missing_vols": ["卷19"], "missing_note": "卷18半欠・卷19（河北道四）全闕", "is_missing_dao": False},
+    "shannan": {"extant_vol_count": 2, "missing_vols": ["卷20", "卷23"], "missing_note": "卷20（山南道一）・卷23（山南道四・山南西道節度下）全闕", "is_missing_dao": False},
+    "huainan": {"extant_vol_count": 0, "missing_vols": ["卷24"], "missing_note": "卷24（淮南道）全闕のため府州0件（申・光は河南道蔡州節度使、蘄・黃・安は江南道鄂岳觀察使に附見）", "is_missing_dao": True},
+    "jiangnan":{"extant_vol_count": 6, "missing_vols": [], "missing_note": "卷25二頁欠（四庫提要に卷26闕と記すが底本Wikisourceには卷26浙東觀察使が現存）", "is_missing_dao": False},
+    "jiannan": {"extant_vol_count": 3, "missing_vols": [], "missing_note": "", "is_missing_dao": False},
+    "lingnan": {"extant_vol_count": 3, "missing_vols": ["卷35", "卷36"], "missing_note": "卷35（嶺南道二・嶺南節度使下）・卷36（嶺南道三）全闕", "is_missing_dao": False},
+    "longyou": {"extant_vol_count": 2, "missing_vols": [], "missing_note": "", "is_missing_dao": False},
+}
 
 # 宋側にポリゴンが存在する推定州（reference prefPolys が正しい位置のもの）
 MANUAL_POLY_KEYS = {"宣州": "宣州", "敘州": "叙州", "溪州": "溪州", "廣州": "广州"}
@@ -236,23 +256,23 @@ DAO_DEFS = [
     ("hedong", "河東道", "河東", "卷12–15", "太原府（北都・晉陽）", "#7c5a38", [112.4, 37.6],
      "河中・河東（太原）・澤潞の各節度使を置く。太行山脈と黃河に挾まれた山西高原の要衝で、北都太原府を擁する。",
      ["河东道"], ["hedong"]),
-    ("hebei", "河北道", "河北", "卷16–18", "魏州・鎮州・幽州", "#5c6b45", [116.0, 38.4],
-     "河陽三城・魏博・恒冀・易定・滄景の各鎮。河北三鎮は唐代中葉以降の藩鎮体制の中核をなし、太行山東麓から渤海沿岸・遼西に及ぶ。",
+    ("hebei", "河北道", "河北", "卷16–18（卷19闕）", "魏州・鎮州・幽州", "#5c6b45", [116.0, 38.4],
+     "河陽三城・魏博・恒冀・易定・滄景の各鎮。河北三鎮は唐代中葉以降の藩鎮体制の中核をなし、太行山東麓から渤海沿岸・遼西に及ぶ。卷18は半欠、卷19（河北道四）は闕巻のため17州のみの収録。",
      ["河北道"], ["hebei"]),
-    ("shannan", "山南道", "山南", "卷21–22", "襄州・興元府（梁州）", "#87486d", [110.8, 31.8],
-     "襄陽節度使・山南西道節度使（興元府＝梁州）。漢水流域から秦嶺南麓・四川盆地北縁に及び、唐十道のうち山南東道・山南西道に分かれる。",
+    ("shannan", "山南道", "山南", "卷21–22（卷20・23闕）", "襄州・興元府（梁州）", "#87486d", [110.8, 31.8],
+     "襄陽節度使・山南西道節度使（興元府＝梁州）。漢水流域から秦嶺南麓・四川盆地北縁に及び、唐十道のうち山南東道・山南西道に分かれる。卷20（山南道一）・卷23（山南道四・山南西道節度下）は闕巻。",
      ["山南东道", "山南西道"], ["shannan_e", "shannan_w"]),
     ("huainan", "淮南道", "淮南", "卷24（闕）", "揚州（闕巻）", "#684c7d", [117.8, 32.2],
-     "淮河と長江の間にあたる淮南の地。本図は卷第24（淮南道）が闕巻のため、揚州・楚州・廬州・壽州等の条を収録しない。申・光は蔡州節度使、蘄・黃・安は鄂岳觀察使の条に附見する。",
+     "淮河と長江の間にあたる淮南の地。本図は卷第24（淮南道）が全闕のため、揚州・楚州・廬州・壽州等の条を収録しない（府州0件）。申・光は河南道蔡州節度使、蘄・黃・安は江南道鄂岳觀察使の条に附見する。",
      ["淮南道"], ["huainan"]),
     ("jiangnan", "江南道", "江南", "卷25–30", "潤州・越州・洪州・潭州・福州", "#2e5f85", [116.0, 28.4],
-     "浙西・浙東・鄂岳・江南西道・宣歙・湖南・福建・黔州の各觀察使。長江デルタから福建・江西・湖南・貴州東部に及び、唐十道のうち江南東道・江南西道・黔中道に分かれる。",
+     "浙西・浙東・鄂岳・江南西道・宣歙・湖南・福建・黔州の各觀察使。長江デルタから福建・江西・湖南・貴州東部に及び、唐十道のうち江南東道・江南西道・黔中道に分かれる。卷25に二頁欠がある（四庫提要に卷26闕と記すが底本Wikisourceには卷26浙東觀察使が現存）。",
      ["江南东道", "江南西道", "黔中道"], ["jiangnan_e", "jiangnan_w"]),
     ("jiannan", "劍南道", "劍南", "卷31–33", "成都府・梓州", "#3b7366", [104.3, 30.0],
      "西川・東川の両節度使。成都平原を中心とする四川盆地と、西は吐蕃・南は西南夷に接する邊防の地。",
      ["剑南道"], ["jiannan_w", "jiannan_e"]),
-    ("lingnan", "嶺南道", "嶺南", "卷34・37・38", "廣州・桂州・邕州・安南", "#4d784e", [110.4, 23.4],
-     "嶺南（廣州）・桂管・邕管・安南都護府。南嶺以南の沿海部から紅河デルタ（交州＝安南）に及び、南海貿易の門戶をなす。",
+    ("lingnan", "嶺南道", "嶺南", "卷34・37・38（卷35・36闕）", "廣州・桂州・邕州・安南", "#4d784e", [110.4, 23.4],
+     "嶺南（廣州）・桂管・邕管・安南都護府。南嶺以南の沿海部から紅河デルタ（交州＝安南）に及び、南海貿易の門戶をなす。卷35（嶺南道二）・卷36（嶺南道三）は闕巻。",
      ["岭南道"], ["lingnan"]),
     ("longyou", "隴右道", "隴右", "卷39–40", "秦州・涼州・沙州", "#a86832", [100.2, 37.8],
      "秦州以下の隴右諸州と河西回廊（涼州・甘州・肅州・沙州・瓜州・伊州・西州・庭州）。秦嶺西端から河西走廊・西域東端に及ぶ。",
@@ -368,9 +388,6 @@ for s in states:
     dao_id = s["dao_id"]
     song_name = ALIAS.get(name, name)
     song_p = None if name in FORCE_UNMATCHED else song_prefs.get(song_name)
-    # 名前正規化（州/府/軍/監の接尾を除いた一致）
-    if song_p is None and song_name in ("同州", "邠州", "宣州", "廣州", "雅州", "安南", "峰州", "武州", "芳州", "臨州"):
-        song_p = None
     song_obj = None
     coord = None
     coord_source = None
@@ -451,37 +468,72 @@ for s in states:
         "county_names": s.get("county_names") or [],
         "coord": [round(coord[0], 4), round(coord[1], 4)],
         "coord_source": coord_source,
+        "coord_estimated": ("推定" in (coord_source or "")),
         "rings": rings,
         "song": song_obj,
     }
     pref_records.append(pref)
     pref_by_name[name] = pref
 
-# 州府名・別名の解決テーブル
-def resolve_pref_name(t: str):
+# 州府名・別名の解決テーブル（自己ループ禁止・自然地物誤マッチ排除）
+NATURAL_EXACT = {
+    "海", "大海", "黃河", "江", "河", "淮", "漢", "渭", "洛", "汾", "濟",
+    "湖", "山", "嶺", "關", "津", "塞", "磧", "沙磧", "青海", "西海", "南海", "東海", "北海",
+}
+
+def resolve_pref_name(t: str, source_name: str | None = None):
     if not t:
         return None
-    t = re.sub(r"[（(].*?[）)]", "", t)
-    t = re.sub(r"(等州|州界|府界|縣界|界|山|路|關|津|城|鎮|軍|監)$", "", t)
-    t = t.strip(" 　，,。")
-    if t in ("上都", "京師", "西京", "長安"):
-        return "京兆府"
-    if t in ("東都", "東京", "洛陽"):
-        return "河南府"
-    if t in pref_by_name:
-        return t
+    t0 = re.sub(r"[（(].*?[）)]", "", t).strip(" 　，,。")
+    # 廢州・旧州（例「廢宥州」）は現行治所への辺とみなさない
+    if t0.startswith("廢"):
+        return None
+    # 末尾の経路修飾語を剥がす
+    t1 = re.sub(r"(?:水陸路?相兼|沿溯相兼|水路|陸路|山路|私路|大路|約).*$", "", t0).strip(" 　，,。")
+    if not t1:
+        t1 = t0
+    # 都城・特殊別名
+    for k, v in (
+        ("上都", "京兆府"), ("京師", "京兆府"), ("西京", "京兆府"), ("長安", "京兆府"),
+        ("東都", "河南府"), ("東京", "河南府"), ("洛陽", "河南府"),
+        ("北庭都護府", "庭州"), ("單于都護府", "單于大都護府"), ("太原", "太原府"),
+    ):
+        if k in t1:
+            return None if (source_name and v == source_name) else v
+    t2 = re.sub(r"(等州|州界|府界|縣界|界|山|路|關|津|城|鎮|軍|監)$", "", t1).strip(" 　，,。")
+    if t1 in NATURAL_EXACT or t2 in NATURAL_EXACT:
+        return None
+    if t2 in pref_by_name:
+        return None if (source_name and t2 == source_name) else t2
+    # 1文字地名に機械的に「州/府」を付けず誤解決を防ぐ
     for suffix in ("", "州", "府", "都護府"):
-        for cand in (t + suffix, t.replace("府", "") + suffix if "府" in t else ""):
-            if cand in pref_by_name:
-                return cand
-    # 部分一致（「商州山」など）
-    best = None
+        cand = t2 + suffix
+        if cand in pref_by_name and (len(t2) >= 2 or suffix == ""):
+            return None if (source_name and cand == source_name) else cand
+    # 明示的な州府名（X州・X府・X都護府）が t1 内に含まれる場合、最も先頭寄りで最長一致を採用
+    found = []
     for name in pref_by_name:
-        root = re.sub(r"(州|府|都護府)$", "", name)
-        if root and root in t:
-            if best is None or len(root) > len(re.sub(r"(州|府|都護府)$", "", best)):
-                best = name
-    return best
+        if len(name) < 2:
+            continue
+        idx = t1.find(name)
+        if idx >= 0:
+            if idx > 0 and t1[idx - 1] in "廢故":
+                continue
+            found.append((idx, -len(name), name))
+    if found:
+        found.sort()
+        cand = found[0][2]
+        return None if (source_name and cand == source_name) else cand
+    return None
+
+
+def classify_edge_type(raw: str, target_raw: str) -> str:
+    tr = target_raw or ""
+    if any(k in tr for k in ("上都", "東都", "京師", "西京", "東京", "長安", "洛陽")):
+        return "都城"
+    if re.search(r"(界|縣|山|河|江|海|水|川|關|津|渡|鎮|軍|城|口|嶺|溪|澤|湖|原|谷|驛|廢|國|土|夷|蠻|蕃|戎|韶)", tr) or "界" in (raw or ""):
+        return "境界・県・地物"
+    return "治所間"
 
 # ------------------------------------------------------------------ 県
 print("building counties...")
@@ -538,6 +590,7 @@ for i, c in enumerate(counties_raw):
         "intro_ja": (INTRO_JA["counties"].get(f"{c['state']}|{c['name']}") or "").strip(),
         "coord": [round(coord[0], 4), round(coord[1], 4)],
         "coord_source": coord_source,
+        "coord_estimated": ("推定" in (coord_source or "")),
         "landmark_count": c.get("landmark_count", 0),
     })
 county_by_name = defaultdict(list)
@@ -609,7 +662,9 @@ edge_records = []
 for pref in pref_records:
     sc = pref["coord"]
     for b in pref["badao"]:
-        target_name = resolve_pref_name(b.get("target") or "")
+        target_raw = b.get("target") or ""
+        raw_text = b.get("raw") or ""
+        target_name = resolve_pref_name(target_raw, pref["name"])
         tp = pref_by_name.get(target_name) if target_name else None
         tcoord = tp["coord"] if tp else None
         geo = expected = tort = None
@@ -620,14 +675,15 @@ for pref in pref_records:
                 tort = round(expected / geo, 3) if geo > 0 else None
         edge_records.append({
             "source": pref["name"],
-            "target": target_name or (b.get("target") or ""),
-            "target_raw": b.get("target") or "",
-            "target_detail": b.get("target") or "",
+            "target": target_name or target_raw,
+            "target_raw": target_raw,
+            "target_detail": target_raw,
             "direction": b.get("direction") or "",
             "distance_li": b.get("distance_li"),
-            "raw": b.get("raw") or "",
+            "raw": raw_text,
             "dao_id": pref["dao_id"],
             "vol": pref["vol"],
+            "edge_type": classify_edge_type(raw_text, target_raw),
             "resolved": bool(tp),
             "source_coord": sc,
             "target_coord": tcoord,
@@ -668,6 +724,7 @@ for zi, (zname, plist) in enumerate(zhen_groups.items()):
         "states": [p["name"] for p in plist],
         "anchor": [round(ax, 3), round(ay, 3)],
         "hull": hull,
+        "geometry_note": GEOMETRY_NOTE,
         "tint": ZHEN_PALETTE[zi % len(ZHEN_PALETTE)],
         "desc": ZHEN_DESC.get(zname, f"{zname}が管轄する州府。"),
         "kaiyuan_hu": sum(p["kaiyuan_hu"] or 0 for p in plist) or None,
@@ -689,19 +746,27 @@ for idx, d in enumerate(DAO_DEFS):
     else:
         rings = region_rings(region_titles)
     plist = [p for p in pref_records if p["dao_id"] == did]
+    clist = [c for c in county_records if c["dao_id"] == did]
+    vm = DAO_VOL_META[did]
     dao_records.append({
         "id": did,
         "name": name,
         "short": short,
         "vols": vols,
+        "extant_vol_count": vm["extant_vol_count"],
+        "missing_vols": vm["missing_vols"],
+        "missing_note": vm["missing_note"],
+        "is_missing_dao": vm["is_missing_dao"],
         "capital": capital,
         "tint": tint,
         "desc": desc,
         "anchor": anchor,
         "rings": rings,
+        "geometry_note": GEOMETRY_NOTE,
         "song_dao_ids": song_ids,
         "prefecture_count": len(plist),
-        "county_count": sum(len(p["county_names"]) for p in plist),
+        "county_count": len(clist),
+        "listed_county_count": sum(len(p["county_names"]) for p in plist),
         "zhen_count": len([z for z in zhen_records if did in z["dao_ids"]]),
         "kaiyuan_hu": sum(p["kaiyuan_hu"] or 0 for p in plist) or None,
         "yuanhe_hu": sum(p["yuanhe_hu"] or 0 for p in plist) or None,
@@ -747,6 +812,8 @@ for p in song_pref_list:
 
 song_edges_compact = []
 for e in song["edges"]:
+    if not (e.get("source_coord") and e.get("target_coord")):
+        continue
     song_edges_compact.append([
         e.get("source"), e.get("target"), e.get("direction") or "", e.get("distance_li"),
         e.get("source_coord"), e.get("target_coord"), e.get("geodesic_km"),
@@ -757,6 +824,8 @@ for e in song["edges"]:
 print("computing meta...")
 total_kaiyuan = sum(p["kaiyuan_hu"] or 0 for p in pref_records)
 total_yuanhe = sum(p["yuanhe_hu"] or 0 for p in pref_records)
+kaiyuan_recorded = sum(1 for p in pref_records if p["kaiyuan_hu"] is not None)
+yuanhe_recorded = sum(1 for p in pref_records if p["yuanhe_hu"] is not None)
 matched = [p for p in pref_records if p.get("song")]
 total_song_matched = sum((p["song"].get("total") or 0) for p in matched)
 total_song_tang_matched = sum((p["song"].get("tang") or 0) for p in matched)
@@ -764,23 +833,64 @@ total_song_zhu = sum((p["song"].get("zhu") or 0) for p in matched)
 total_song_ke = sum((p["song"].get("ke") or 0) for p in matched)
 total_song_all = sum((p.get("song_total_households") or 0) for p in song_pref_list)
 
+listed_county_count = sum(len(p["county_names"]) for p in pref_records)
+county_actual_by_pref = Counter(c["prefecture"] for c in county_records)
+unmapped_county_breakdown = {
+    p["name"]: len(p["county_names"]) - county_actual_by_pref.get(p["name"], 0)
+    for p in pref_records
+    if len(p["county_names"]) != county_actual_by_pref.get(p["name"], 0)
+}
+pref_estimated_count = sum(1 for p in pref_records if p.get("coord_estimated"))
+county_estimated_count = sum(1 for c in county_records if c.get("coord_estimated"))
+resolved_edges = [e for e in edge_records if e["resolved"]]
+self_loop_count = sum(1 for e in resolved_edges if e["source"] == e["target"])
+edge_type_counts = dict(Counter(e["edge_type"] for e in edge_records))
+tort_lt05 = [e for e in resolved_edges if e.get("tortuosity") is not None and e["tortuosity"] < 0.5]
+tort_gt20 = [e for e in resolved_edges if e.get("tortuosity") is not None and e["tortuosity"] > 2.0]
+song_calibrated_km_per_li = (song.get("meta") or {}).get("calibrated_km_per_li", 0.3559)
+
 meta = {
     "title": "元和郡県図志 · 唐・元和八年天下輿図",
     "author": "唐・李吉甫 撰（全四十巻・現存三十四巻）",
     "year": "元和八年（813）",
+    "total_vol_count": 40,
+    "extant_vol_count": 34,
+    "missing_vol_count": 6,
+    "missing_vols": ["卷19", "卷20", "卷23", "卷24", "卷35", "卷36"],
     "calibrated_km_per_li": TANG_LI_KM,
+    "song_calibrated_km_per_li": song_calibrated_km_per_li,
+    "song_data_version": f"2026-12-28確定版（{len(song_prefs_compact)}州府軍監・{len(song_edges_compact)}辺・皇朝総戸数{total_song_all:,}）",
     "prefecture_count": len(pref_records),
+    "pref_intro_count": sum(1 for p in pref_records if p.get("intro")),
+    "pref_intro_ja_count": sum(1 for p in pref_records if p.get("intro_ja")),
+    "pref_chgis_count": len(pref_records) - pref_estimated_count,
+    "pref_estimated_count": pref_estimated_count,
     "county_count": len(county_records),
+    "listed_county_count": listed_county_count,
+    "unmapped_county_diff": listed_county_count - len(county_records),
+    "unmapped_county_breakdown": unmapped_county_breakdown,
+    "county_intro_ja_count": sum(1 for c in county_records if c.get("intro_ja")),
+    "county_chgis_count": len(county_records) - county_estimated_count,
+    "county_estimated_count": county_estimated_count,
     "landmark_count": len(landmark_records),
     "landmark_ja_count": sum(1 for l in landmark_records if l[11]),
     "edge_count": len(edge_records),
-    "resolved_edge_count": sum(1 for e in edge_records if e["resolved"]),
+    "resolved_edge_count": len(resolved_edges),
+    "unresolved_edge_count": len(edge_records) - len(resolved_edges),
+    "self_loop_count": self_loop_count,
+    "edge_type_counts": edge_type_counts,
+    "tortuosity_lt05_count": len(tort_lt05),
+    "tortuosity_gt20_count": len(tort_gt20),
     "zhen_count": len(zhen_records),
     "dao_count": len(dao_records),
     "matched_song_count": len(matched),
     "unmatched_song_count": len(pref_records) - len(matched),
     "kaiyuan_total": total_kaiyuan,
+    "kaiyuan_recorded_count": kaiyuan_recorded,
+    "kaiyuan_missing_count": len(pref_records) - kaiyuan_recorded,
     "yuanhe_total": total_yuanhe,
+    "yuanhe_recorded_count": yuanhe_recorded,
+    "yuanhe_missing_count": len(pref_records) - yuanhe_recorded,
     "song_matched_total": total_song_matched,
     "song_matched_zhu": total_song_zhu,
     "song_matched_ke": total_song_ke,
@@ -789,8 +899,9 @@ meta = {
     "song_dao_count": len(song_daos_compact),
     "song_prefecture_count": len(song_prefs_compact),
     "song_edge_count": len(song_edges_compact),
+    "geometry_note": GEOMETRY_NOTE,
     "source_url": "https://zh.wikisource.org/wiki/元和郡縣圖志",
-    "notes": "唐・元和八年（813）李吉甫撰。Wikisource四庫全書本の現存34巻（巻19・20・23・24・35・36欠、巻18半欠・巻25二頁欠）を底本とし、太平寰宇記（北宋）の宋初十三道・州府・皇朝戸口・四至八到と突合した。底本の異体字（礠→磁・滬→瀘・鬆→松）と潞州開元戸「六元四千二百七十六」の「元」→「萬」は通行字・文脈により校正した。",
+    "notes": "唐・元和八年（813）李吉甫撰。Wikisource四庫全書本の現存34巻（巻19・20・23・24・35・36全闕、巻18半欠・巻25二頁欠）を底本とし、太平寰宇記（北宋・2026-12-28確定版404州府軍監・2,773辺・皇朝総戸数6,544,528）と突合した。底本の異体字（礠→磁・滬→瀘・鬆→松）と潞州開元戸「六元四千二百七十六」の「元」→「萬」は通行字・文脈により校正した。",
 }
 
 # ------------------------------------------------------------------ JSバンドル
@@ -834,15 +945,15 @@ write_csv(DATA / "yuanhe_prefectures.csv", [
      **{("song_" + k): (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in (p.get("song") or {}).items()}}
     for p in pref_records
 ], ["id", "name", "dao", "dao_id", "zhen", "vol", "seat", "kaiyuan_hu", "yuanhe_hu", "kaiyuan_xiang", "yuanhe_xiang",
-    "east_west_li", "north_south_li", "county_names", "coord", "coord_source",
+    "east_west_li", "north_south_li", "county_names", "coord", "coord_source", "coord_estimated",
     "song_name", "song_dao", "song_total", "song_zhu", "song_ke", "song_tang"])
 write_csv(DATA / "yuanhe_counties.csv", county_records,
-          ["id", "name", "bare", "prefecture", "zhen", "dao_id", "vol", "rank", "direction", "distance_li", "intro", "intro_ja", "coord", "coord_source", "landmark_count"])
+          ["id", "name", "bare", "prefecture", "zhen", "dao_id", "vol", "rank", "direction", "distance_li", "intro", "intro_ja", "coord", "coord_source", "coord_estimated", "landmark_count"])
 write_csv(DATA / "yuanhe_daos.json.csv", [], []) if False else None
 write_csv(DATA / "yuanhe_distance_network.csv", [
     {**{k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in e.items()}}
     for e in edge_records
-], ["source", "target", "target_raw", "direction", "distance_li", "raw", "dao_id", "vol", "resolved",
+], ["source", "target", "target_raw", "direction", "distance_li", "raw", "dao_id", "vol", "edge_type", "resolved",
     "source_coord", "target_coord", "geodesic_km", "expected_km", "tortuosity"])
 write_csv(DATA / "yuanhe_landmarks.csv", [
     {"name": l[0], "category": l[1], "county": l[2], "prefecture": l[3], "dao_id": l[4], "vol": l[5],
@@ -871,7 +982,10 @@ for d in dao_records:
         continue
     features.append(feat({"type": "MultiPolygon", "coordinates": [[r] for r in d["rings"]]}, {
         "id": d["id"], "name": d["name"], "vols": d["vols"], "capital": d["capital"],
-        "prefecture_count": d["prefecture_count"], "kaiyuan_hu": d["kaiyuan_hu"],
+        "extant_vol_count": d["extant_vol_count"], "missing_vols": d["missing_vols"],
+        "is_missing_dao": d["is_missing_dao"], "geometry_note": GEOMETRY_NOTE,
+        "prefecture_count": d["prefecture_count"], "county_count": d["county_count"],
+        "listed_county_count": d["listed_county_count"], "kaiyuan_hu": d["kaiyuan_hu"],
         "yuanhe_hu": d["yuanhe_hu"], "song_hu": d["song_hu"], "tint": d["tint"],
     }))
 (GEO / "dao_regions.geojson").write_text(json.dumps(fc(features), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -886,6 +1000,7 @@ for p in pref_records:
         "id": p["id"], "name": p["name"], "dao": p["dao"], "dao_id": p["dao_id"], "zhen": p["zhen"],
         "vol": p["vol"], "seat": p["seat"], "kaiyuan_hu": p["kaiyuan_hu"], "yuanhe_hu": p["yuanhe_hu"],
         "east_west_li": p["east_west_li"], "north_south_li": p["north_south_li"],
+        "coord_source": p["coord_source"], "coord_estimated": p["coord_estimated"], "geometry_note": GEOMETRY_NOTE,
         "song_name": (p["song"] or {}).get("name"), "song_dao": (p["song"] or {}).get("dao"),
         "song_total": (p["song"] or {}).get("total"), "song_zhu": (p["song"] or {}).get("zhu"),
         "song_ke": (p["song"] or {}).get("ke"), "coord": p["coord"],
@@ -904,7 +1019,7 @@ for z in zhen_records:
         "id": z["id"], "name": z["name"], "short": z["short"], "type": z["type"],
         "dao_ids": z["dao_ids"], "states": z["states"], "states_count": len(z["states"]),
         "kaiyuan_hu": z["kaiyuan_hu"], "yuanhe_hu": z["yuanhe_hu"], "song_hu": z["song_hu"],
-        "tint": z["tint"],
+        "geometry_note": GEOMETRY_NOTE, "tint": z["tint"],
     }))
 (GEO / "zhen_regions.geojson").write_text(json.dumps(fc(features), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -914,6 +1029,7 @@ for c in county_records:
     features.append(feat({"type": "Point", "coordinates": c["coord"]}, {
         "id": c["id"], "name": c["name"], "prefecture": c["prefecture"], "dao_id": c["dao_id"],
         "vol": c["vol"], "rank": c["rank"], "direction": c["direction"], "distance_li": c["distance_li"],
+        "coord_source": c["coord_source"], "coord_estimated": c["coord_estimated"],
     }))
 (GEO / "counties.geojson").write_text(json.dumps(fc(features), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -934,7 +1050,8 @@ for e in edge_records:
     features.append(feat({"type": "LineString", "coordinates": [e["source_coord"], e["target_coord"]]}, {
         "source": e["source"], "target": e["target"], "direction": e["direction"],
         "distance_li": e["distance_li"], "geodesic_km": e["geodesic_km"],
-        "expected_km": e["expected_km"], "tortuosity": e["tortuosity"], "vol": e["vol"], "vol": e["vol"],
+        "expected_km": e["expected_km"], "tortuosity": e["tortuosity"],
+        "edge_type": e["edge_type"], "vol": e["vol"],
     }))
 (GEO / "distance_network.geojson").write_text(json.dumps(fc(features), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -965,12 +1082,23 @@ for p in song_prefs_compact:
 
 # ------------------------------------------------------------------ 監査レポート
 audit = []
-audit.append(f"states={len(pref_records)} counties={len(county_records)} landmarks={len(landmark_records)} edges={len(edge_records)} resolved_edges={meta['resolved_edge_count']}")
+audit.append(f"states={len(pref_records)} counties={len(county_records)} listed_counties={listed_county_count} diff={listed_county_count-len(county_records)} {unmapped_county_breakdown}")
+audit.append(f"landmarks={len(landmark_records)} landmarks_ja={meta['landmark_ja_count']} pref_intro={meta['pref_intro_count']} pref_intro_ja={meta['pref_intro_ja_count']}")
+audit.append(f"edges={len(edge_records)} resolved={len(resolved_edges)} unresolved={meta['unresolved_edge_count']} self_loops={self_loop_count} types={edge_type_counts}")
+audit.append(f"tortuosity_lt05={len(tort_lt05)} tortuosity_gt20={len(tort_gt20)} total_outliers={len(tort_lt05)+len(tort_gt20)}")
 audit.append(f"daos={len(dao_records)} zhen={len(zhen_records)} matched_song={len(matched)} unmatched_song={len(pref_records)-len(matched)}")
-audit.append(f"households kaiyuan={total_kaiyuan} yuanhe={total_yuanhe} song_matched={total_song_matched} (zhu={total_song_zhu} ke={total_song_ke})")
+audit.append(f"song_data={meta['song_data_version']} song_calibrated_km_per_li={song_calibrated_km_per_li}")
+audit.append(f"households kaiyuan={total_kaiyuan} (rec={kaiyuan_recorded}/miss={meta['kaiyuan_missing_count']}) yuanhe={total_yuanhe} (rec={yuanhe_recorded}/miss={meta['yuanhe_missing_count']}) song_matched={total_song_matched} (zhu={total_song_zhu} ke={total_song_ke}) song_matched_tang={total_song_tang_matched}")
 audit.append("unmatched_song: " + " ".join(p["name"] for p in pref_records if not p.get("song")))
+audit.append("pref_coord_source: " + str(Counter(p["coord_source"] for p in pref_records)))
 audit.append("county_match: " + str(Counter(c["coord_source"] for c in county_records)))
 audit.append("zhen: " + " | ".join(f"{z['name']}({len(z['states'])})" for z in zhen_records))
+audit.append("--- tortuosity < 0.5 (" + str(len(tort_lt05)) + ") ---")
+for e in sorted(tort_lt05, key=lambda x: x["tortuosity"]):
+    audit.append(f"  {e['vol']} {e['source']}->{e['target']} [{e['edge_type']}] li={e['distance_li']} geo={e['geodesic_km']}km tort={e['tortuosity']} | {e['raw']}")
+audit.append("--- tortuosity > 2.0 (" + str(len(tort_gt20)) + ") ---")
+for e in sorted(tort_gt20, key=lambda x: -x["tortuosity"]):
+    audit.append(f"  {e['vol']} {e['source']}->{e['target']} [{e['edge_type']}] li={e['distance_li']} geo={e['geodesic_km']}km tort={e['tortuosity']} | {e['raw']}")
 (DATA / "_build_audit.txt").write_text("\n".join(audit), encoding="utf-8")
-print("\n".join(audit[:5]))
+print("\n".join(audit[:8]))
 print("done")

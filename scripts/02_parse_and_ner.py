@@ -478,6 +478,44 @@ def is_state_heading(title: str) -> bool:
     return True
 
 
+def extract_line0_intro(line0: str) -> str:
+    """lines[1:] に沿革がなく lines[0] に郡名・等級・戸口メタと同居している州府の沿革を抽出する。"""
+    s = re.split(r"(?:府境|州境|八到|貢[、，]?賦|貢賦|管縣|管州)[：:；;]?", line0)[0].strip()
+    # 1. 先頭の郡名・治所（例「，苻離。」「，蓬山，」）を剥がす
+    s = re.sub(r"^[，,、\s　]*[^。，,]{1,12}[。，,]\s*", "", s)
+    # 2. 等級・理所・開元戶/元和戶/鄉/墾田などの先頭メタを繰り返し剥がす
+    NUM = r"0-9零〇一二三四五六七八九十百千萬万两兩"
+    while True:
+        prev = s
+        s = re.sub(r"^（[^（）]{0,20}）[。，,\s　]*", "", s)
+        # 郡名の後に誤って切れた1文字＋句点（例「直。」）や「邊下。」
+        s = re.sub(
+            r"^(?:大都督府|中都督府|下都督府|上都督府|都督府|上府|中府|下府|邊下|緊|望|雄|輔|上|中下|中上|中|下|赤|畿|直)(?:[。，,、\s　]+|$)",
+            "",
+            s,
+        )
+        s = re.sub(
+            r"^今為[^。，,；;]{2,24}?(?:節度使|觀察使|經略使|都護府|防禦使|大都護府|招討使|團練使)理所[。，,\s　]*",
+            "",
+            s,
+        )
+        # 「開元二十四年」等の年号を誤って剥がさないよう、戶/戸/户/刻/無/缺/闕 のみ対象
+        s = re.sub(
+            rf"^(?:開元[戶戸户刻]|元和[戶戸户]|開[戶戸户]|刻)(?:無|缺|闕|[{NUM}]+)?[。，,\s　]*",
+            "",
+            s,
+        )
+        s = re.sub(rf"^[戶戸户](?:無|缺|闕|[{NUM}]+)[。，,\s　]*", "", s)
+        s = re.sub(r"^(?:開元|元和)(?:無|缺|闕)[。，,\s　]*", "", s)
+        s = re.sub(rf"^鄉(?:無|缺|闕|[{NUM}]+)?[。，,\s　]*", "", s)
+        s = re.sub(r"^(?:無鄉|墾田)[：:。，,\s　]*", "", s)
+        s = re.sub(r"^管州[^。]*[。，,\s　]*", "", s)
+        s = s.lstrip(" ，,、。；;：:　")
+        if s == prev:
+            break
+    return s.strip(" ，,。　")
+
+
 def parse():
     states, counties, landmarks = [], [], []
     state_id = 0
@@ -566,6 +604,8 @@ def parse():
                     break
                 hist_parts.append(l)
             st["intro"] = "\n".join(hist_parts).strip()
+            if not st["intro"] and orig_title != "附貢州":
+                st["intro"] = extract_line0_intro(head)
             # 貢賦
             mgf = re.search(r"(貢[、，]?賦?[：:][^\n]*?)(?:\n(?:管縣|$)|$)", rest_text)
             if mgf:

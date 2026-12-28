@@ -104,6 +104,7 @@
    34.26
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -151,7 +152,7 @@
    "seat": "長安萬年",
    "jun_name": "京兆郡",
    "vol": "卷025",
-   "county_count": 23
+   "county_count": 25
   },
   "zhen_id": "zhen_a00e6716"
  },
@@ -222,15 +223,12 @@
    34.69
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     109.81,
-     35.36
-    ],
-    [
-     110.01,
-     34.29
+     109.9,
+     34.26
     ],
     [
      109.48,
@@ -245,8 +243,12 @@
      35.16
     ],
     [
-     109.81,
-     35.36
+     109.6,
+     35.26
+    ],
+    [
+     109.9,
+     34.26
     ]
    ]
   ],
@@ -330,51 +332,56 @@
    "郃陽"
   ],
   "coord": [
-   110.1,
-   35.11
+   109.94,
+   34.8
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     110.4178,
-     35.11
+     109.84,
+     35.46
     ],
     [
-     110.3247,
-     35.2938
+     110.07,
+     35.39
     ],
     [
-     110.1,
-     35.37
+     110.14,
+     34.24
     ],
     [
-     109.8753,
-     35.2938
+     109.9,
+     34.26
     ],
     [
-     109.7822,
-     35.11
+     109.6,
+     35.26
     ],
     [
-     109.8753,
-     34.9262
-    ],
-    [
-     110.1,
-     34.85
-    ],
-    [
-     110.3247,
-     34.9262
-    ],
-    [
-     110.4178,
-     35.11
+     109.84,
+     35.46
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "同州",
+   "dao_id": "guanxi",
+   "dao": "關西道",
+   "coord": [
+    109.94,
+    34.8
+   ],
+   "zhu": 22676,
+   "ke": 4819,
+   "total": 27495,
+   "tang": 56599,
+   "seat": "馮翊",
+   "jun_name": "馮翊郡",
+   "vol": "卷028",
+   "county_count": 8
+  },
   "zhen_id": "zhen_a00e6716"
  },
  {
@@ -461,15 +468,16 @@
    34.52
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     107.04,
-     34.89
+     107.68,
+     34.85
     ],
     [
      107.81,
-     34.85
+     34.67
     ],
     [
      107.81,
@@ -480,12 +488,16 @@
      33.84
     ],
     [
-     106.72,
-     34.55
+     106.87,
+     34.34
     ],
     [
-     107.04,
-     34.89
+     107.25,
+     34.88
+    ],
+    [
+     107.68,
+     34.85
     ]
    ]
   ],
@@ -595,23 +607,32 @@
    35.22
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     107.25,
+     35.85
+    ],
     [
      107.44,
      35.74
     ],
     [
-     107.93,
-     34.98
+     107.78,
+     35.21
     ],
     [
-     107.81,
+     107.68,
      34.85
     ],
     [
+     107.25,
+     34.88
+    ],
+    [
      107.04,
-     34.89
+     35.24
     ],
     [
      107.04,
@@ -620,10 +641,6 @@
     [
      107.25,
      35.85
-    ],
-    [
-     107.44,
-     35.74
     ]
    ]
   ],
@@ -720,19 +737,16 @@
    36.0
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     106.62,
-     37.06
+     106.37,
+     37.05
     ],
     [
-     107.07,
-     36.69
-    ],
-    [
-     107.08,
-     36.28
+     106.89,
+     36.12
     ],
     [
      106.06,
@@ -751,8 +765,8 @@
      37.03
     ],
     [
-     106.62,
-     37.06
+     106.37,
+     37.05
     ]
    ]
   ],
@@ -839,51 +853,60 @@
    "宜祿"
   ],
   "coord": [
-   108.18,
-   35.16
+   108.08,
+   35.03
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     108.498,
-     35.16
+     108.5,
+     35.44
     ],
     [
-     108.4049,
-     35.3438
+     108.57,
+     35.29
     ],
     [
-     108.18,
-     35.42
+     108.54,
+     34.89
     ],
     [
-     107.9551,
-     35.3438
+     107.81,
+     34.67
     ],
     [
-     107.862,
-     35.16
+     107.68,
+     34.85
     ],
     [
-     107.9551,
-     34.9762
+     107.78,
+     35.21
     ],
     [
-     108.18,
-     34.9
-    ],
-    [
-     108.4049,
-     34.9762
-    ],
-    [
-     108.498,
-     35.16
+     108.5,
+     35.44
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "邠州",
+   "dao_id": "guanxi",
+   "dao": "關西道",
+   "coord": [
+    108.08,
+    35.03
+   ],
+   "zhu": 14112,
+   "ke": 5785,
+   "total": 19897,
+   "tang": 19461,
+   "seat": "新平",
+   "jun_name": "新平郡",
+   "vol": "卷034",
+   "county_count": 4
+  },
   "zhen_id": "zhen_713ea049"
  },
  {
@@ -962,6 +985,7 @@
    35.53
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -970,15 +994,11 @@
     ],
     [
      108.5,
-     35.3
+     35.44
     ],
     [
-     108.41,
-     35.13
-    ],
-    [
-     107.93,
-     34.98
+     107.78,
+     35.21
     ],
     [
      107.44,
@@ -1003,7 +1023,7 @@
    "total": 17981,
    "tang": 30228,
    "seat": "定安",
-   "jun_name": "",
+   "jun_name": "彭原郡",
    "vol": "卷034",
    "county_count": 7
   },
@@ -1095,12 +1115,9 @@
    36.03
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     107.94,
-     36.85
-    ],
     [
      108.61,
      36.1
@@ -1118,16 +1135,16 @@
      35.85
     ],
     [
-     107.08,
-     36.28
+     107.22,
+     35.91
     ],
     [
-     107.07,
-     36.69
+     108.02,
+     36.75
     ],
     [
-     107.94,
-     36.85
+     108.61,
+     36.1
     ]
    ]
   ],
@@ -1146,7 +1163,7 @@
    "seat": "安化",
    "jun_name": "安化郡",
    "vol": "卷033",
-   "county_count": 7
+   "county_count": 3
   },
   "zhen_id": "zhen_713ea049"
  },
@@ -1219,6 +1236,7 @@
    35.88
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -1227,11 +1245,11 @@
     ],
     [
      109.84,
-     35.39
+     35.46
     ],
     [
-     109.76,
-     35.35
+     109.71,
+     35.39
     ],
     [
      108.61,
@@ -1338,6 +1356,7 @@
    35.5
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -1345,16 +1364,24 @@
      36.05
     ],
     [
-     109.76,
-     35.35
+     109.71,
+     35.39
+    ],
+    [
+     109.6,
+     35.26
     ],
     [
      109.45,
      35.16
     ],
     [
+     108.57,
+     35.29
+    ],
+    [
      108.5,
-     35.3
+     35.44
     ],
     [
      108.51,
@@ -1453,8 +1480,13 @@
    35.94
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     109.79,
+     36.2
+    ],
     [
      110.25,
      36.55
@@ -1472,16 +1504,16 @@
      35.38
     ],
     [
-     109.84,
+     110.07,
      35.39
+    ],
+    [
+     109.84,
+     35.46
     ],
     [
      109.79,
      36.2
-    ],
-    [
-     110.25,
-     36.55
     ]
    ]
   ],
@@ -1578,6 +1610,7 @@
    36.75
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -1703,11 +1736,16 @@
    38.1
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     106.62,
-     37.06
+     106.7,
+     37.29
+    ],
+    [
+     106.37,
+     37.05
     ],
     [
      105.75,
@@ -1750,8 +1788,8 @@
      38.33
     ],
     [
-     106.62,
-     37.06
+     106.7,
+     37.29
     ]
    ]
   ],
@@ -1840,6 +1878,7 @@
    36.56
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -1957,6 +1996,7 @@
    37.59
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -1968,16 +2008,12 @@
      37.42
     ],
     [
-     107.94,
-     36.85
+     108.0,
+     36.93
     ],
     [
-     107.07,
-     36.69
-    ],
-    [
-     106.62,
-     37.06
+     106.7,
+     37.29
     ],
     [
      107.08,
@@ -2076,6 +2112,7 @@
    37.99
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -2127,7 +2164,7 @@
    "seat": "朔方",
    "jun_name": "朔方郡",
    "vol": "卷037",
-   "county_count": 4
+   "county_count": 3
   },
   "zhen_id": "zhen_745605f5"
  },
@@ -2170,6 +2207,7 @@
    37.5
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -2207,7 +2245,7 @@
    "total": 2885,
    "tang": 1715,
    "seat": "㡣泉",
-   "jun_name": "",
+   "jun_name": "上郡",
    "vol": "卷038",
    "county_count": 3
   },
@@ -2281,6 +2319,7 @@
    38.05
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -2318,7 +2357,7 @@
    "total": null,
    "tang": 6120,
    "seat": "儒林",
-   "jun_name": "",
+   "jun_name": "銀川郡",
    "vol": "卷038",
    "county_count": 4
   },
@@ -2399,10 +2438,11 @@
    38.45
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     107.75,
+     107.74,
      39.78
     ],
     [
@@ -2426,7 +2466,7 @@
      39.62
     ],
     [
-     107.75,
+     107.74,
      39.78
     ]
    ]
@@ -2520,12 +2560,9 @@
    40.25
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     112.55,
-     40.06
-    ],
     [
      111.76,
      39.58
@@ -2535,12 +2572,8 @@
      39.74
     ],
     [
-     111.52,
-     40.88
-    ],
-    [
-     111.66,
-     41.59
+     111.55,
+     41.6
     ],
     [
      112.17,
@@ -2553,6 +2586,10 @@
     [
      112.55,
      40.06
+    ],
+    [
+     111.76,
+     39.58
     ]
    ]
   ],
@@ -2637,47 +2674,60 @@
    "永豐"
   ],
   "coord": [
-   111.02,
-   40.4
+   108.25,
+   41.05
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     110.64,
-     39.73
+     107.7,
+     39.81
     ],
     [
-     110.5,
-     39.71
+     107.3,
+     40.1
     ],
     [
-     109.76,
-     39.95
+     107.08,
+     40.38
     ],
     [
-     109.95,
-     41.22
+     106.9,
+     41.05
     ],
     [
-     110.34,
+     107.0,
      41.57
     ],
     [
-     111.02,
-     41.75
+     107.18,
+     41.87
     ],
     [
-     111.66,
-     41.59
+     107.43,
+     42.12
     ],
     [
-     111.52,
-     40.88
+     107.9,
+     42.35
     ],
     [
-     110.64,
-     39.73
+     108.43,
+     42.39
+    ],
+    [
+     109.07,
+     42.12
+    ],
+    [
+     109.23,
+     41.99
+    ],
+    [
+     107.7,
+     39.81
     ]
    ]
   ],
@@ -2686,8 +2736,8 @@
    "dao_id": "guanxi",
    "dao": "關西道",
    "coord": [
-    111.02,
-    40.4
+    108.25,
+    41.05
    ],
    "zhu": null,
    "ke": null,
@@ -2790,6 +2840,7 @@
    34.62
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -2837,7 +2888,7 @@
    "seat": "河南洛陽",
    "jun_name": "",
    "vol": "卷003",
-   "county_count": 18
+   "county_count": 20
   },
   "zhen_id": "zhen_e50d4316"
  },
@@ -2913,6 +2964,7 @@
    34.62
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -2954,7 +3006,7 @@
    "total": 17443,
    "tang": 47326,
    "seat": "陝",
-   "jun_name": "",
+   "jun_name": "陝郡",
    "vol": "卷006",
    "county_count": 8
   },
@@ -3036,6 +3088,7 @@
    34.05
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3152,6 +3205,7 @@
    33.96
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3273,6 +3327,7 @@
    34.79
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3321,10 +3376,10 @@
    "ke": 88399,
    "total": 179631,
    "tang": 82100,
-   "seat": "開封浚儀",
+   "seat": "開封・浚儀",
    "jun_name": "",
    "vol": "卷001",
-   "county_count": 17
+   "county_count": 16
   },
   "zhen_id": "zhen_b0377010"
  },
@@ -3402,6 +3457,7 @@
    34.5
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3521,6 +3577,7 @@
    33.59
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3640,6 +3697,7 @@
    33.02
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3768,6 +3826,7 @@
    35.66
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -3813,7 +3872,7 @@
    "total": 13542,
    "tang": 53627,
    "seat": "白馬",
-   "jun_name": "靈川郡",
+   "jun_name": "靈昌郡",
    "vol": "卷009",
    "county_count": 4
   },
@@ -3890,6 +3949,7 @@
    34.77
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4012,6 +4072,7 @@
    33.89
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4145,6 +4206,7 @@
    33.54
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4277,6 +4339,7 @@
    34.44
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4345,8 +4408,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本徐州苻離縣也，元和四年，以其地南臨汴河，有埇橋為舳艫之會，運漕所曆，防虞是資。又以蘄縣北屬徐州，疆界闊遠，有詔割苻離、蘄縣及泗州之虹縣置宿州，取迸宿國為名也",
+  "intro_ja": "もとは徐州苻離県である。元和四年（809年）、この地は南に汴河に臨み、埇橋が船の集まる要衝であって、漕運の通過する所として防備が必要であった。また蘄県は北の徐州に属しており疆界が広遠に過ぎたため、詔して苻離・蘄県および泗州の虹県を割いて宿州を置き、古の宿国にちなんで名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -4395,6 +4458,7 @@
    33.34
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4439,7 +4503,7 @@
    "ke": 14693,
    "total": 127235,
    "tang": 8676,
-   "seat": "",
+   "seat": "符離",
    "jun_name": "符離郡",
    "vol": "卷017",
    "county_count": 4
@@ -4515,6 +4579,7 @@
    33.12
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4645,6 +4710,7 @@
    32.71
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4774,6 +4840,7 @@
    32.93
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -4821,7 +4888,7 @@
    "seat": "汝陽",
    "jun_name": "汝陽郡",
    "vol": "卷011",
-   "county_count": 11
+   "county_count": 12
   },
   "zhen_id": "zhen_0db029b8"
  },
@@ -4898,6 +4965,7 @@
    32.13
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5018,6 +5086,7 @@
    31.94
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5143,6 +5212,7 @@
    35.91
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5276,6 +5346,7 @@
    35.55
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5402,6 +5473,7 @@
    36.7
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5528,6 +5600,7 @@
    36.67
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5655,6 +5728,7 @@
    35.27
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5771,6 +5845,7 @@
    35.64
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5896,6 +5971,7 @@
    36.12
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -5952,7 +6028,7 @@
    "ke": 22216,
    "total": 36268,
    "tang": 28292,
-   "seat": "",
+   "seat": "諸城",
    "jun_name": "高密郡",
    "vol": "卷024",
    "county_count": 4
@@ -6039,6 +6115,7 @@
    34.52
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6177,6 +6254,7 @@
    35.06
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6300,6 +6378,7 @@
    37.18
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6424,6 +6503,7 @@
    36.8
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6561,6 +6641,7 @@
    37.43
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6714,8 +6795,13 @@
    34.82
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     110.07,
+     35.39
+    ],
     [
      110.4,
      35.38
@@ -6733,16 +6819,12 @@
      34.12
     ],
     [
-     110.01,
-     34.29
+     110.14,
+     34.24
     ],
     [
-     109.81,
-     35.36
-    ],
-    [
-     110.4,
-     35.38
+     110.07,
+     35.39
     ]
    ]
   ],
@@ -6761,7 +6843,7 @@
    "seat": "河東",
    "jun_name": "河東郡",
    "vol": "卷046",
-   "county_count": 9
+   "county_count": 10
   },
   "zhen_id": "zhen_8dea41f3"
  },
@@ -6838,6 +6920,7 @@
    35.52
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -6883,7 +6966,7 @@
    "total": 46570,
    "tang": 81988,
    "seat": "正平",
-   "jun_name": "",
+   "jun_name": "絳郡",
    "vol": "卷047",
    "county_count": 8
   },
@@ -6974,6 +7057,7 @@
    36.09
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7015,9 +7099,9 @@
    "total": 25655,
    "tang": 60853,
    "seat": "臨汾",
-   "jun_name": "",
+   "jun_name": "平陽郡",
    "vol": "卷043",
-   "county_count": 9
+   "county_count": 10
   },
   "zhen_id": "zhen_8dea41f3"
  },
@@ -7108,6 +7192,7 @@
    36
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7233,6 +7318,7 @@
    36.7
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7377,6 +7463,7 @@
    37.87
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7499,6 +7586,7 @@
    37.1
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7619,6 +7707,7 @@
    36.68
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -7740,51 +7829,60 @@
    "和順"
   ],
   "coord": [
-   113.38,
-   37.07
+   113.41,
+   37.03
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     113.7059,
+     113.07,
+     37.54
+    ],
+    [
+     113.94,
+     37.29
+    ],
+    [
+     113.96,
      37.07
     ],
     [
-     113.6104,
-     37.2538
+     113.65,
+     36.47
     ],
     [
-     113.38,
-     37.33
+     113.15,
+     36.65
     ],
     [
-     113.1496,
-     37.2538
+     112.84,
+     37.29
     ],
     [
-     113.0541,
-     37.07
-    ],
-    [
-     113.1496,
-     36.8862
-    ],
-    [
-     113.38,
-     36.81
-    ],
-    [
-     113.6104,
-     36.8862
-    ],
-    [
-     113.7059,
-     37.07
+     113.07,
+     37.54
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "遼州",
+   "dao_id": "hedong",
+   "dao": "河東道",
+   "coord": [
+    113.41,
+    37.03
+   ],
+   "zhu": 2717,
+   "ke": 4754,
+   "total": 7471,
+   "tang": 7995,
+   "seat": "遼山",
+   "jun_name": "樂平郡",
+   "vol": "卷044",
+   "county_count": 4
+  },
   "zhen_id": "zhen_6e270624"
  },
  {
@@ -7873,12 +7971,9 @@
    38.42
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     112.21,
-     38.55
-    ],
     [
      111.49,
      37.99
@@ -7888,12 +7983,16 @@
      38.34
     ],
     [
-     112.18,
-     38.76
+     111.87,
+     38.65
     ],
     [
-     112.21,
-     38.55
+     112.03,
+     38.41
+    ],
+    [
+     111.49,
+     37.99
     ]
    ]
   ],
@@ -7910,7 +8009,7 @@
    "total": 4202,
    "tang": 10726,
    "seat": "宜芳",
-   "jun_name": "",
+   "jun_name": "樓煩郡",
    "vol": "卷041",
    "county_count": 3
   },
@@ -7985,6 +8084,7 @@
    37.68
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8096,11 +8196,12 @@
    38.42
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     112.55,
-     38.87
+     112.6,
+     38.84
     ],
     [
      113.38,
@@ -8115,16 +8216,12 @@
      38.26
     ],
     [
-     112.21,
-     38.55
+     112.31,
+     38.33
     ],
     [
-     112.21,
-     38.73
-    ],
-    [
-     112.55,
-     38.87
+     112.6,
+     38.84
     ]
    ]
   ],
@@ -8216,6 +8313,7 @@
    38.91
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8235,8 +8333,12 @@
      38.38
     ],
     [
-     112.55,
-     38.87
+     112.6,
+     38.84
+    ],
+    [
+     112.58,
+     38.92
     ],
     [
      112.99,
@@ -8352,6 +8454,7 @@
    39.62
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8473,12 +8576,9 @@
    39.33
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     111.8,
-     39.25
-    ],
     [
      111.76,
      39.58
@@ -8492,16 +8592,16 @@
      39.54
     ],
     [
-     112.55,
-     38.87
+     112.58,
+     38.92
     ],
     [
-     112.21,
-     38.73
+     111.82,
+     39.22
     ],
     [
-     111.8,
-     39.25
+     111.76,
+     39.58
     ]
    ]
   ],
@@ -8589,6 +8689,7 @@
    40.09
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8644,7 +8745,7 @@
    "seat": "雲中",
    "jun_name": "雲中郡",
    "vol": "卷049",
-   "county_count": 3
+   "county_count": 2
   },
   "zhen_id": "zhen_6e270624"
  },
@@ -8733,6 +8834,7 @@
    36.19
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8854,6 +8956,7 @@
    35.5
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -8978,6 +9081,7 @@
    37.12
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9021,7 +9125,7 @@
    "seat": "龍岡",
    "jun_name": "鉅鹿郡",
    "vol": "卷059",
-   "county_count": 8
+   "county_count": 9
   },
   "zhen_id": "zhen_2d201f6a"
  },
@@ -9097,6 +9201,7 @@
    36.91
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9206,6 +9311,7 @@
    36.61
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9320,6 +9426,7 @@
    35.09
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9357,7 +9464,7 @@
    "total": 14924,
    "tang": 43170,
    "seat": "河内",
-   "jun_name": "河西郡",
+   "jun_name": "河內郡",
    "vol": "卷053",
    "county_count": 5
   },
@@ -9447,6 +9554,7 @@
    36.28
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9495,10 +9603,10 @@
    "ke": 20985,
    "total": 76972,
    "tang": 117175,
-   "seat": "",
-   "jun_name": "",
+   "seat": "大名・元城",
+   "jun_name": "魏郡",
    "vol": "卷054",
-   "county_count": 19
+   "county_count": 18
   },
   "zhen_id": "zhen_0140cf16"
  },
@@ -9588,6 +9696,7 @@
    36.1
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9633,7 +9742,7 @@
    "total": 21915,
    "tang": 78000,
    "seat": "安陽",
-   "jun_name": "",
+   "jun_name": "鄴郡",
    "vol": "卷055",
    "county_count": 7
   },
@@ -9715,6 +9824,7 @@
    36.61
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9760,7 +9870,7 @@
    "total": 29538,
    "tang": 37404,
    "seat": "聊城",
-   "jun_name": "",
+   "jun_name": "博平郡",
    "vol": "卷054",
    "county_count": 4
   },
@@ -9841,6 +9951,7 @@
    35.42
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -9886,7 +9997,7 @@
    "total": 10482,
    "tang": 30600,
    "seat": "今",
-   "jun_name": "",
+   "jun_name": "汲郡",
    "vol": "卷056",
    "county_count": 4
   },
@@ -9972,6 +10083,7 @@
    37.07
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10015,7 +10127,7 @@
    "seat": "清河",
    "jun_name": "清河郡",
    "vol": "卷058",
-   "county_count": 7
+   "county_count": 5
   },
   "zhen_id": "zhen_0140cf16"
  },
@@ -10105,6 +10217,7 @@
    35.79
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10238,6 +10351,7 @@
    38.14
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10277,7 +10391,7 @@
    "seat": "真定",
    "jun_name": "常山郡",
    "vol": "卷061",
-   "county_count": 13
+   "county_count": 14
   },
   "zhen_id": "zhen_6123f48c"
  },
@@ -10360,6 +10474,7 @@
    37.58
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10475,6 +10590,7 @@
    38.05
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10595,6 +10711,7 @@
    37.75
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10636,7 +10753,7 @@
    "total": null,
    "tang": 51430,
    "seat": "平陳",
-   "jun_name": "",
+   "jun_name": "趙郡",
    "vol": "卷060",
    "county_count": 7
   },
@@ -10725,6 +10842,7 @@
    37.29
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10861,6 +10979,7 @@
    37.39
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -10988,6 +11107,7 @@
    38.84
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11036,10 +11156,10 @@
    "ke": 1894,
    "total": 29653,
    "tang": 25460,
-   "seat": "",
+   "seat": "安喜",
    "jun_name": "博陵郡",
    "vol": "卷062",
-   "county_count": 9
+   "county_count": 10
   },
   "zhen_id": "zhen_1e131539"
  },
@@ -11113,6 +11233,7 @@
    39.46
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11245,6 +11366,7 @@
    38.21
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11365,6 +11487,7 @@
    37.7
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -11485,6 +11608,7 @@
    31.86
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11500,12 +11624,16 @@
      31.6
     ],
     [
-     112.06,
-     31.04
+     112.48,
+     31.53
+    ],
+    [
+     111.63,
+     31.34
     ],
     [
      111.18,
-     31.69
+     31.66
     ],
     [
      112.4,
@@ -11603,6 +11731,7 @@
    33.08
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11721,6 +11850,7 @@
    30.32
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -11740,12 +11870,12 @@
      29.76
     ],
     [
-     112.53,
-     30.03
+     112.76,
+     29.97
     ],
     [
-     112.41,
-     30.31
+     112.77,
+     30.52
     ],
     [
      113.43,
@@ -11839,8 +11969,13 @@
    31.12
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     112.48,
+     31.53
+    ],
     [
      112.55,
      31.6
@@ -11854,20 +11989,16 @@
      30.91
     ],
     [
-     112.41,
-     30.31
+     112.77,
+     30.52
     ],
     [
-     112.17,
-     30.49
+     112.59,
+     30.68
     ],
     [
-     112.06,
-     31.04
-    ],
-    [
-     112.55,
-     31.6
+     112.48,
+     31.53
     ]
    ]
   ],
@@ -11979,6 +12110,7 @@
    32.7
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12107,6 +12239,7 @@
    31.83
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12148,7 +12281,7 @@
    "total": 6213,
    "tang": 26900,
    "seat": "隨",
-   "jun_name": "",
+   "jun_name": "漢東郡",
    "vol": "卷144",
    "county_count": 4
   },
@@ -12227,6 +12360,7 @@
    32.74
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12346,6 +12480,7 @@
    32.03
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12479,6 +12614,7 @@
    33.07
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12591,6 +12727,7 @@
    33.22
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12640,7 +12777,7 @@
    "total": 11100,
    "tang": 13849,
    "seat": "興道",
-   "jun_name": "洋州郡",
+   "jun_name": "洋川郡",
    "vol": "卷138",
    "county_count": 3
   },
@@ -12714,6 +12851,7 @@
    32.43
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -12763,7 +12901,7 @@
    "total": 9709,
    "tang": 13910,
    "seat": "綿谷",
-   "jun_name": "益州郡",
+   "jun_name": "益昌郡",
    "vol": "卷135",
    "county_count": 4
   },
@@ -12836,11 +12974,12 @@
    33.91
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     106.72,
-     34.55
+     106.87,
+     34.34
     ],
     [
      107.22,
@@ -12859,12 +12998,12 @@
      34.28
     ],
     [
-     106.4,
-     34.58
+     106.35,
+     34.52
     ],
     [
-     106.72,
-     34.55
+     106.87,
+     34.34
     ]
    ]
   ],
@@ -12954,6 +13093,7 @@
    33.33
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13072,6 +13212,7 @@
    33.74
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13185,12 +13326,9 @@
    32.94
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     103.98,
-     33.35
-    ],
     [
      104.69,
      33.54
@@ -13200,24 +13338,20 @@
      32.7
     ],
     [
-     105.21,
-     32.61
+     105.12,
+     32.53
     ],
     [
-     104.8,
-     32.25
-    ],
-    [
-     104.41,
-     32.24
-    ],
-    [
-     104.24,
-     32.42
+     104.13,
+     32.81
     ],
     [
      103.98,
      33.35
+    ],
+    [
+     104.69,
+     33.54
     ]
    ]
   ],
@@ -13314,6 +13448,7 @@
    33.26
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -13421,6 +13556,7 @@
    31.92
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13444,8 +13580,12 @@
      31.27
     ],
     [
-     119.31,
-     31.19
+     119.41,
+     31.22
+    ],
+    [
+     119.19,
+     31.4
     ],
     [
      119.11,
@@ -13545,6 +13685,7 @@
    31.6
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13659,6 +13800,7 @@
    31.43
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13700,7 +13842,7 @@
    "total": 35249,
    "tang": 109500,
    "seat": "吳長洲",
-   "jun_name": "",
+   "jun_name": "吳郡",
    "vol": "卷091",
    "county_count": 6
   },
@@ -13790,12 +13932,9 @@
    30.16
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     119.2,
-     30.89
-    ],
     [
      120.13,
      30.2
@@ -13809,16 +13948,16 @@
      29.66
     ],
     [
-     118.67,
-     30.27
+     118.78,
+     30.21
     ],
     [
-     118.62,
-     30.43
+     119.36,
+     30.77
     ],
     [
-     119.2,
-     30.89
+     120.13,
+     30.2
     ]
    ]
   ],
@@ -13837,7 +13976,7 @@
    "seat": "錢塘",
    "jun_name": "餘杭郡",
    "vol": "卷093",
-   "county_count": 11
+   "county_count": 12
   },
   "zhen_id": "zhen_81861a5d"
  },
@@ -13910,6 +14049,7 @@
    30.81
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -13933,12 +14073,12 @@
      30.2
     ],
     [
-     119.2,
-     30.89
+     119.36,
+     30.77
     ],
     [
-     119.31,
-     31.19
+     119.41,
+     31.22
     ],
     [
      119.54,
@@ -14029,8 +14169,13 @@
    29.59
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     118.78,
+     30.21
+    ],
     [
      119.7,
      29.66
@@ -14044,12 +14189,12 @@
      29.42
     ],
     [
-     118.67,
-     30.27
+     118.66,
+     30.17
     ],
     [
-     119.7,
-     29.66
+     118.78,
+     30.21
     ]
    ]
   ],
@@ -14143,6 +14288,7 @@
    29.76
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14190,7 +14336,7 @@
    "seat": "會稽山陰兩",
    "jun_name": "會稽郡",
    "vol": "卷096",
-   "county_count": 9
+   "county_count": 10
   },
   "zhen_id": "zhen_6b3e7988"
  },
@@ -14253,6 +14399,7 @@
    29.23
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14304,7 +14451,7 @@
    "seat": "金華",
    "jun_name": "東陽郡",
    "vol": "卷097",
-   "county_count": 3
+   "county_count": 7
   },
   "zhen_id": "zhen_6b3e7988"
  },
@@ -14377,6 +14524,7 @@
    28.89
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14422,7 +14570,7 @@
    "total": 19859,
    "tang": 27100,
    "seat": "安信",
-   "jun_name": "安信郡",
+   "jun_name": "信安郡",
    "vol": "卷097",
    "county_count": 5
   },
@@ -14504,6 +14652,7 @@
    28.21
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14549,7 +14698,7 @@
    "total": 20586,
    "tang": 19700,
    "seat": "廉水",
-   "jun_name": "",
+   "jun_name": "縉雲郡",
    "vol": "卷099",
    "county_count": 6
   },
@@ -14623,6 +14772,7 @@
    27.9
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14684,7 +14834,7 @@
    "total": 40740,
    "tang": 16100,
    "seat": "永嘉",
-   "jun_name": "",
+   "jun_name": "永嘉郡",
    "vol": "卷099",
    "county_count": 4
   },
@@ -14759,6 +14909,7 @@
    28.92
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14870,6 +15021,7 @@
    29.81
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -14926,8 +15078,8 @@
    "ke": 16803,
    "total": 27681,
    "tang": 42400,
-   "seat": "",
-   "jun_name": "",
+   "seat": "鄮",
+   "jun_name": "奉化郡",
    "vol": "卷098",
    "county_count": 6
   },
@@ -15008,6 +15160,7 @@
    29.82
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15076,8 +15229,8 @@
   "east_west_li": 252,
   "north_south_li": 246,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "三漢安陸縣地，晉於今州西臨嶂山下置沌陽縣，江夏郡自上昶城移理為。後郡又移理夏口，沌陽縣屬郡下不改，入陳廢，隋開皇九年置戍，十七年廢戍，改置漢津縣，屬沔陽郡，大業二年改為漢陽縣。武德四年，分沔陽郡於漢陽縣置沔州及縣，並自臨嶂山下改移於今理",
+  "intro_ja": "（底本に「三漢」とあり、「本漢」の誤写か）漢の安陸県の地である。晋が現在の州治の西の臨嶂山下に沌陽県を置き、江夏郡を上昶城からここに移した。のち郡はまた夏口に移ったが、沌陽県はそのまま郡に属し、陳に入ると廃止された。隋の開皇九年（589年）に戍を置き、十七年に戍を廃して漢津県を改めて置き、沔陽郡に属させた。大業二年（606年）に漢陽県と改めた。武徳四年（621年）、沔陽郡を分けて漢陽県に沔州と県を置き、いずれも臨嶂山下から現在の治所へ移した。",
   "badao": [
    {
     "direction": "西北",
@@ -15137,6 +15290,7 @@
    30.55
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15264,6 +15418,7 @@
    31.39
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15308,8 +15463,8 @@
    "ke": 8311,
    "total": 12587,
    "tang": 22221,
-   "seat": "",
-   "jun_name": "",
+   "seat": "安陸",
+   "jun_name": "安陸郡",
    "vol": "卷132",
    "county_count": 5
   },
@@ -15382,6 +15537,7 @@
    31.04
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15423,7 +15579,7 @@
    "total": 11032,
    "tang": 11512,
    "seat": "黄岡",
-   "jun_name": "齊東郡",
+   "jun_name": "齊安郡",
    "vol": "卷131",
    "county_count": 3
   },
@@ -15497,6 +15653,7 @@
    30.49
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15545,8 +15702,8 @@
    "ke": 14817,
    "total": 28936,
    "tang": 11100,
-   "seat": "",
-   "jun_name": "",
+   "seat": "蘄春",
+   "jun_name": "蘄春郡",
    "vol": "卷127",
    "county_count": 4
   },
@@ -15627,11 +15784,16 @@
    29.37
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     112.53,
-     30.03
+     112.46,
+     29.69
+    ],
+    [
+     112.76,
+     29.97
     ],
     [
      113.51,
@@ -15654,8 +15816,8 @@
      29.27
     ],
     [
-     112.53,
-     30.03
+     112.46,
+     29.69
     ]
    ]
   ],
@@ -15749,6 +15911,7 @@
    28.67
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15788,7 +15951,7 @@
    "seat": "南昌",
    "jun_name": "豫章郡",
    "vol": "卷106",
-   "county_count": 7
+   "county_count": 8
   },
   "zhen_id": "zhen_97620080"
  },
@@ -15866,6 +16029,7 @@
    29.01
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -15919,7 +16083,7 @@
    "total": 45918,
    "tang": 40899,
    "seat": "鄱陽",
-   "jun_name": "",
+   "jun_name": "鄱陽郡",
    "vol": "卷107",
    "county_count": 5
   },
@@ -15942,8 +16106,8 @@
   "east_west_li": 1402,
   "north_south_li": 1339,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "孫權嘉禾五年，分廬陵立南部都尉，理雩都，晉武帝太康三年罷都尉，立為南康郡，至永和五年移理贛。隋開皇九年平陳，罷南康郡為虔州，大業三年罷虔州，復為南康郡。武德五年，又再置虔州，蓋取虔化水為名也",
+  "intro_ja": "孫権の嘉禾五年（236年）、廬陵を分けて南部都尉を立て、雩都に治した。晋の武帝の太康三年（282年）に都尉を廃して南康郡を立て、永和五年（349年）に贛へ治所を移した。隋の開皇九年（589年）に陳を平らげ、南康郡を廃して虔州とした。大業三年（607年）に虔州を廃して再び南康郡とした。武徳五年（622年）にまた再び虔州を置いたが、けだし虔化水を名としたものである。",
   "badao": [
    {
     "direction": "西北",
@@ -15996,6 +16160,7 @@
    25.81
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16047,7 +16212,7 @@
    "seat": "贑",
    "jun_name": "南康郡",
    "vol": "卷108",
-   "county_count": 15
+   "county_count": 16
   },
   "zhen_id": "zhen_97620080"
  },
@@ -16120,6 +16285,7 @@
    26.79
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16242,6 +16408,7 @@
    29.66
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16356,6 +16523,7 @@
    27.8
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16396,8 +16564,8 @@
    "ke": 34903,
    "total": 79703,
    "tang": 23100,
-   "seat": "",
-   "jun_name": "",
+   "seat": "宜春",
+   "jun_name": "宜春郡",
    "vol": "卷109",
    "county_count": 5
   },
@@ -16466,6 +16634,7 @@
    28.45
   ],
   "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16580,6 +16749,7 @@
    27.72
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -16701,191 +16871,64 @@
    "旌德"
   ],
   "coord": [
-   118.75,
-   30.95
+   118.76,
+   30.94
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     118.64,
-     30.34
-    ],
-    [
-     118.55,
-     30.23
-    ],
-    [
-     118.45,
-     30.22
-    ],
-    [
-     118.32,
-     30.1
-    ],
-    [
-     118.23,
-     30.16
-    ],
-    [
-     117.95,
-     30.05
-    ],
-    [
-     117.75,
-     30.05
-    ],
-    [
-     117.69,
-     30.13
-    ],
-    [
-     117.84,
-     30.2
-    ],
-    [
-     117.87,
-     30.11
-    ],
-    [
-     117.99,
-     30.23
-    ],
-    [
-     118,
-     30.32
-    ],
-    [
-     117.98,
-     30.4
-    ],
-    [
-     117.95,
-     30.48
-    ],
-    [
-     118.12,
-     30.71
-    ],
-    [
-     117.96,
-     30.8
-    ],
-    [
-     117.98,
-     30.85
-    ],
-    [
-     118.16,
-     30.91
-    ],
-    [
-     118.2,
-     31.04
-    ],
-    [
-     118.36,
-     31.01
-    ],
-    [
-     118.36,
-     31.15
-    ],
-    [
-     118.41,
-     31.18
-    ],
-    [
-     118.51,
-     31.05
-    ],
-    [
-     118.58,
-     31.3
-    ],
-    [
-     118.69,
-     31.31
-    ],
-    [
-     118.79,
-     31.23
-    ],
-    [
-     118.87,
-     31.26
-    ],
-    [
-     118.95,
-     31.24
-    ],
-    [
-     119.03,
-     31.24
-    ],
-    [
-     119.05,
-     31.18
-    ],
-    [
-     118.99,
-     31.14
-    ],
-    [
-     119.04,
-     30.93
-    ],
-    [
-     119,
-     30.87
-    ],
-    [
-     119.15,
-     30.6
-    ],
-    [
-     119.24,
-     30.62
-    ],
-    [
-     119.24,
-     30.54
-    ],
-    [
-     119.33,
-     30.54
-    ],
-    [
-     119.35,
-     30.42
+     119.19,
+     31.4
     ],
     [
      119.41,
-     30.38
+     31.22
     ],
     [
-     119.25,
-     30.35
+     119.36,
+     30.77
     ],
     [
-     119.23,
-     30.3
+     118.78,
+     30.21
     ],
     [
-     118.96,
-     30.37
+     118.66,
+     30.17
     ],
     [
-     118.73,
-     30.24
+     118.2,
+     30.42
     ],
     [
-     118.64,
-     30.34
+     118.01,
+     30.84
+    ],
+    [
+     119.19,
+     31.4
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "宣州",
+   "dao_id": "jiangnan_w",
+   "dao": "江南西道",
+   "coord": [
+    118.76,
+    30.94
+   ],
+   "zhu": 34927,
+   "ke": 12020,
+   "total": 46947,
+   "tang": 109790,
+   "seat": "宣城",
+   "jun_name": "宣城郡",
+   "vol": "卷103",
+   "county_count": 6
+  },
   "zhen_id": "zhen_b5d18ab1"
  },
  {
@@ -16958,19 +17001,16 @@
    29.67
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     118.3,
-     30.52
+     118.2,
+     30.42
     ],
     [
-     118.62,
-     30.43
-    ],
-    [
-     118.67,
-     30.27
+     118.66,
+     30.17
     ],
     [
      118.61,
@@ -16989,8 +17029,8 @@
      29.67
     ],
     [
-     118.3,
-     30.52
+     118.2,
+     30.42
     ]
    ]
   ],
@@ -17087,6 +17127,7 @@
    30.34
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17098,12 +17139,12 @@
      31.09
     ],
     [
-     117.97,
-     30.88
+     118.01,
+     30.84
     ],
     [
-     118.3,
-     30.52
+     118.2,
+     30.42
     ],
     [
      117.4,
@@ -17214,6 +17255,7 @@
    28.2
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17278,8 +17320,8 @@
   "east_west_li": 650,
   "north_south_li": 499,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦屬長沙郡，漢為酃縣地。吳分長沙之東部為湘東郡，晉以郡屬湘州。隋開皇九年罷郡為衡州，以衡山為名",
+  "intro_ja": "秦では長沙郡に属し、漢では酃県の地であった。呉が長沙の東部を分けて湘東郡とし、晋は郡を湘州に属させた。隋の開皇九年（589年）に郡を廃して衡州とし、衡山をもって名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -17343,6 +17385,7 @@
    26.89
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17415,8 +17458,8 @@
   "east_west_li": 596,
   "north_south_li": 322,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢長沙國地，（後）漢分長沙南境立桂陽郡，理郴縣，領十一縣。隋平陳改為郴州，大業中復為桂陽郡，武德四年為郴州",
+  "intro_ja": "もとは漢の長沙国の地である。後漢が長沙の南境を分けて桂陽郡を立て、郴県に治し、十一県を領した。隋は陳を平らげて郴州と改め、大業中に再び桂陽郡とし、武徳四年（621年）に郴州とした。",
   "badao": [
    {
     "direction": "西北",
@@ -17470,6 +17513,7 @@
    25.77
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17534,8 +17578,8 @@
   "east_west_li": 332,
   "north_south_li": 561,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦屬長沙郡，漢為長沙國，武帝分置零陵郡，領縣十。至宋，封晉恭帝為零陵王。隋文帝開皇九年平陳，置永州，因水為名。大業三年，復為零陵郡。武德四年，又置永州。史記舜葬九疑，即此也",
+  "intro_ja": "秦では長沙郡に属し、漢では長沙国であったが、武帝が分けて零陵郡を置き、十県を領した。宋に至り、晋の恭帝を零陵王に封じた。隋の文帝の開皇九年（589年）に陳を平らげて永州を置き、水に因んで名とした。大業三年（607年）に再び零陵郡とした。武徳四年（621年）にまた永州を置いた。『史記』に舜が九疑に葬られたとあるのは、すなわちここである。",
   "badao": [
    {
     "direction": "西北",
@@ -17591,6 +17635,7 @@
    26.21
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17655,8 +17700,8 @@
   "east_west_li": 242,
   "north_south_li": 400,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦為長沙郡之南境，漢置桂陽郡，至陳為桂陽縣。隋文帝開皇十年置連州，因黃連嶺為名。大業初改為熙平郡，武德四年復為連州",
+  "intro_ja": "秦では長沙郡の南境であり、漢は桂陽郡を置き、陳に至っては桂陽県であった。隋の文帝の開皇十年（590年）に連州を置き、黄連嶺に因んで名とした。大業の初め（605年）に熙平郡と改め、武徳四年（621年）に再び連州とした。",
   "badao": [
    {
     "direction": "西北",
@@ -17711,6 +17756,7 @@
    24.78
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17779,8 +17825,8 @@
   "east_west_li": 295,
   "north_south_li": 400,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦屬長沙郡，漢屬長沙國，武帝分長沙置零陵郡，吳分零陵置營陽郡，今州是也，以郡在營水之南，因為名。隋末陷寇賊，武德四年平蕭銑，置營州，貞觀八年改為道州",
+  "intro_ja": "秦では長沙郡に属し、漢では長沙国に属した。武帝が長沙を分けて零陵郡を置き、呉が零陵を分けて営陽郡を置いたのが現在の州であり、郡が営水の南にあるため名とした。隋の末に寇賊に陥ったが、武徳四年（621年）に蕭銑を平らげて営州を置き、貞観八年（634年）に道州と改めた。",
   "badao": [
    {
     "direction": "西北",
@@ -17831,6 +17877,7 @@
    25.53
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -17903,8 +17950,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦為長沙郡地，漢為昭陵縣，屬零陵郡。吳分置邵郡，今州是也。宋、齊並為邵陵王國，隋開皇十年，以邵陵郡屬潭州。隋末陷於寇賊，武德四年平蕭銑，屬南梁州，貞觀十年改為邵州",
+  "intro_ja": "秦では長沙郡の地であり、漢では昭陵県で零陵郡に属した。呉が分けて邵郡（邵陵郡）を置いたのが現在の州である。宋・斉はともに邵陵王国とした。隋の開皇十年（590年）に邵陵郡をもって潭州に属させた。隋の末に寇賊に陥ったが、武徳四年（621年）に蕭銑を平らげて南梁州に属させ、貞観十年（636年）に邵州と改めた。",
   "badao": [
    {
     "direction": "西北",
@@ -17940,6 +17987,7 @@
    27.24
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18080,6 +18128,7 @@
    26.38
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18139,7 +18188,7 @@
    "seat": "閩",
    "jun_name": "長樂郡",
    "vol": "卷100",
-   "county_count": 10
+   "county_count": 11
   },
   "zhen_id": "zhen_75a4a03b"
  },
@@ -18160,8 +18209,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本秦閩中地也，漢於其地立冶縣，屬會稽郡。後漢改冶為東侯官。吳孫休永安二年，以會稽郡南部都尉分為建安郡，今州即其地也。宋、齊、梁皆以封子弟為王。開元十年罷郡，以縣屬泉州。隋氏喪亂，建安縣人擁眾自保，武德四年歸附，遂於建安縣，置建州",
+  "intro_ja": "もとは秦の閩中の地である。漢がその地に冶県を立て、会稽郡に属させた。後漢は冶を東侯官と改めた。呉の孫休の永安二年（259年）、会稽郡南部都尉を分けて建安郡としたのが現在の州の地である。宋・斉・梁はみな子弟を王に封じた。開元十年（722年）に郡を廃し、県を泉州に属させた（※底本「開元」は「開皇」の誤写か）。隋氏の喪乱の際、建安県の民が衆を擁して自衛し、武徳四年（621年）に帰附したので、ついで建安県に建州を置いた。",
   "badao": [
    {
     "direction": "西北",
@@ -18224,6 +18273,7 @@
    27.48
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18288,8 +18338,8 @@
   "east_west_li": 400,
   "north_south_li": 330,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "舊泉州本理在今閩縣，武德六年置，景雲二年改為閩州，開元中改為福州。今泉州，本南安縣也，久視元年縣人孫師業訴稱赴州遙遠，遂於南安縣東北界置武榮州，景雲二年改為泉州，即今理是也",
+  "intro_ja": "旧の泉州はもとは現在の閩県に治しており、武徳六年（623年）に置かれ、景雲二年（711年）に閩州と改め、開元中に福州と改めた。現在の泉州はもとは南安県である。久視元年（700年）、県人の孫師業が州へ赴くのが遥かに遠いと訴えたため、ついに南安県の東北界に武栄州を置き、景雲二年（711年）に泉州と改めたのが現在の治所である。",
   "badao": [
    {
     "direction": "西北",
@@ -18339,6 +18389,7 @@
    25.22
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18382,7 +18433,7 @@
    "seat": "晉江",
    "jun_name": "清源郡",
    "vol": "卷102",
-   "county_count": 7
+   "county_count": 9
   },
   "zhen_id": "zhen_75a4a03b"
  },
@@ -18403,8 +18454,8 @@
   "east_west_li": 370,
   "north_south_li": 390,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本泉州地，垂拱二年析龍溪南界置，因漳水為名。初置於今漳浦縣西八十里，開元四年改移就李澳川，即今漳縣東二百步舊城是。十二年，自州管內割屬福州，二十二年又改屬廣州，二十八年又改屬福州。乾元二年緣李澳川有瘴，遂權移州於龍溪縣置，即今州理是也",
+  "intro_ja": "もとは泉州の地である。垂拱二年（686年）に龍溪の南界を析いて置き、漳水に因んで名とした。初めは現在の漳浦県の西八十里に置いたが、開元四年（716年）に李澳川へ移した（現在の漳県〔漳浦県〕の東二百歩の旧城がそれである）。十二年に州の管内から福州に割属させ、二十二年にまた広州へ改属させ、二十八年に再び福州へ改属させた。乾元二年（759年）、李澳川に瘴気があったため、ついに仮に州を龍溪県に移して置いたのが現在の州治である。",
   "badao": [
    {
     "direction": "西北",
@@ -18453,6 +18504,7 @@
    24.73
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18525,8 +18577,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "開元二十一年，福州長史唐循忠於潮州北、廣州東、福州西光龍洞，檢責得諸州避役百姓共三千於戶，奏置州，因長汀溪以為名",
+  "intro_ja": "開元二十一年（733年）、福州長史の唐循忠が潮州の北・広州の東・福州の西の光龍洞で、諸州から役を避けていた百姓計三千余戸を検察・摘発し、上奏して州を置き、長汀溪に因んで名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -18581,6 +18633,7 @@
    25.54
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18704,31 +18757,48 @@
    "都濡"
   ],
   "coord": [
-   109.62,
-   28.04
+   108.16,
+   29.3
   ],
-  "coord_source": "CHGIS/江山時序基準点",
+  "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     110.44,
-     27.43
+     107.91,
+     29.75
     ],
     [
-     109.79,
-     27.46
+     108.44,
+     30.03
     ],
     [
-     108.97,
-     28.06
+     109.19,
+     29.91
     ],
     [
-     109.51,
-     29.18
+     109.31,
+     29.78
     ],
     [
-     110.44,
-     27.43
+     109.4,
+     29.47
+    ],
+    [
+     108.12,
+     28.8
+    ],
+    [
+     107.64,
+     28.76
+    ],
+    [
+     107.51,
+     28.99
+    ],
+    [
+     107.91,
+     29.75
     ]
    ]
   ],
@@ -18737,8 +18807,8 @@
    "dao_id": "jiangnan_w",
    "dao": "江南西道",
    "coord": [
-    109.62,
-    28.04
+    108.16,
+    29.3
    ],
    "zhu": 1279,
    "ke": 2504,
@@ -18825,6 +18895,7 @@
    29.7
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -18836,16 +18907,12 @@
      30.19
     ],
     [
-     108.35,
-     29.51
-    ],
-    [
      107.91,
-     29.07
+     29.75
     ],
     [
-     107.67,
-     28.92
+     107.51,
+     28.99
     ],
     [
      107.3,
@@ -18949,6 +19016,7 @@
    27.95
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -19059,47 +19127,36 @@
    28.55
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     108.71,
-     29.69
-    ],
-    [
-     109.03,
-     29.7
-    ],
-    [
-     109.31,
-     29.54
+     109.4,
+     29.47
     ],
     [
      109.52,
      29.34
     ],
     [
-     109.51,
-     29.18
+     109.46,
+     28.34
     ],
     [
-     108.97,
-     28.06
+     109.12,
+     28.14
     ],
     [
-     108.77,
-     27.95
+     108.72,
+     28.02
     ],
     [
-     107.91,
-     29.07
+     108.12,
+     28.8
     ],
     [
-     108.35,
-     29.51
-    ],
-    [
-     108.71,
-     29.69
+     109.4,
+     29.47
     ]
    ]
   ],
@@ -19139,8 +19196,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本古徼外蠻夷地，漢武帝元鼎六年通西南夷，置牂柯郡。隋文帝於此置涪川縣，屬黔州，煬帝改為黔安郡。貞觀四年，分思州涪川、扶陽縣置費州",
+  "intro_ja": "もとは古の徼外の蛮夷の地である。漢の武帝の元鼎六年（前111年）に西南夷に通じ、牂柯郡を置いた。隋の文帝がここに涪川県を置き、黔州に属させ、煬帝が黔安郡と改めた。貞観四年（630年）、思州の涪川・扶陽県を分けて費州を置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -19189,19 +19246,24 @@
    28.32
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     107.91,
-     29.07
+     107.64,
+     28.76
     ],
     [
-     108.77,
-     27.95
+     108.12,
+     28.8
     ],
     [
-     108.3,
-     27.44
+     108.72,
+     28.02
+    ],
+    [
+     108.11,
+     27.54
     ],
     [
      107.88,
@@ -19212,12 +19274,8 @@
      28.52
     ],
     [
-     107.67,
-     28.92
-    ],
-    [
-     107.91,
-     29.07
+     107.64,
+     28.76
     ]
    ]
   ],
@@ -19257,8 +19315,8 @@
   "east_west_li": 210,
   "north_south_li": 189,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "周屬雍州，戰國時為巴國界，秦為巴郡之地，漢為巴郡江州之境。其男女露頭徒跣，衣皆左衽。周閔帝拓定巴境，以江州置七州郡。武德二年，割渝州置，領六縣。又改為僰州，四年復為南州",
+  "intro_ja": "周では雍州に属し、戦国時代は巴国の界であり、秦では巴郡の地、漢では巴郡江州の境であった。その地の男女は頭を露わにして裸足で歩き、衣服はみな左前である。周の閔帝が巴の境を切り開き、江州をもって七州郡を置いた。武徳二年（619年）、渝州を割いて置き、六県を領した。また僰州と改め、四年に再び南州とした。",
   "badao": [
    {
     "direction": "東北",
@@ -19306,6 +19364,7 @@
    28.98
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -19347,7 +19406,7 @@
    "total": null,
    "tang": 443,
    "seat": "南川",
-   "jun_name": "南州郡",
+   "jun_name": "南川郡",
    "vol": "卷122",
    "county_count": 2
   },
@@ -19408,6 +19467,7 @@
    28.55
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -19511,6 +19571,7 @@
    28.75
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -19571,8 +19632,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本西南徼外蠻夷夜郎、且蘭之地。戰國屬楚，秦亦常置吏，至漢武帝平西南夷，置牂柯郡。貞觀元年，於牂柯北界置麟州，十一年省。十三年置播州。景龍二年置都督府，先天二年罷",
+  "intro_ja": "もとは西南徼外の蛮夷である夜郎・且蘭の地である。戦国時代は楚に属し、秦もかつて吏を置いたが、漢の武帝が西南夷を平らげて牂柯郡を置いた。貞観元年（627年）、牂柯の北界に麟州を置き、十一年に省いた。十三年に播州を置いた。景龍二年（708年）に都督府を置き、先天二年（713年）に廃した。",
   "badao": [
    {
     "direction": "東北",
@@ -19621,6 +19682,7 @@
    27.7
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -19755,20 +19817,9 @@
    28.45
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     109.52,
-     29.34
-    ],
-    [
-     110.07,
-     29.66
-    ],
-    [
-     110.51,
-     29.69
-    ],
     [
      110.73,
      29.43
@@ -19782,12 +19833,32 @@
      27.42
     ],
     [
-     109.51,
-     29.18
+     110.03,
+     27.65
+    ],
+    [
+     109.46,
+     28.34
     ],
     [
      109.52,
      29.34
+    ],
+    [
+     109.91,
+     29.6
+    ],
+    [
+     110.23,
+     29.69
+    ],
+    [
+     110.51,
+     29.69
+    ],
+    [
+     110.73,
+     29.43
     ]
    ]
   ],
@@ -19827,8 +19898,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢辰州盧陽之地，垂拱三年以地界闊遠，分置錦州，以州理前溪，水多文石，望之似錦，因名。長安四年移於伏溪水灣曲中置，即今理是。惟東面平地，餘三面並臨溪岸",
+  "intro_ja": "もとは漢の辰州盧陽の地である。垂拱三年（687年）、地界が広遠であるため分けて錦州を置き、州治の前の渓に文様のある石が多く、望むと錦のように見えたので名とした。長安四年（704年）、伏渓水の湾曲の中に移して置いたのが現在の治所である。東面のみが平地で、残りの三面はみな渓岸に臨んでいる。",
   "badao": [
    {
     "direction": "東北",
@@ -19879,6 +19950,7 @@
    27.85
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -19989,6 +20061,7 @@
    26.91
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -20252,6 +20325,7 @@
    28.98
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -20481,6 +20555,7 @@
    27.2
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -20541,8 +20616,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢武陽縣地，貞觀八年於此置夜郎，屬巫州。長安四年於此置舞州，開元十三年改為鶴州，二十年又改為業州，大曆五年又改為獎州",
+  "intro_ja": "もとは漢の武陽県の地である。貞観八年（634年）、ここに夜郎を置いて巫州に属させた。長安四年（704年）、ここに舞州を置き、開元十三年（725年）に鶴州と改め、二十年にまた業州と改め、大暦五年（770年）にさらに奨州と改めた。",
   "badao": [
    {
     "direction": "北",
@@ -20591,27 +20666,24 @@
    27.35
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     109.72,
-     27.51
+     109.88,
+     27.54
     ],
     [
-     109.79,
-     27.46
+     108.67,
+     26.55
     ],
     [
-     108.49,
-     26.4
+     109.03,
+     27.37
     ],
     [
-     108.34,
-     27.23
-    ],
-    [
-     109.72,
-     27.51
+     109.88,
+     27.54
     ]
    ]
   ],
@@ -20726,6 +20798,7 @@
    30.67
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -20794,8 +20867,8 @@
   "east_west_li": 176,
   "north_south_li": 71,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之地，漢分梁州為益州，即漢益州繁縣地也。垂拱二年，於此置彭州，以岷山導江，江出山處，兩山相對，古謂之天彭門，因取以名州",
+  "intro_ja": "『禹貢』梁州の地である。漢が梁州を分けて益州としたが、ここは漢の益州繁県の地である。垂拱二年（686年）、ここに彭州を置いた。岷山から導かれる江（長江）が山を出る所で二つの山が相対し、古よりこれを「天彭門」と呼んだことから、取って州名とした。",
   "badao": [
    {
     "direction": "東北",
@@ -20821,6 +20894,7 @@
    30.99
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -20885,8 +20959,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦滅蜀，為蜀郡。在漢為郡之江原縣也。李雄據蜀，分為漢原郡，晉穆帝改為晉原郡。後魏平蜀後，移犍為郡理此東三十里，因省晉原郡以並之，仍於此西十里立多融縣，取舊郡名也。隋開皇三年改屬益州，皇朝初因之，垂拱二年割晉原等四縣屬蜀州",
+  "intro_ja": "『禹貢』梁州の地域である。秦が蜀を滅ぼして蜀郡とした。漢では郡の江原県であった。李雄が蜀に拠ると分けて漢原郡とし、晋の穆帝が晋原郡と改めた。後魏は蜀を平定したのち、犍為郡をここの東三十里に移し、晋原郡を省いて併合し、ここの西十里に多融県を立てて旧郡の名を取った。隋の開皇三年（583年）に益州へ改属させ、唐朝も初めはこれに従ったが、垂拱二年（686年）に晋原など四県を割いて蜀州に属させた。",
   "badao": [
    {
     "direction": "東北",
@@ -20936,6 +21010,7 @@
    30.63
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21000,8 +21075,8 @@
   "east_west_li": 68,
   "north_south_li": 199,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦為蜀郡地，漢分蜀郡為廣漢郡，今州即廣漢郡之雒縣也。隋開皇三年罷郡，縣屬益州。皇朝初因之，至垂拱二年於雒縣分置漢州",
+  "intro_ja": "『禹貢』梁州の地域である。秦では蜀郡の地であり、漢が蜀郡を分けて広漢郡を置いたが、現在の州は広漢郡の雒県である。隋の開皇三年（583年）に郡を廃し、県は益州に属した。唐朝も初めはこれに従ったが、垂拱二年（686年）に至り雒県において分けて漢州を置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -21052,6 +21127,7 @@
    30.98
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21120,8 +21196,8 @@
   "east_west_li": 208,
   "north_south_li": 120,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦為蜀郡地，今州即蜀郡之臨邛縣地也。宋及齊、梁不置郡縣，唯豪家能服獠者名為保主，總屬益州。梁益州刺史蕭範於浦水口立柵為城以備生獠，名為蒲口頓，武陵王蕭紀於蒲口頓改置邛州，南接邛來山，因以為名，領依政一縣。隋大業二年廢，以縣屬雅州。武德元年，割雅州依政等五縣置邛州",
+  "intro_ja": "『禹貢』梁州の地域である。秦では蜀郡の地であり、現在の州は蜀郡の臨邛県の地である。宋および斉・梁は郡県を置かず、ただ豪家で獠族を服従させ得る者を「保主」と呼び、総じて益州に属させた。梁の益州刺史の蕭範が浦水口に柵を立てて城とし、生獠に備えて蒲口頓と名づけたが、武陵王蕭紀が蒲口頓を改めて邛州を置き、南に邛来山に接するのを名として、依政の一県を領した。隋の大業二年（606年）に廃して県を雅州に属させた。武徳元年（618年）、雅州の依政など五県を割いて邛州を置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -21174,16 +21250,9 @@
    30.48
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     102.2,
-     30.64
-    ],
-    [
-     103.08,
-     30.9
-    ],
     [
      103.41,
      30.78
@@ -21193,16 +21262,20 @@
      30.32
     ],
     [
-     102.88,
-     30.03
+     103.29,
+     30.17
     ],
     [
-     102.19,
-     30.51
+     102.61,
+     30.76
     ],
     [
-     102.2,
-     30.64
+     103.08,
+     30.9
+    ],
+    [
+     103.41,
+     30.78
     ]
    ]
   ],
@@ -21242,8 +21315,8 @@
   "east_west_li": 213,
   "north_south_li": 188,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦為蜀郡地，漢武帝分置犍為郡，今州即犍為郡之牛鞞（音髀。）縣也。李雄據蜀，夷獠內侵，因茲荒廢。南齊於此置牛鞞戍，隋仁壽三年於此置簡州，因境有賴箭池為名。大業二年省，武德三年復置",
+  "intro_ja": "『禹貢』梁州の地域である。秦では蜀郡の地であり、漢の武帝が分けて犍為郡を置いたが、現在の州は犍為郡の牛鞞（音は髀）県である。李雄が蜀に拠ると、夷獠が内に侵して荒廃した。南斉がここに牛鞞戍を置き、隋の仁寿三年（603年）に簡州を置き、境内に頼箭池があるのを名とした。大業二年（606年）に省き、武徳三年（620年）に再び置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -21298,6 +21371,7 @@
    30.39
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21366,8 +21440,8 @@
   "east_west_li": 348,
   "north_south_li": 133,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦並屬，為屬郡。在漢即犍為郡資中縣地也。李雄之亂，夷獠居之。後魏廢帝二年析武康郡之陽安縣置資州，取資水為名也。隋大業三年，改為資陽郡，武德元年復為資州",
+  "intro_ja": "『禹貢』梁州の地域である。秦の併呑のとき蜀郡に属した。漢では犍為郡資中県の地である。李雄の乱で夷獠が居住した。後魏の廃帝二年（553年）、武康郡の陽安県を析いて資州を置き、資水を取って名とした。隋の大業三年（607年）に資陽郡と改め、武徳元年（618年）に再び資州とした。",
   "badao": [
    {
     "direction": "東北",
@@ -21427,6 +21501,7 @@
    29.76
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21442,16 +21517,12 @@
      29.67
     ],
     [
-     105.26,
-     29.39
+     105.27,
+     29.55
     ],
     [
-     104.98,
-     29.21
-    ],
-    [
-     104.91,
-     29.22
+     104.76,
+     29.43
     ],
     [
      104.49,
@@ -21476,7 +21547,7 @@
    "total": 20829,
    "tang": 29600,
    "seat": "盤石",
-   "jun_name": "貴陽郡",
+   "jun_name": "資陽郡",
    "vol": "卷076",
    "county_count": 4
   },
@@ -21554,6 +21625,7 @@
    29.55
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21577,8 +21649,12 @@
      28.37
     ],
     [
-     103.18,
-     29.6
+     103.21,
+     29.45
+    ],
+    [
+     103.33,
+     29.66
     ],
     [
      103.86,
@@ -21686,31 +21762,28 @@
    28.75
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     104.91,
-     29.22
+     104.6,
+     29.13
     ],
     [
-     104.98,
-     29.21
+     105.04,
+     28.78
     ],
     [
      105.22,
      27.64
     ],
     [
-     104.96,
-     27.54
+     104.8,
+     27.51
     ],
     [
-     104.64,
-     27.5
-    ],
-    [
-     104.32,
-     27.54
+     104.48,
+     27.51
     ],
     [
      104.02,
@@ -21729,8 +21802,8 @@
      28.95
     ],
     [
-     104.91,
-     29.22
+     104.6,
+     29.13
     ]
    ]
   ],
@@ -21818,51 +21891,64 @@
    "榮經"
   ],
   "coord": [
-   102.96,
-   30.25
+   103.01,
+   29.98
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     103.261,
-     30.25
+     103.21,
+     29.45
     ],
     [
-     103.1728,
-     30.4338
+     101.79,
+     30.26
     ],
     [
-     102.96,
-     30.51
+     101.93,
+     30.61
     ],
     [
-     102.7472,
-     30.4338
+     102.09,
+     30.82
     ],
     [
-     102.659,
-     30.25
+     102.61,
+     30.76
     ],
     [
-     102.7472,
-     30.0662
+     103.29,
+     30.17
     ],
     [
-     102.96,
-     29.99
+     103.33,
+     29.66
     ],
     [
-     103.1728,
-     30.0662
-    ],
-    [
-     103.261,
-     30.25
+     103.21,
+     29.45
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "雅州",
+   "dao_id": "jiannan_w",
+   "dao": "劍南西道",
+   "coord": [
+    103.01,
+    29.98
+   ],
+   "zhu": 80735,
+   "ke": 3826,
+   "total": 84561,
+   "tang": 10890,
+   "seat": "嚴道",
+   "jun_name": "盧山郡",
+   "vol": "卷077",
+   "county_count": 5
+  },
   "zhen_id": "zhen_6eb7b2b2"
  },
  {
@@ -21934,6 +22020,7 @@
    30.02
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -21949,12 +22036,12 @@
      29.85
     ],
     [
-     103.18,
-     29.6
+     103.33,
+     29.66
     ],
     [
-     102.88,
-     30.03
+     103.29,
+     30.17
     ],
     [
      103.71,
@@ -22047,6 +22134,7 @@
    32.64
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22054,8 +22142,12 @@
      33.35
     ],
     [
-     104.24,
-     32.42
+     104.13,
+     32.81
+    ],
+    [
+     104.03,
+     32.39
     ],
     [
      103.56,
@@ -22088,7 +22180,7 @@
    "total": null,
    "tang": 1076,
    "seat": "嘉城",
-   "jun_name": "交州郡",
+   "jun_name": "交川郡",
    "vol": "卷081",
    "county_count": 7
   },
@@ -22111,8 +22203,8 @@
   "east_west_li": 478,
   "north_south_li": 360,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。本冉駹國，漢武帝破南越，冉駹等皆震恐，請臣置吏，元鼎元年以冉駹為汶山郡，今州即漢蜀郡汶江縣也。周保定四年立汶州，隋開皇五年改為會州，大業三年罷會州為汶山郡。武德三年，改置南會州總管府，貞觀八年改為茂州，以茂滋山為名",
+  "intro_ja": "『禹貢』梁州の地域である。もとは冉駹国で、漢の武帝が南越を破ると冉駹らは皆震え恐れ、臣下となって吏を置くことを請うた。元鼎元年（前116年）に冉駹を汶山郡としたが、現在の州は漢の蜀郡汶江県である。周の保定四年（564年）に汶州を立て、隋の開皇五年（585年）に会州と改め、大業三年（607年）に会州を廃して汶山郡とした。武徳三年（620年）に南会州総管府と改め置き、貞観八年（634年）に茂州と改め、茂滋山をもって名とした。",
   "badao": [
    {
     "direction": "東北",
@@ -22168,6 +22260,7 @@
    31.68
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22175,8 +22268,12 @@
      31.78
     ],
     [
-     104.36,
-     32.14
+     104.18,
+     32.06
+    ],
+    [
+     104.33,
+     31.91
     ],
     [
      104.26,
@@ -22232,8 +22329,8 @@
   "east_west_li": 330,
   "north_south_li": 170,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。本秦、漢徼外羌也，武帝元鼎中開為縣，今州即漢蜀郡蠶陵縣之地也。梁太清中，武陵王蕭紀於蠶陵舊縣置鐵州，尋廢。周武帝天和元年討蠶陵羌，又於七頃山下置翼州，以翼針水為名。隋大來三年省州，改置和山鎮，以翼水等三縣屬會州。武德元年重置翼州。其城西枕大江，南面臨溪",
+  "intro_ja": "『禹貢』梁州の地域である。もとは秦・漢の徼外の羌であり、武帝の元鼎年中（前116年〜前111年）に開いて県とした。現在の州は漢の蜀郡蚕陵県の地である。梁の太清中、武陵王蕭紀が蚕陵旧県に鉄州を置いたが、ほどなく廃した。周の武帝の天和元年（566年）に蚕陵羌を討ち、また七頃山下に翼州を置き、翼針水をもって名とした。隋の大業三年（607年）（底本「大来」は誤写）に州を省いて和山鎮に改め置き、翼水など三県を会州に属させた。武徳元年（618年）に再び翼州を置いた。その城は西に大江を枕にし、南面は渓に臨んでいる。",
   "badao": [
    {
     "direction": "東北",
@@ -22282,6 +22379,7 @@
    32.04
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22293,16 +22391,12 @@
      32.33
     ],
     [
-     104.24,
-     32.42
+     104.03,
+     32.39
     ],
     [
-     104.41,
-     32.24
-    ],
-    [
-     104.36,
-     32.14
+     104.18,
+     32.06
     ],
     [
      103.6,
@@ -22350,8 +22444,8 @@
   "east_west_li": 325,
   "north_south_li": 253,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本徼外羌冉駹之別種也，初蜀將薑維與忠北討汶山叛羌，此其地也，今名薑維城，即維所築。自晉以後，羌夷或降或叛。隋開皇四年，討叛羌，以其地置薛城戍，屬會州，後又沒賊。武德七年，白狗羌首領內附，於薑維城置維州以統之。其城甚險固，乾元二年沒西戎",
+  "intro_ja": "もとは徼外の羌である冉駹の別種である。初め蜀の将・姜維と（鄧艾・鍾会ではなく底本「與忠」）が北の汶山の叛羌を討ったのがこの地であり、現在の姜維城は姜維が築いたものである。晋以後、羌夷はあるいは降りあるいは叛いた。隋の開皇四年（584年）に叛羌を討ち、その地に薛城戍を置いて会州に属させたが、のちまた賊に没した。武徳七年（624年）、白狗羌の首領が内附したので、姜維城に維州を置いて統括させた。その城は甚だ険固であったが、乾元二年（759年）に西戎（吐蕃）に没した。",
   "badao": [
    {
     "direction": "東北",
@@ -22406,6 +22500,7 @@
    31.44
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22425,8 +22520,12 @@
      30.9
     ],
     [
-     102.2,
-     30.65
+     102.61,
+     30.76
+    ],
+    [
+     102.08,
+     30.82
     ],
     [
      102.07,
@@ -22455,7 +22554,7 @@
    "total": 6648,
    "tang": 81179,
    "seat": "薛城",
-   "jun_name": "",
+   "jun_name": "維川郡",
    "vol": "卷078",
    "county_count": 24
   },
@@ -22478,8 +22577,8 @@
   "east_west_li": 268,
   "north_south_li": 135,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢蠶陵縣地，貞觀二十一年割松州通軌縣置當州，仍以羌首領為刺史",
+  "intro_ja": "もとは漢の蚕陵県の地である。貞観二十一年（647年）、松州の通軌県を割いて当州を置き、そのまま羌の首領を刺史とした。",
   "badao": [
    {
     "direction": "東北",
@@ -22529,6 +22628,7 @@
    32.25
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22601,8 +22701,8 @@
   "east_west_li": 160,
   "north_south_li": 80,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "顯慶元年分當州置，在悉唐川，因以為名。其首領任刺史",
+  "intro_ja": "顕慶元年（656年）に当州を分けて置き、悉唐川にあるため名とした。その首領を刺史に任じた。",
   "badao": [
    {
     "direction": "東北",
@@ -22651,6 +22751,7 @@
    31.95
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -22715,8 +22816,8 @@
   "east_west_li": 320,
   "north_south_li": 230,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢蠶陵縣地，天授元年於此置靜州。其城據山，甚險固",
+  "intro_ja": "もとは漢の蚕陵県の地である。天授元年（690年）にここに静州を置いた。その城は山に拠り、甚だ険固である。",
   "badao": [
    {
     "direction": "東北",
@@ -22771,12 +22872,9 @@
    31.85
   ],
   "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     103.15,
-     32.04
-    ],
     [
      103.22,
      31.82
@@ -22796,6 +22894,10 @@
     [
      103.15,
      32.04
+    ],
+    [
+     103.22,
+     31.82
     ]
    ]
   ],
@@ -22835,8 +22937,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢、賦：開元貢，麝香，當歸，羌活。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "儀鳳二年置，以山多柘木，因以為名。其城四面險阻，易於固守。有安戎江、蓬婆水，在州南三十里",
+  "intro_ja": "儀鳳二年（677年）に置き、山に柘の木が多いため名とした。その城は四面険阻で固守しやすい。安戎江・蓬婆水があり、州の南三十里にある。",
   "badao": [
    {
     "direction": "東北",
@@ -22878,6 +22980,7 @@
    31.6
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -22938,8 +23041,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢、賦：",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "開元二十四年，析靜州部落於柘州西置",
+  "intro_ja": "開元二十四年（736年）、静州の部落を析いて柘州の西に置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -22982,6 +23085,7 @@
    31.9
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -23058,8 +23162,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢、賦：元和貢：當歸三斤半，麝香。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "在合江鎮西一百二十四里。其地本名真符，天寶三年，節度使章仇兼瓊以其地險阻，又當西山要路，奏置真符營，控押一州，仍置兵於其處。五年，節度使郭虛己緣羌、項搖動，仍奏置昭德郡，乾元元年改為真州",
+  "intro_ja": "合江鎮の西百二十四里にある。その地はもと名を真符といった。天宝三年（744年）、節度使の章仇兼瓊がこの地が険阻で西山の要路に当たるため、上奏して真符営を置き、一州を統御させて兵を置いた。五年に節度使の郭虚己が羌・党項の動揺により上奏して昭徳郡を置き、乾元元年（758年）に真州と改めた。",
   "badao": [
    {
     "direction": "東北",
@@ -23103,6 +23207,7 @@
    31.65
   ],
   "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -23212,16 +23317,9 @@
    29.35
   ],
   "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     103.18,
-     29.6
-    ],
-    [
-     103.4,
-     28.37
-    ],
     [
      101.49,
      28.88
@@ -23231,24 +23329,28 @@
      29.35
     ],
     [
-     101.5,
-     29.83
+     101.44,
+     29.67
     ],
     [
-     101.77,
-     30.23
+     101.57,
+     29.98
     ],
     [
-     102.17,
-     30.5
+     101.79,
+     30.26
     ],
     [
-     102.88,
-     30.03
+     103.21,
+     29.45
     ],
     [
-     103.18,
-     29.6
+     103.4,
+     28.37
+    ],
+    [
+     101.49,
+     28.88
     ]
    ]
   ],
@@ -23265,7 +23367,7 @@
    "total": 518,
    "tang": 6850,
    "seat": "漢源",
-   "jun_name": "",
+   "jun_name": "漢源郡",
    "vol": "卷077",
    "county_count": 2
   },
@@ -23354,6 +23456,7 @@
    27.89
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -23450,8 +23553,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢雲南縣之地，武德四年，安撫大使李英以此中人多姓姚，故置姚州，為瀘南之巨屏。天寶十三年沒蕃。貞元初蠻帥異牟尋歸國，冊拜謂之南詔。九年，南詔又以其地內屬",
+  "intro_ja": "もとは漢の雲南県の地である。武徳四年（621年）、安撫大使の李英がこの地の人に姚姓が多いことから姚州を置き、瀘南の大きな防壁とした。天宝十三年（754年）に吐蕃に没した。貞元の初め（785年）に蛮帥の異牟尋が帰国し、冊拝して南詔と称した。九年、南詔がまたその地をもって内属した。",
   "badao": [
    {
     "direction": "東北",
@@ -23500,6 +23603,7 @@
    25.52
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -23560,8 +23664,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本夜郎國也，漢武帝開夜郎置犍為郡，今州即犍為郡之南廣縣也。其後蠻夷內侵，郡因荒廢。隋開皇四年中隸附，於此置協州，大業三年廢入犍為郡，武德元年開南中復協州",
+  "intro_ja": "もとは夜郎国である。漢の武帝が夜郎を開いて犍為郡を置いたが、現在の州は犍為郡の南広県である。その後、蛮夷が内に侵して郡は荒廃した。隋の開皇四年（584年）に内附したため、ここに協州を置いた。大業三年（607年）に廃して犍為郡に編入し、武徳元年（618年）に南中を開いて協州を復した。",
   "badao": [
    {
     "direction": "東北",
@@ -23592,6 +23696,7 @@
    27.2
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -23652,8 +23757,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢夜郎國地，武帝於此置朱提縣，屬犍為郡。後立為郡，在犍為郡南一千八百里，後漢省郡。諸葛亮南征，復置朱提郡。自梁、陳以來，不復賓服。隋開皇四年開置南中，立為恭州，武德元年改為曲州。朱提，山名，出善銀，食貨志曰「朱提銀重八兩名為一流」，因山名郡縣也",
+  "intro_ja": "もとは漢の夜郎国の地である。武帝がここに朱提県を置いて犍為郡に属させ、のちに郡とした（犍為郡の南千八百里にあった）。後漢は郡を省いたが、諸葛亮の南征により再び朱提郡を置いた。梁・陳以来、もはや服属しなくなった。隋の開皇四年（584年）に南中を開いて恭州を立て、武徳元年（618年）に曲州と改めた。朱提とは山の名であり、良質の銀を産し、『食貨志』に「朱提銀は重さ八両を一流となす」とある。山に因んで郡県の名としたものである。",
   "badao": [
    {
     "direction": "東北",
@@ -23677,6 +23782,7 @@
    26.9
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -23817,8 +23923,13 @@
    31.1
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     104.67,
+     31.13
+    ],
     [
      105.22,
      31.59
@@ -23846,10 +23957,6 @@
     [
      104.67,
      31.13
-    ],
-    [
-     105.22,
-     31.59
     ]
    ]
   ],
@@ -23868,7 +23975,7 @@
    "seat": "棲",
    "jun_name": "梓潼郡",
    "vol": "卷082",
-   "county_count": 11
+   "county_count": 13
   },
   "zhen_id": "zhen_49f9be25"
  },
@@ -23932,6 +24039,7 @@
    32.03
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -23947,8 +24055,12 @@
      31.59
     ],
     [
-     104.8,
-     32.25
+     104.93,
+     32.05
+    ],
+    [
+     105.12,
+     32.53
     ],
     [
      105.21,
@@ -23975,7 +24087,7 @@
    "seat": "普安",
    "jun_name": "普安郡",
    "vol": "卷084",
-   "county_count": 7
+   "county_count": 5
   },
   "zhen_id": "zhen_49f9be25"
  },
@@ -24051,11 +24163,12 @@
    31.55
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     104.8,
-     32.25
+     104.93,
+     32.05
     ],
     [
      105.22,
@@ -24070,12 +24183,12 @@
      31.45
     ],
     [
-     104.41,
-     32.24
+     104.33,
+     31.91
     ],
     [
-     104.8,
-     32.25
+     104.93,
+     32.05
     ]
    ]
   ],
@@ -24094,7 +24207,7 @@
    "seat": "巴西",
    "jun_name": "巴西郡",
    "vol": "卷083",
-   "county_count": 10
+   "county_count": 11
   },
   "zhen_id": "zhen_49f9be25"
  },
@@ -24115,8 +24228,8 @@
   "east_west_li": 120,
   "north_south_li": 190,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦為郡地，漢分置廣漢郡，今州又為廣漢郡之廣漢縣地。後分廣漢為德陽縣，東晉分置遂寧郡，周保定二年立為遂州。後因之",
+  "intro_ja": "『禹貢』梁州の地域である。秦では郡の地であり、漢が分けて広漢郡を置いたが、現在の州はまた広漢郡の広漢県の地である。のち広漢を分けて徳陽県とし、東晋が分けて遂寧郡を置き、周の保定二年（562年）に遂州を立て、のちこれに従った。",
   "badao": [
    {
     "direction": "東北",
@@ -24167,8 +24280,13 @@
    30.53
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     105.62,
+     31.06
+    ],
     [
      106.01,
      30.34
@@ -24183,15 +24301,11 @@
     ],
     [
      105.06,
-     30.57
+     30.56
     ],
     [
      105.62,
      31.06
-    ],
-    [
-     106.01,
-     30.34
     ]
    ]
   ],
@@ -24295,6 +24409,7 @@
    29.56
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -24335,7 +24450,7 @@
    "ke": 16250,
    "total": 19942,
    "tang": 6900,
-   "seat": "",
+   "seat": "巴",
    "jun_name": "南平郡",
    "vol": "卷136",
    "county_count": 4
@@ -24359,8 +24474,8 @@
   "east_west_li": 324,
   "north_south_li": 639,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。春秋時為巴國，秦滅之，以為巴郡。今州即漢巴郡之墊江縣地也，宋文帝元嘉中，於此置東宕渠郡，後魏恭帝於東宕渠郡改置合州，以涪江自梓、遂州來，至州南與喜陵江合流，因名合州",
+  "intro_ja": "『禹貢』梁州の地域である。春秋時代は巴国であり、秦が滅ぼして巴郡とした。現在の州は漢の巴郡の墊江県の地である。宋の文帝の元嘉中にここに東宕渠郡を置き、後魏の恭帝が東宕渠郡を改めて合州を置いた。涪江が梓州・遂州から流れてきて州の南で嘉陵江（底本「喜陵江」）と合流するため、合州と名づけた。",
   "badao": [
    {
     "direction": "東北",
@@ -24406,6 +24521,7 @@
    29.97
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -24470,8 +24586,8 @@
   "east_west_li": 278,
   "north_south_li": 393,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦、漢為巴、蜀二郡之地，今州即漢之資中、牛鞞、音髀墊江、後漢之德陽四縣之地，周武帝於此立普州，隋大業二年罷普州，以所領縣屬資州。武德二年重置",
+  "intro_ja": "『禹貢』梁州の地域である。秦・漢では巴・蜀の二郡の地であり、現在の州は漢の資中・牛鞞（音は髀）・墊江および後漢の徳陽の四県の地である。周の武帝がここに普州を立て、隋の大業二年（606年）に普州を廃して所領の県を資州に属させた。武徳二年（619年）に再び置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -24523,6 +24639,7 @@
    30.1
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -24583,8 +24700,8 @@
   "east_west_li": 183,
   "north_south_li": 156,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "禹貢梁州之域。秦為蜀郡地，在漢即犍為郡之南安縣地，李雄據蜀後，夷獠居之，所謂鐵山生獠也。隋開皇十三年置大牢縣，武德元年割資州大牢、威遠二縣，於公井鎮置榮州，取榮德山為名也",
+  "intro_ja": "『禹貢』梁州の地域である。秦では蜀郡の地であり、漢では犍為郡の南安県の地である。李雄が蜀に拠ってのち、夷獠が居住し、いわゆる鉄山の生獠であった。隋の開皇十三年（593年）に大牢県を置き、武徳元年（618年）、資州の大牢・威遠の二県を割いて公井鎮に栄州を置き、栄徳山を取って名とした。",
   "badao": [
    {
     "direction": "東北",
@@ -24642,8 +24759,13 @@
    29.46
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     104.6,
+     29.13
+    ],
     [
      104.02,
      28.95
@@ -24657,12 +24779,12 @@
      29.82
     ],
     [
-     104.91,
-     29.22
+     104.76,
+     29.43
     ],
     [
-     104.02,
-     28.95
+     104.6,
+     29.13
     ]
    ]
   ],
@@ -24679,7 +24801,7 @@
    "total": 66715,
    "tang": 5639,
    "seat": "旭川",
-   "jun_name": "和益郡",
+   "jun_name": "和義郡",
    "vol": "卷085",
    "county_count": 5
   },
@@ -24766,6 +24888,7 @@
    30.0
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -24882,8 +25005,13 @@
    28.87
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     105.42,
+     29.34
+    ],
     [
      106.04,
      29.13
@@ -24901,20 +25029,20 @@
      27.65
     ],
     [
+     105.44,
+     27.62
+    ],
+    [
      105.22,
      27.64
     ],
     [
-     104.98,
-     29.21
+     105.04,
+     28.78
     ],
     [
-     105.26,
-     29.39
-    ],
-    [
-     106.04,
-     29.13
+     105.42,
+     29.34
     ]
    ]
   ],
@@ -24933,7 +25061,7 @@
    "seat": "瀘川",
    "jun_name": "瀘川郡",
    "vol": "卷088",
-   "county_count": 62
+   "county_count": 53
   },
   "zhen_id": "zhen_49f9be25"
  },
@@ -25017,51 +25145,60 @@
    "清川"
   ],
   "coord": [
-   104.7,
-   32.4
+   104.53,
+   32.41
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     105.0079,
-     32.4
+     104.13,
+     32.81
     ],
     [
-     104.9177,
-     32.5838
+     105.12,
+     32.53
     ],
     [
-     104.7,
-     32.66
+     104.93,
+     32.05
     ],
     [
-     104.4823,
-     32.5838
+     104.33,
+     31.91
     ],
     [
-     104.3921,
-     32.4
+     104.18,
+     32.06
     ],
     [
-     104.4823,
-     32.2162
+     104.03,
+     32.39
     ],
     [
-     104.7,
-     32.14
-    ],
-    [
-     104.9177,
-     32.2162
-    ],
-    [
-     105.0079,
-     32.4
+     104.13,
+     32.81
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "龍州",
+   "dao_id": "jiannan_e",
+   "dao": "劍南東道",
+   "coord": [
+    104.53,
+    32.41
+   ],
+   "zhu": 890,
+   "ke": 642,
+   "total": 1532,
+   "tang": 2990,
+   "seat": "江油",
+   "jun_name": "江油郡",
+   "vol": "卷084",
+   "county_count": 2
+  },
   "zhen_id": "zhen_49f9be25"
  },
  {
@@ -25132,8 +25269,13 @@
    29.7
   ],
   "coord_source": "CHGIS/考証指定基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     105.76,
+     30.13
+    ],
     [
      105.85,
      30.14
@@ -25147,8 +25289,12 @@
      29.13
     ],
     [
-     105.26,
-     29.39
+     105.42,
+     29.34
+    ],
+    [
+     105.27,
+     29.55
     ],
     [
      105.28,
@@ -25157,10 +25303,6 @@
     [
      105.76,
      30.13
-    ],
-    [
-     105.85,
-     30.14
     ]
    ]
   ],
@@ -25265,702 +25407,57 @@
    113.26,
    23.13
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     112.29,
-     21.99
-    ],
-    [
-     112.38,
-     22.03
-    ],
-    [
-     112.38,
-     22
-    ],
-    [
-     112.42,
-     22.07
-    ],
-    [
-     112.38,
-     22.04
-    ],
-    [
-     112.36,
-     22.12
-    ],
-    [
-     112.49,
-     22.25
-    ],
-    [
-     112.48,
-     22.36
-    ],
-    [
-     112.53,
-     22.41
-    ],
-    [
-     112.39,
-     22.5
-    ],
-    [
-     112.28,
-     22.4
-    ],
-    [
-     112.24,
-     22.43
-    ],
-    [
-     112.25,
-     22.5
-    ],
-    [
-     112.42,
-     22.66
-    ],
-    [
-     112.6,
-     22.56
-    ],
-    [
-     112.59,
-     22.71
-    ],
-    [
-     112.68,
-     22.77
-    ],
-    [
-     112.72,
-     22.68
-    ],
-    [
-     112.8,
-     22.73
-    ],
-    [
-     112.86,
-     22.88
-    ],
-    [
-     112.91,
-     22.87
-    ],
-    [
-     112.86,
-     23.05
-    ],
-    [
-     112.91,
-     23.14
-    ],
-    [
-     112.79,
-     23.15
-    ],
-    [
-     112.7,
-     23.3
-    ],
-    [
-     112.58,
-     23.28
-    ],
-    [
-     112.38,
-     23.37
-    ],
-    [
-     112.36,
-     23.43
-    ],
-    [
-     112.14,
-     23.51
-    ],
-    [
-     111.98,
-     23.49
-    ],
-    [
-     111.97,
-     23.65
-    ],
-    [
-     111.88,
-     23.72
-    ],
-    [
-     111.99,
-     23.97
-    ],
-    [
-     111.93,
-     23.98
-    ],
-    [
-     111.87,
-     24.21
-    ],
-    [
-     111.94,
-     24.24
-    ],
-    [
-     112.03,
-     24.19
-    ],
-    [
-     112.07,
-     24.27
-    ],
-    [
-     112.16,
-     24.19
-    ],
-    [
-     112.25,
-     24.25
-    ],
-    [
-     112.25,
-     24.4
-    ],
-    [
-     112.34,
-     24.38
-    ],
-    [
-     112.45,
-     24.28
-    ],
-    [
-     112.42,
-     24.13
-    ],
-    [
-     112.48,
-     24.12
-    ],
-    [
-     112.53,
-     24
-    ],
-    [
-     112.57,
-     23.98
-    ],
-    [
-     112.62,
-     24.22
-    ],
-    [
-     112.71,
-     24.21
-    ],
-    [
-     112.76,
-     24.32
-    ],
-    [
-     112.84,
-     24.26
-    ],
-    [
-     112.83,
-     24.13
-    ],
-    [
-     112.91,
-     24.1
-    ],
-    [
-     112.9,
-     24.05
-    ],
-    [
-     112.97,
-     24.06
-    ],
-    [
-     112.99,
-     23.96
-    ],
-    [
-     113.26,
-     23.85
-    ],
-    [
-     113.51,
-     23.97
-    ],
-    [
-     113.78,
-     23.91
-    ],
-    [
-     113.91,
-     23.93
-    ],
-    [
-     114.04,
-     23.95
-    ],
-    [
-     114.16,
-     23.97
-    ],
-    [
-     114.3,
-     23.95
-    ],
-    [
-     114.35,
-     23.89
-    ],
-    [
-     114.31,
-     23.81
-    ],
-    [
-     114.31,
+     112.78,
      23.73
     ],
     [
-     114.32,
-     23.65
+     113.84,
+     23.6
     ],
     [
-     114.19,
-     23.54
-    ],
-    [
-     114.18,
-     23.46
-    ],
-    [
-     114.04,
-     23.4
-    ],
-    [
-     114.04,
-     23.33
-    ],
-    [
-     113.89,
-     23.35
-    ],
-    [
-     113.85,
-     23.12
-    ],
-    [
-     114.07,
-     23.1
-    ],
-    [
-     114.21,
-     22.99
-    ],
-    [
-     114.23,
-     22.82
-    ],
-    [
-     114.18,
-     22.79
-    ],
-    [
-     114.21,
-     22.74
-    ],
-    [
-     114.16,
-     22.6
-    ],
-    [
-     114.32,
-     22.67
-    ],
-    [
-     114.41,
-     22.66
-    ],
-    [
-     114.5,
-     22.63
-    ],
-    [
-     114.59,
-     22.66
-    ],
-    [
-     114.49,
-     22.57
-    ],
-    [
-     114.63,
-     22.51
-    ],
-    [
-     114.5,
-     22.45
-    ],
-    [
-     114.41,
-     22.61
-    ],
-    [
-     114.27,
-     22.59
-    ],
-    [
-     114.21,
-     22.53
-    ],
-    [
-     114.34,
-     22.51
-    ],
-    [
-     114.16,
-     22.46
-    ],
-    [
-     114.19,
-     22.38
-    ],
-    [
-     114.32,
-     22.48
-    ],
-    [
-     114.4,
-     22.42
-    ],
-    [
-     114.39,
-     22.37
-    ],
-    [
-     114.27,
-     22.39
-    ],
-    [
-     114.28,
-     22.27
-    ],
-    [
-     114.26,
-     22.33
-    ],
-    [
-     114.17,
-     22.3
-    ],
-    [
-     114.12,
-     22.37
-    ],
-    [
-     113.93,
-     22.37
-    ],
-    [
-     113.91,
-     22.41
-    ],
-    [
-     114.04,
-     22.52
-    ],
-    [
-     113.94,
-     22.53
-    ],
-    [
-     113.89,
-     22.47
-    ],
-    [
-     113.92,
-     22.53
-    ],
-    [
-     113.78,
-     22.75
-    ],
-    [
-     113.67,
-     22.75
-    ],
-    [
-     113.64,
-     22.8
+     113.82,
+     22.01
     ],
     [
      113.58,
-     22.74
+     21.92
     ],
     [
-     113.53,
-     22.78
+     113.3,
+     21.88
     ],
     [
-     113.44,
-     22.73
-    ],
-    [
-     113.57,
-     22.6
-    ],
-    [
-     113.54,
-     22.41
-    ],
-    [
-     113.63,
-     22.38
-    ],
-    [
-     113.56,
-     22.19
-    ],
-    [
-     113.51,
-     22.24
-    ],
-    [
-     113.53,
+     113.03,
      22.18
     ],
     [
-     113.46,
-     22.17
-    ],
-    [
-     113.38,
-     22.22
-    ],
-    [
-     113.2,
-     21.96
-    ],
-    [
-     113.21,
-     22.08
-    ],
-    [
-     113.11,
-     22.08
-    ],
-    [
-     113.13,
-     22.19
-    ],
-    [
-     113.08,
-     22.2
-    ],
-    [
-     113,
-     22.08
-    ],
-    [
-     113.04,
-     21.95
-    ],
-    [
-     112.93,
-     21.85
-    ],
-    [
-     112.84,
-     21.97
-    ],
-    [
-     112.61,
-     21.76
-    ],
-    [
-     112.43,
-     21.83
-    ],
-    [
-     112.42,
-     21.91
-    ],
-    [
-     112.52,
-     21.96
-    ],
-    [
-     112.41,
-     21.93
-    ],
-    [
-     112.38,
-     21.98
-    ],
-    [
-     112.37,
-     21.89
-    ],
-    [
-     112.39,
-     21.82
-    ],
-    [
-     112.41,
-     21.74
-    ],
-    [
-     112.24,
-     21.73
-    ],
-    [
-     112.35,
-     21.86
-    ],
-    [
-     112.29,
-     21.99
-    ]
-   ],
-   [
-    [
-     114.24,
-     22.29
-    ],
-    [
-     114.26,
-     22.22
-    ],
-    [
-     114.23,
-     22.24
-    ],
-    [
-     114.22,
-     22.2
-    ],
-    [
-     114.12,
-     22.28
-    ],
-    [
-     114.24,
-     22.29
-    ]
-   ],
-   [
-    [
-     113.85,
-     22.2
-    ],
-    [
-     113.9,
-     22.29
-    ],
-    [
-     114,
-     22.32
-    ],
-    [
-     114.02,
-     22.23
-    ],
-    [
-     113.85,
-     22.2
-    ]
-   ],
-   [
-    [
-     113.3,
-     22.01
-    ],
-    [
-     113.33,
-     22.07
-    ],
-    [
-     113.42,
-     22.08
-    ],
-    [
-     113.39,
-     22.05
-    ],
-    [
-     113.41,
-     22.01
-    ],
-    [
-     113.3,
-     22.01
-    ]
-   ],
-   [
-    [
-     112.79,
-     21.69
-    ],
-    [
-     112.71,
-     21.71
-    ],
-    [
      112.78,
-     21.78
-    ],
-    [
-     112.88,
-     21.78
-    ],
-    [
-     112.77,
-     21.57
-    ],
-    [
-     112.73,
-     21.62
-    ],
-    [
-     112.79,
-     21.69
-    ]
-   ],
-   [
-    [
-     112.66,
-     21.72
-    ],
-    [
-     112.66,
-     21.63
-    ],
-    [
-     112.53,
-     21.59
-    ],
-    [
-     112.56,
-     21.67
-    ],
-    [
-     112.66,
-     21.72
+     23.73
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "廣州",
+   "dao_id": "lingnan",
+   "dao": "嶺南道",
+   "coord": [
+    113.26,
+    23.13
+   ],
+   "zhu": 16059,
+   "ke": null,
+   "total": 16059,
+   "tang": 43230,
+   "seat": "南海",
+   "jun_name": "南海郡",
+   "vol": "卷157",
+   "county_count": 8
+  },
   "zhen_id": "zhen_4530514b"
  },
  {
@@ -25980,8 +25477,8 @@
   "east_west_li": null,
   "north_south_li": 72,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "三秦南海郡地，漢平南越，復置南海郡，今州即漢南海郡之博羅縣也。梁置梁化郡，隋開皇十年於此置循州，取循江為名也。大業三年改為龍川郡，武德五年復改為循州",
+  "intro_ja": "（底本「三秦」は「本秦」の誤写か）秦の南海郡の地である。漢は南越を平らげて再び南海郡を置いたが、現在の州は漢の南海郡の博羅県である。梁が梁化郡を置き、隋の開皇十年（590年）にここに循州を置き、循江を取って名とした。大業三年（607年）に龍川郡と改め、武徳五年（622年）に再び循州と改めた。",
   "badao": [
    {
     "direction": "西北",
@@ -26033,6 +25530,7 @@
    24.02
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26101,8 +25599,8 @@
   "east_west_li": 536,
   "north_south_li": 484,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "今州，即漢南海郡之揭音竭。陽縣也，晉安帝義熙九年，於此立義安郡及海陽縣。隋開皇十年罷郡省海陽縣，仍於郡廨置義安縣，以屬循州。十一年，於義安縣立潮州，以潮流往復，因以為名。大業三年罷州為義安郡，武德四年復為潮州",
+  "intro_ja": "現在の州は、すなわち漢の南海郡の掲陽（掲の音は竭）県である。晋の安帝の義熙九年（413年）、ここに義安郡および海陽県を立てた。隋の開皇十年（590年）に郡を廃し海陽県を省いて、郡庁に義安県を置き循州に属させた。十一年、義安県に潮州を立て、潮の流れが往来するのを名とした。大業三年（607年）に州を廃して義安郡とし、武徳四年（621年）に再び潮州とした。",
   "badao": [
    {
     "direction": "西北",
@@ -26163,6 +25661,7 @@
    23.8
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26243,8 +25742,8 @@
   "east_west_li": 158,
   "north_south_li": 114,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本秦南海郡地，漢武帝置蒼梧郡，則為蒼梧郡之高要縣也，梁大同中，於此立高要郡。隋開皇十一年置端州，大業三年罷為信安郡，武德四年平蕭銑，五年重置端州，州當西江入廣州之要口也",
+  "intro_ja": "もとは秦の南海郡の地である。漢の武帝が蒼梧郡を置くと、蒼梧郡の高要県となった。梁の大同中にここに高要郡を立てた。隋の開皇十一年（591年）に端州を置き、大業三年（607年）に廃して信安郡とした。武徳四年（621年）に蕭銑を平らげ、五年に再び端州を置いた。州は西江が広州に入る要口に当たっている。",
   "badao": [
    {
     "direction": "西北",
@@ -26304,6 +25803,7 @@
    23.01
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26315,16 +25815,12 @@
      23.9
     ],
     [
-     113.45,
-     23.23
+     112.78,
+     23.73
     ],
     [
-     113.5,
-     22.25
-    ],
-    [
-     113.31,
-     22.05
+     113.03,
+     22.18
     ],
     [
      112.17,
@@ -26423,6 +25919,7 @@
    22.88
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26534,6 +26031,7 @@
    23.57
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26651,6 +26149,7 @@
    24.81
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26780,6 +26279,7 @@
    25.27
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26828,7 +26328,7 @@
    "ke": 7759,
    "total": 24478,
    "tang": 17597,
-   "seat": "",
+   "seat": "臨桂",
    "jun_name": "始安郡",
    "vol": "卷162",
    "county_count": 7
@@ -26852,8 +26352,8 @@
   "east_west_li": 110,
   "north_south_li": 380,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地也，秦國取百越，以為桂林郡。秦末，越佗自立為南越王，其地復屬焉。漢元鼎六年平呂嘉，又以其地為蒼梧郡之廣信縣，領縣十（一）。自漢至陳，為郡不改。隋開皇十年罷郡為蒼梧縣，屬靜州，大業三年罷靜州，復為蒼梧郡。武德五年，於郡置梧州",
+  "intro_ja": "古の越の地である。秦が百越を取って桂林郡とした。秦の末に趙佗（底本「越佗」）が自立して南越王となり、その地は再びこれに属した。漢の元鼎六年（前111年）に呂嘉を平らげ、またその地を蒼梧郡の広信県として十（一）県を領した。漢から陳に至るまで郡として改められなかった。隋の開皇十年（590年）に郡を廃して蒼梧県として静州に属させ、大業三年（607年）に静州を廃して再び蒼梧郡とした。武徳五年（622年）、郡に梧州を置いた。",
   "badao": [
    {
     "direction": "西北",
@@ -26908,6 +26408,7 @@
    23.48
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -26952,8 +26453,8 @@
    "ke": 499,
    "total": 1687,
    "tang": 1160,
-   "seat": "",
-   "jun_name": "",
+   "seat": "蒼梧",
+   "jun_name": "蒼梧郡",
    "vol": "卷164",
    "county_count": 2
   },
@@ -26976,8 +26477,8 @@
   "east_west_li": 370,
   "north_south_li": 410,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "漢蒼梧郡地，今州即蒼梧郡之臨賀縣也。吳黃武五年，割蒼梧置臨賀郡。賀水出州東北界，西流，又注臨水，郡對臨、賀二水，故取名焉。吳屬荊州，晉屬廣州。隋開皇元年，以郡為賀州，大業二年廢州，以縣屬蒼梧郡。武德五年，復置賀州",
+  "intro_ja": "漢の蒼梧郡の地であり、現在の州は蒼梧郡の臨賀県である。呉の黄武五年（226年）、蒼梧を割いて臨賀郡を置いた。賀水は州の東北界に出て西へ流れ、また臨水に注ぐが、郡が臨・賀の二水に向かい合うことから名を取った。呉は荊州に属させ、晋は広州に属させた。隋の開皇元年（581年）に郡をもって賀州とし、大業二年（606年）に州を廃して県を蒼梧郡に属させた。武徳五年（622年）に再び賀州を置いた。",
   "badao": [
    {
     "direction": "西北",
@@ -27035,6 +26536,7 @@
    24.3
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -27099,8 +26601,8 @@
   "east_west_li": 175,
   "north_south_li": 337,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢蒼梧君之富川縣地也，吳甘露元年分富川縣置平樂縣，屬始安郡，至隋不改。武德四年，於縣置樂州，貞觀八年改樂州為昭州，取境內昭潭為名",
+  "intro_ja": "もとは漢の蒼梧郡（底本「蒼梧君」）の富川県の地である。呉の甘露元年（前53年）、富川県を分けて平楽県を置いて始安郡に属させ、隋に至るまで改められなかった。武徳四年（621年）に県に楽州を置き、貞観八年（634年）に楽州を昭州と改め、境内の昭潭を取って名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -27155,6 +26657,7 @@
    24.47
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -27219,8 +26722,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "漢平南越，置鬱林郡，今州即鬱林郡中溜、潭中二縣地也，隋開皇十一年廢二縣，以潭中縣為桂林縣，仍以桂林置象州。大業二年廢象州，以桂林縣屬桂州。武德四年平蕭銑，析桂林立武德縣，仍於縣理重置象州，取界內象山為名",
+  "intro_ja": "漢が南越を平らげて鬱林郡を置いたが、現在の州は鬱林郡の中溜・潭中の二県の地である。隋の開皇十一年（591年）に二県を廃し、潭中県をもって桂林県とし、桂林をもって象州を置いた。大業二年（606年）に象州を廃して桂林県を桂州に属させた。武徳四年（621年）に蕭銑を平らげ、桂林を析いて武徳県を立て、その県治に再び象州を置き、境内の象山を取って名とした。",
   "badao": [
    {
     "direction": "北",
@@ -27269,6 +26772,7 @@
    23.72
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -27314,7 +26818,7 @@
    "total": 2494,
    "tang": 5500,
    "seat": "武化",
-   "jun_name": "",
+   "jun_name": "象郡",
    "vol": "卷165",
    "county_count": 5
   },
@@ -27337,8 +26841,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢鬱林郡潭中縣之地，迄陳不改。隋開皇十一年改潭中為桂林縣，仍析桂林為馬平縣，屬象州。隋末陷賊，武德四年平蕭銑，於此置昆州，又改為南昆州，貞觀八年改為柳州，因柳江為名",
+  "intro_ja": "もとは漢の鬱林郡潭中県の地であり、陳に至るまで改められなかった。隋の開皇十一年（591年）に潭中を桂林県と改め、桂林を析いて馬平県とし象州に属させた。隋の末に賊に陥ったが、武徳四年（621年）に蕭銑を平らげてここに昆州を置き、また南昆州と改め、貞観八年（634年）に柳州と改め、柳江に因んで名とした。",
   "badao": [
    {
     "direction": "北",
@@ -27383,6 +26887,7 @@
    24.33
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -27447,8 +26952,8 @@
   "east_west_li": 1441,
   "north_south_li": 382,
   "gongfu": "貢、賦：",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢鬱林郡中溜縣之地，乾封二年，於廢昆州樂沙縣置嚴州，仍改樂沙縣為懷義縣。州城南枕大江，當桂州往邕州之路。在嚴岡之上，因為名",
+  "intro_ja": "もとは漢の鬱林郡中溜県の地である。乾封二年（667年）、廃された昆州の楽沙県に厳州を置き、楽沙県を懐義県と改めた。州城は南に大江を枕にし、桂州から邕州へ往く道に当たる。厳岡の上にあるため名とした。",
   "badao": [
    {
     "direction": "北",
@@ -27490,6 +26995,7 @@
    23.7
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -27550,8 +27056,8 @@
   "east_west_li": 447,
   "north_south_li": 497,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢鬱林郡潭中縣地也，自漢迄宋不改。蕭齊於此置齊熙郡，梁大同中又於郡理置東寧州。隋開皇十八年改為融州，廢齊熙郡為義熙縣。大業二年州廢。武德四年平蕭銑，於義熙縣復置融州，因州界內融山為名",
+  "intro_ja": "もとは漢の鬱林郡潭中県の地であり、漢から宋まで改められなかった。蕭斉がここに斉熙郡を置き、梁の大同中にまた郡治に東寧州を置いた。隋の開皇十八年（598年）に融州と改め、斉熙郡を廃して義熙県とした。大業二年（606年）に州を廃した。武徳四年（621年）に蕭銑を平らげ、義熙県に再び融州を置き、州界内の融山に因んで名とした。",
   "badao": [
    {
     "direction": "北",
@@ -27587,8 +27093,13 @@
    25.35
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     108.48,
+     26.36
+    ],
     [
      109.75,
      26.01
@@ -27610,12 +27121,8 @@
      26.0
     ],
     [
-     108.49,
-     26.37
-    ],
-    [
-     109.75,
-     26.01
+     108.48,
+     26.36
     ]
    ]
   ],
@@ -27655,8 +27162,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地也，漢平南越，置蒼梧郡，今州即蒼梧郡猛陵縣之地。晉分猛陵置永平郡，又為隋永平郡之武林縣地也。貞觀三年，於此置燕州。七年移燕州於今州東六十五里，於燕州舊理置龔州都督府，因龔江為名也",
+  "intro_ja": "古の越の地である。漢が南越を平らげて蒼梧郡を置いたが、現在の州は蒼梧郡猛陵県の地である。晋が猛陵を分けて永平郡を置き、また隋の永平郡の武林県の地となった。貞観三年（629年）にここに燕州を置いた。七年、燕州を現在の州の東六十五里へ移し、燕州の旧治に龔州都督府を置いたが、龔江に因んで名としたものである。",
   "badao": [
    {
     "direction": "西北",
@@ -27712,6 +27219,7 @@
    23.54
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -27749,7 +27257,7 @@
    "total": 867,
    "tang": 9000,
    "seat": "平南",
-   "jun_name": "臨州郡",
+   "jun_name": "臨江郡",
    "vol": "卷158",
    "county_count": 4
   },
@@ -27772,8 +27280,8 @@
   "east_west_li": 176,
   "north_south_li": 180,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "《禹貢》荊州之域。漢平南越，置蒼梧郡，今州即漢蒼梧郡之臨賀縣地也。梁武帝分臨賀郡置南靜郡，隋開皇中廢。武德五年重置靜州，貞觀八年改為富州。因富川水為名也",
+  "intro_ja": "『禹貢』荊州の地域である。漢が南越を平らげて蒼梧郡を置いたが、現在の州は漢の蒼梧郡の臨賀県の地である。梁の武帝が臨賀郡を分けて南静郡を置き、隋の開皇中に廃した。武徳五年（622年）に再び静州を置き、貞観八年（634年）に富州と改め、富川水に因んで名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -27822,6 +27330,7 @@
    24.8
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -27882,8 +27391,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢蒼梧郡地，今州即漢蒼梧郡之荔浦縣也。隋開皇十年，分置隋化縣，屬桂州。武德五年於此置南恭州，貞觀八年改為蒙州，因蒙水以為名",
+  "intro_ja": "もとは漢の蒼梧郡の地であり、現在の州は漢の蒼梧郡の荔浦県である。隋の開皇十年（590年）に分けて隋化県を置き、桂州に属させた。武徳五年（622年）にここに南恭州を置き、貞観八年（634年）に蒙州と改め、蒙水に因んで名とした。",
   "badao": [
    {
     "direction": "西北",
@@ -27938,6 +27447,7 @@
    24.2
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28010,8 +27520,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "永崇二年，前桂州司馬夏侯處廉奏割龔、蒙、象三州置。開元二十四年奏為羈縻州，建中元年昇為正州額",
+  "intro_ja": "永淳二年（683年）（底本「永崇」は誤写か）、前の桂州司馬の夏侯処廉が上奏して龔・蒙・象の三州を割いて置いた。開元二十四年（736年）に上奏して羈縻州としたが、建中元年（780年）に正州の枠に昇格させた。",
   "badao": [
    {
     "direction": "西北",
@@ -28059,6 +27569,7 @@
    23.6
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -28167,6 +27678,7 @@
    22.82
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28235,8 +27747,8 @@
   "east_west_li": 137,
   "north_south_li": 218,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本西甌駱越之地，秦並天下，置桂林郡。尉佗王越，改桂林為鬱州，後又為桂林。元鼎六年，平南夷，改桂林為鬱林郡。梁時於郡置南定州。隋開皇十年罷鬱林等郡，改南定州為尹州，大業二年改尹州為鬱州。三年罷州，為鬱林郡。隋末陷賊，武德四年平蕭銑，於郡置南州尹州，並置總管府，八年改南尹州為貴州",
+  "intro_ja": "もとは西甌・駱越の地である。秦が天下を併せて桂林郡を置いた。趙佗（底本「尉佗」）が越に王となると桂林を鬱州と改め、のちまた桂林とした。元鼎六年（前111年）に南夷を平らげ、桂林を鬱林郡と改めた。梁のとき郡に南定州を置いた。隋の開皇十年（590年）に鬱林などの郡を廃し、南定州を尹州と改め、大業二年（606年）に尹州を鬱州と改め、三年に州を廃して鬱林郡とした。隋の末に賊に陥ったが、武徳四年（621年）に蕭銑を平らげて郡に南尹州（底本「南州尹州」）を置いて総管府を併置し、八年に南尹州を貴州と改めた。",
   "badao": [
    {
     "direction": "西北",
@@ -28298,6 +27810,7 @@
    23.06
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28362,8 +27875,8 @@
   "east_west_li": 131,
   "north_south_li": 63,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地也。今州即漢鬱林郡之領方縣地，至隋不改。隋亂陷賊，貞觀五年析澄州三縣於此置賓州",
+  "intro_ja": "古の越の地である。現在の州は漢の鬱林郡の領方県の地で、隋に至るまで改められなかった。隋の乱で賊に陥ったが、貞観五年（631年）に澄州の三県を析いてここに賓州を置いた。",
   "badao": [
    {
     "direction": "北",
@@ -28411,6 +27924,7 @@
    23.22
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28479,8 +27993,8 @@
   "east_west_li": 353,
   "north_south_li": 303,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地也。今州即漢鬱林郡之領方縣地，漢領方縣，今賓州領方縣，自漢迄隋，其地不改。隋亂陷賊，武德四年平蕭銑，於此置南方州，貞觀八年改為澄州",
+  "intro_ja": "古の越の地である。現在の州は漢の鬱林郡の領方県の地（漢の領方県は現在の賓州領方県）であり、漢から隋に至るまでその地は改められなかった。隋の乱で賊に陥ったが、武徳四年（621年）に蕭銑を平らげてここに南方州を置き、貞観八年（634年）に澄州と改めた。",
   "badao": [
    {
     "direction": "北",
@@ -28530,6 +28044,7 @@
    23.5
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28590,8 +28105,8 @@
   "east_west_li": 132,
   "north_south_li": 211,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地，趙佗王越地，亦屬之。漢平南越，置合浦郡，今州即漢合浦郡之高涼縣地也。在今高州界。晉於合浦北部置寧浦郡，隋開皇十年廢為縣，以屬簡州。十八年改簡州為緣州，大業三年廢州入林郡。隋末陷賊，武德四年平蕭銑重置南簡州，貞觀八年改為橫州。至德移於舊州東七里鬱江北岸",
+  "intro_ja": "古の越の地で、趙佗が越に王となった地にも属した。漢が南越を平らげて合浦郡を置いたが、現在の州は漢の合浦郡の高涼県の地（現在の高州界にある）である。晋が合浦の北部に寧浦郡を置き、隋の開皇十年（590年）に廃して県とし、簡州に属させた。十八年に簡州を縁州と改め、大業三年（607年）に州を廃して鬱林郡（底本「林郡」）に入れた。隋の末に賊に陥ったが、武徳四年（621年）に蕭銑を平らげて再び南簡州を置き、貞観八年（634年）に横州と改めた。至徳年間（756〜758年）に旧州の東七里の鬱江北岸へ移した。",
   "badao": [
    {
     "direction": "北",
@@ -28629,6 +28144,7 @@
    22.68
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28697,8 +28213,8 @@
   "east_west_li": 673,
   "north_south_li": 440,
   "gongfu": "貢、賦：開元貢：銀，金。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地，非九州之域。尉佗王越，地亦屬焉。漢平南越，置合浦郡，今州即合浦郡之合浦縣地。按合浦在廉州界，宋分合浦置宋壽郡。梁武帝於今欽江縣南三里置安州，隋開皇十八年改安州為欽州，取欽江為名也。大業三年改為寧越郡，武德四年平蕭銑，改為州，仍為都督府，貞觀元年罷都督府，復為州",
+  "intro_ja": "古の越の地で、九州の地域外である。趙佗が越に王となったとき、地はまたこれに属した。漢が南越を平らげて合浦郡を置いたが、現在の州は合浦郡の合浦県の地である（按ずるに合浦は廉州界にある）。宋が合浦を分けて宋寿郡を置いた。梁の武帝が現在の欽江県の南三里に安州を置き、隋の開皇十八年（598年）に安州を欽州と改め、欽江を取って名とした。大業三年（607年）に寧越郡と改め、武徳四年（621年）に蕭銑を平らげて州に改め、そのまま都督府とし、貞観元年（627年）に都督府を廃して再び州とした。",
   "badao": [
    {
     "direction": "北",
@@ -28743,6 +28259,7 @@
    22.07
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28807,8 +28324,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢合浦郡地，貞觀七年分置潯州，取北潯江為名。十二年廢入龔州，長壽元年又割龔州桂平、皇化、大賓三縣重置潯州",
+  "intro_ja": "もとは漢の合浦郡の地である。貞観七年（633年）に分けて潯州を置き、北潯江を取って名とした。十二年に廃して龔州に入れたが、長寿元年（692年）にまた龔州の桂平・皇化・大賓の三県を割いて再び潯州を置いた。",
   "badao": [
    {
     "direction": "北",
@@ -28857,6 +28374,7 @@
    23.39
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -28921,8 +28439,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢領方縣地，貞觀末、永徽初置。後以蠻、獠背叛廢，於其城置驛，開元十五年李商隱重奏置",
+  "intro_ja": "もとは漢の領方県の地である。貞観の末・永徽の初め（650年）に置いた。のち蛮・獠が背叛して廃され、その城に駅を置いたが、開元十五年（727年）に李商隠（底本表記。唐詩人とは別人）が再び上奏して置いた。",
   "badao": [
    {
     "direction": "東北",
@@ -28959,6 +28477,7 @@
    22.9
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -29073,48 +28592,53 @@
    105.85,
    21.03
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     106.1286,
-     21.03
+     106.47,
+     21.32
     ],
     [
-     106.047,
-     21.2138
+     106.99,
+     20.97
     ],
     [
-     105.85,
-     21.29
+     107.04,
+     20.75
     ],
     [
-     105.653,
-     21.2138
+     105.31,
+     20.63
     ],
     [
-     105.5714,
-     21.03
+     105.66,
+     21.32
     ],
     [
-     105.653,
-     20.8462
-    ],
-    [
-     105.85,
-     20.77
-    ],
-    [
-     106.047,
-     20.8462
-    ],
-    [
-     106.1286,
-     21.03
+     106.47,
+     21.32
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "交州",
+   "dao_id": "lingnan",
+   "dao": "嶺南道",
+   "coord": [
+    105.85,
+    21.03
+   ],
+   "zhu": null,
+   "ke": null,
+   "total": null,
+   "tang": 24232,
+   "seat": "宋平",
+   "jun_name": "交趾郡",
+   "vol": "卷170",
+   "county_count": 7
+  },
   "zhen_id": "zhen_c7279383"
  },
  {
@@ -29134,8 +28658,8 @@
   "east_west_li": 282,
   "north_south_li": 410,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "秦象郡地也，漢元鼎六年平南越，置九真郡，領胥浦、居風、都龐、音龍。餘發、咸、無切、無編七縣，屬交趾刺史。梁武帝於郡理置愛州，隋大業三年改為九真郡。武德五年，丘和歸國，罷郡復為愛州",
+  "intro_ja": "秦の象郡の地である。漢の元鼎六年（前111年）に南越を平らげて九真郡を置き、胥浦・居風・都龐（音は龍）・余発・咸驩・無切・無編の七県を領し、交趾刺史に属させた。梁の武帝が郡治に愛州を置き、隋の大業三年（607年）に九真郡と改めた。武徳五年（622年）、丘和が帰国したため郡を廃して再び愛州とした。",
   "badao": [
    {
     "direction": "東",
@@ -29197,6 +28721,7 @@
    19.81
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -29204,8 +28729,12 @@
      19.82
     ],
     [
-     104.65,
-     20.35
+     104.62,
+     20.27
+    ],
+    [
+     104.78,
+     20.32
     ],
     [
      107.03,
@@ -29265,8 +28794,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢、賦：開元貢：象牙，沈香，翠毛，犀角，金箔，黃屑。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古越地，九夷之國，越裳氏重九譯者也。在秦為象郡。漢平南越，又置九真。吳歸命侯天紀二年，分九真之咸縣置九德縣，屬交州。梁武帝於此置德州，隋開皇十八年改為州，取咸縣為名也。大業三年改為日南郡。武德五年改為南德州，仍置總管府，貞觀元年改為州，兼管羈縻州六",
+  "intro_ja": "古の越の地、九夷の国であり、越裳氏が幾重にも通訳を重ねて朝貢した所である。秦では象郡であり、漢は南越を平らげて九真郡を置いた。呉の帰命侯の天紀二年（278年）、九真の咸驩県を分けて九徳県を置き、交州に属させた。梁の武帝がここに徳州を置き、隋の開皇十八年（598年）に驩州（底本脱字）と改め、咸驩県を取って名とした。大業三年（607年）に日南郡と改めた。武徳五年（622年）に南徳州と改めて総管府を置き、貞観元年（627年）に驩州（底本脱字）と改め、あわせて羈縻州六を管轄させた。",
   "badao": [
    {
     "direction": "北",
@@ -29308,6 +28837,7 @@
    18.68
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -29376,8 +28906,8 @@
   "east_west_li": 97,
   "north_south_li": null,
   "gongfu": "",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古夜郎國之地，按今新昌縣界有夜郎溪。秦象郡之地。漢平南越，置交趾郡之麊泠縣〔麊〕音彌（亦作{米尼}）地也。吳歸命侯建衡三年，分交趾立新昌郡，陳於此置興州，隋開皇十八年改為峰州。大業二年州廢，以縣屬交州。武德四年又置峰州，兼管羈縻州二十八",
+  "intro_ja": "古の夜郎国の地であり、按ずるに現在の新昌県界に夜郎溪がある。秦の象郡の地である。漢が南越を平らげて交趾郡の麊泠（麊の音は彌）県の地とした。呉の帰命侯の建衡三年（271年）、交趾を分けて新昌郡を立て、陳がここに興州を置き、隋の開皇十八年（598年）に峰州と改めた。大業二年（606年）に州を廃して県を交州に属させた。武徳四年（621年）にまた峰州を置き、あわせて羈縻州二十八を管轄させた。",
   "badao": [
    {
     "direction": "北",
@@ -29415,51 +28945,76 @@
    "承化"
   ],
   "coord": [
-   105.2,
+   105.32,
    21.3
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     105.4791,
-     21.3
+     105.31,
+     20.63
     ],
     [
-     105.3973,
-     21.4838
+     104.62,
+     20.27
     ],
     [
-     105.2,
-     21.56
+     104.44,
+     20.42
     ],
     [
-     105.0027,
-     21.4838
+     104.24,
+     20.68
     ],
     [
-     104.9209,
-     21.3
+     104.08,
+     21.14
     ],
     [
-     105.0027,
-     21.1162
+     104.08,
+     21.46
     ],
     [
-     105.2,
-     21.04
+     104.24,
+     21.93
     ],
     [
-     105.3973,
-     21.1162
+     104.56,
+     22.29
     ],
     [
-     105.4791,
-     21.3
+     104.99,
+     22.5
+    ],
+    [
+     105.66,
+     21.32
+    ],
+    [
+     105.31,
+     20.63
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "峯州",
+   "dao_id": "lingnan",
+   "dao": "嶺南道",
+   "coord": [
+    105.32,
+    21.3
+   ],
+   "zhu": null,
+   "ke": null,
+   "total": null,
+   "tang": 1920,
+   "seat": "嘉寧",
+   "jun_name": "承化郡",
+   "vol": "卷170",
+   "county_count": 5
+  },
   "zhen_id": "zhen_c7279383"
  },
  {
@@ -29479,8 +29034,8 @@
   "east_west_li": 710,
   "north_south_li": 54,
   "gongfu": "貢、賦：開元貢：玳瑁，甲香，鼊皮。元和貢同。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢交趾郡地，梁大同元年於郡分置黃州，隋開皇十八年改為陸州，以在海南，有陸路通海北，因以為名。州在窮海，不生菽粟，又無絲綿，惟捕海物以易衣食，蓋「島夷卉服」之類也",
+  "intro_ja": "もとは漢の交趾郡の地である。梁の大同元年（535年）、郡を分けて黄州を置き、隋の開皇十八年（598年）に陸州と改めた。海（海南島・海上方面）にあって海北へ通じる陸路があることから名とした。州は果ての海辺にあり、豆や粟を生ぜず、また絹や綿もなく、ただ海の産物を捕らえて衣食と交換しており、けだし「島夷卉服」の類である。",
   "badao": [
    {
     "direction": "西北",
@@ -29523,6 +29078,7 @@
    21.56
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -29562,8 +29118,8 @@
      20.66
     ],
     [
-     106.96,
-     20.88
+     106.99,
+     20.97
     ],
     [
      107.5,
@@ -29607,8 +29163,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢：孔雀尾，黃屑，金薄。元和貢：金泊，黃屑。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "古南越地，漢九真郡之咸縣地也，自漢迄隋不改。武德五年於此置州，領安人、扶演、相景、西源四縣。貞觀元年，以德州為州，改此為演州，因演水為名。其州西控海，當中國往林邑、扶南之大路也",
+  "intro_ja": "古の南越の地で、漢の九真郡の咸驩県の地であり、漢から隋に至るまで改められなかった。武徳五年（622年）にここに州を置き、安人・扶演・相景・西源の四県を領した。貞観元年（627年）、徳州を驩州とした際、ここを改めて演州とし、演水に因んで名とした。この州は海を控え、中国から林邑・扶南へ往く大路に当たっている。",
   "badao": [
    {
     "direction": "北",
@@ -29651,12 +29207,9 @@
    19.0
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
-    [
-     106.1,
-     19.31
-    ],
     [
      106.84,
      19.14
@@ -29668,6 +29221,10 @@
     [
      106.1,
      19.31
+    ],
+    [
+     106.84,
+     19.14
     ]
    ]
   ],
@@ -29733,6 +29290,7 @@
    20.9
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -29845,6 +29403,7 @@
    35.56
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -29954,8 +29513,13 @@
    35.54
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
+    [
+     107.22,
+     35.91
+    ],
     [
      107.25,
      35.85
@@ -29969,12 +29533,12 @@
      35.42
     ],
     [
-     107.08,
-     36.28
+     106.89,
+     36.12
     ],
     [
-     107.25,
-     35.85
+     107.22,
+     35.91
     ]
    ]
   ],
@@ -29993,7 +29557,7 @@
    "seat": "襄王",
    "jun_name": "隴西郡",
    "vol": "卷151",
-   "county_count": 5
+   "county_count": 4
   },
   "zhen_id": "zhen_faf223ef"
  },
@@ -30060,51 +29624,56 @@
    "盤隄"
   ],
   "coord": [
-   104.93,
-   33.39
+   105.25,
+   33.32
   ],
-  "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
-     105.2414,
-     33.39
+     105.7,
+     33.29
     ],
     [
-     105.1502,
-     33.5738
+     105.7,
+     32.98
     ],
     [
-     104.93,
-     33.65
+     105.25,
+     32.7
     ],
     [
-     104.7098,
-     33.5738
+     104.69,
+     33.54
     ],
     [
-     104.6186,
-     33.39
+     105.08,
+     33.99
     ],
     [
-     104.7098,
-     33.2062
-    ],
-    [
-     104.93,
-     33.13
-    ],
-    [
-     105.1502,
-     33.2062
-    ],
-    [
-     105.2414,
-     33.39
+     105.7,
+     33.29
     ]
    ]
   ],
-  "song": null,
+  "song": {
+   "name": "階州",
+   "dao_id": "longyou",
+   "dao": "隴右道",
+   "coord": [
+    105.25,
+    33.32
+   ],
+   "zhu": 1690,
+   "ke": 4620,
+   "total": 6310,
+   "tang": 2923,
+   "seat": "將利",
+   "jun_name": "武都郡",
+   "vol": "卷154",
+   "county_count": 2
+  },
   "zhen_id": "zhen_faf223ef"
  },
  {
@@ -30173,6 +29742,7 @@
    36.02
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30291,6 +29861,7 @@
    35.6
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30401,6 +29972,7 @@
    36.48
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30515,6 +30087,7 @@
    36.05
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30572,7 +30145,7 @@
    "total": null,
    "tang": 261,
    "seat": "廣威",
-   "jun_name": "海索郡",
+   "jun_name": "寧塞郡",
    "vol": "卷155",
    "county_count": 3
   },
@@ -30627,6 +30200,7 @@
    34.43
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30668,7 +30242,7 @@
    "total": null,
    "tang": 4325,
    "seat": "温樂",
-   "jun_name": "温樂郡",
+   "jun_name": "和政郡",
    "vol": "卷155",
    "county_count": 4
   },
@@ -30740,6 +30314,7 @@
    34.62
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30849,6 +30424,7 @@
    34.06
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -30908,7 +30484,7 @@
    "seat": "合川",
    "jun_name": "合川郡",
    "vol": "卷155",
-   "county_count": 3
+   "county_count": 4
   },
   "zhen_id": "zhen_faf223ef"
  },
@@ -30979,6 +30555,7 @@
    34.0
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -31088,6 +30665,7 @@
    34.05
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31164,8 +30742,8 @@
   "east_west_li": null,
   "north_south_li": null,
   "gongfu": "貢、賦：",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "天寶初，割蘭州狄道縣又別置安樂縣置臨州。州郭舊有臨洮軍，久視元年置，寶應元年陷於西蕃",
+  "intro_ja": "天宝の初め（742年）、蘭州の狄道県を割き、また別に安楽県を置いて臨州とした。州郭には古くから臨洮軍があり、久視元年（700年）に置かれ、宝応元年（762年）に西蕃（吐蕃）に陥った。",
   "badao": [
    {
     "direction": "東南",
@@ -31201,6 +30779,7 @@
    35.38
   ],
   "coord_source": "歴史地理からの推定（宋側データ欠損）",
+  "coord_estimated": true,
   "rings": [
    [
     [
@@ -31289,6 +30868,7 @@
    37.72
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31430,6 +31010,7 @@
    39
   ],
   "coord_source": "CHGIS/江山時序基準点",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31453,12 +31034,12 @@
      38.82
     ],
     [
-     101.44,
-     38.33
+     101.34,
+     38.18
     ],
     [
-     100.94,
-     37.83
+     100.79,
+     37.75
     ],
     [
      100.45,
@@ -31556,6 +31137,7 @@
    39.74
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31693,6 +31275,7 @@
    40.14
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31781,8 +31364,8 @@
   "east_west_li": 393,
   "north_south_li": 684,
   "gongfu": "貢、賦：開元貢：草鼓子，吉莫皮。",
-  "intro": "",
-  "intro_ja": "",
+  "intro": "本漢酒泉郡，元鼎六年分酒泉置敦煌郡，今州即酒泉、敦煌二郡之地。晉惠帝又分二郡置晉昌郡，周武帝改為永興郡。隋開皇三年罷郡，置瓜州。按隋瓜州，即今沙州也。大業三年改瓜州為敦煌，武德五年改瓜州，別於晉昌置瓜州。地出美瓜，故取名焉。狐食其瓜，不見首尾。大曆十一年陷於西蕃",
+  "intro_ja": "もとは漢の酒泉郡である。元鼎六年（前111年）に酒泉を分けて敦煌郡を置いたが、現在の州は酒泉・敦煌の二郡の地である。晋の恵帝がまた二郡を分けて晋昌郡を置き、周の武帝が永興郡と改めた。隋の開皇三年（583年）に郡を廃して瓜州を置いた（按ずるに隋の瓜州とは、現在の沙州である）。大業三年（607年）に瓜州を敦煌と改め、武徳五年（622年）に瓜州を改めて、別に晋昌に瓜州を置いた。この地は良質の瓜を産するので名を取った。狐がその瓜を食べるとき、頭も尾も見えなくなるほど大きいという。大暦十一年（776年）に西蕃（吐蕃）に陥った。",
   "badao": [
    {
     "direction": "東南",
@@ -31824,6 +31407,7 @@
    40.52
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -31960,6 +31544,7 @@
    42.83
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -32086,6 +31671,7 @@
    42.95
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [
@@ -32236,6 +31822,7 @@
    44.0
   ],
   "coord_source": "CHGIS/歴史地図集",
+  "coord_estimated": false,
   "rings": [
    [
     [

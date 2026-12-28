@@ -9,7 +9,7 @@
   const RAD_TO_DEG = 180 / Math.PI;
   const DEG_TO_RAD = Math.PI / 180;
   const TANG_LI_KM = 0.45;
-  const SONG_LI_KM = 0.3721;
+  let SONG_LI_KM = 0.3559;
 
   function escHtml(str) {
     return String(str == null ? '' : str)
@@ -119,6 +119,9 @@
       if (!this.data) {
         console.error('YUANHE_ATLAS_DATA が読み込まれていません');
         return;
+      }
+      if (this.data.meta && this.data.meta.song_calibrated_km_per_li) {
+        SONG_LI_KM = Number(this.data.meta.song_calibrated_km_per_li) || SONG_LI_KM;
       }
       this.projector = new MercatorProjector(1000, 700, {
         west: 66,
@@ -486,8 +489,12 @@
       const dock = document.getElementById('dao-dock-list');
       let html = `<button type="button" class="dao-pill-btn is-active" data-dao="ALL"><span class="dao-dot" style="background:#b5452f"></span>十道総覧</button>`;
       for (const d of this.data.daos) {
-        const count = d.prefecture_count ? ` (${d.prefecture_count})` : '';
-        html += `<button type="button" class="dao-pill-btn" data-dao="${escHtml(d.id)}" title="${escHtml(d.name)}"><span class="dao-dot" style="background:${escHtml(d.tint || '#888')}"></span>${escHtml(d.short || d.name)}${count}</button>`;
+        const isMiss = !!d.is_missing_dao;
+        const count = isMiss ? ' (欠巻)' : (d.prefecture_count ? ` (${d.prefecture_count})` : '');
+        const tip = isMiss
+          ? `${d.name}（${d.vols}・${d.missing_note || '全巻欠落'}）`
+          : `${d.name}（${d.vols}${d.missing_note ? '・' + d.missing_note : ''}）`;
+        html += `<button type="button" class="dao-pill-btn${isMiss ? ' is-missing-dao' : ''}" data-dao="${escHtml(d.id)}" title="${escHtml(tip)}"><span class="dao-dot" style="background:${escHtml(d.tint || '#888')}${isMiss ? ';opacity:0.45' : ''}"></span>${escHtml(d.short || d.name)}${count}</button>`;
       }
       dock.innerHTML = html;
       dock.addEventListener('click', (e) => {
@@ -1109,9 +1116,14 @@
         if (!d._pathD) continue;
         if (this.activeDaoId !== 'ALL' && this.activeDaoId !== d.id) continue;
         const isSel = this.activeDaoId === d.id;
-        html += `<path class="dao-poly" data-dao-id="${escHtml(d.id)}" d="${d._pathD}" fill="${escHtml(d.tint)}" fill-opacity="${isSel ? 0.2 : 0.14}" stroke="${escHtml(d.tint)}" stroke-opacity="${isSel ? 0.92 : 0.7}"${isSel ? ' stroke-width="2.0"' : ''} style="cursor:pointer"/>`;
+        const isMiss = !!d.is_missing_dao;
+        const fillOp = isMiss ? (isSel ? 0.11 : 0.06) : (isSel ? 0.2 : 0.14);
+        const dashAttr = isMiss ? ' stroke-dasharray="3 4"' : '';
+        html += `<path class="dao-poly${isMiss ? ' is-missing-dao' : ''}" data-dao-id="${escHtml(d.id)}" d="${d._pathD}" fill="${escHtml(d.tint)}" fill-opacity="${fillOp}" stroke="${escHtml(d.tint)}" stroke-opacity="${isSel ? 0.92 : (isMiss ? 0.52 : 0.7)}"${dashAttr}${isSel ? ' stroke-width="2.0"' : ''} style="cursor:pointer"/>`;
         if (d._ax != null) {
-          html += `<g class="dao-label-node" data-dao-id="${escHtml(d.id)}" transform="translate(${d._ax.toFixed(1)},${d._ay.toFixed(1)})" style="cursor:pointer"><g class="inv-scale"><text x="0" y="0" text-anchor="middle" font-family="var(--calligraphy-stack)" font-size="15.5" font-weight="700" fill="${escHtml(d.tint)}" stroke="rgba(251,248,241,0.82)" stroke-width="2.6" paint-order="stroke fill" opacity="0.86">${escHtml(d.name)}</text></g></g>`;
+          const labelTxt = isMiss ? `${d.name}（卷24欠巻）` : d.name;
+          const labelSize = isMiss ? '12.5' : '15.5';
+          html += `<g class="dao-label-node" data-dao-id="${escHtml(d.id)}" transform="translate(${d._ax.toFixed(1)},${d._ay.toFixed(1)})" style="cursor:pointer"><g class="inv-scale"><text x="0" y="0" text-anchor="middle" font-family="var(--calligraphy-stack)" font-size="${labelSize}" font-weight="700" fill="${escHtml(d.tint)}" stroke="rgba(251,248,241,0.82)" stroke-width="2.6" paint-order="stroke fill" opacity="${isMiss ? '0.72' : '0.86'}">${escHtml(labelTxt)}</text></g></g>`;
         }
       }
       this.grpDaos.innerHTML = html;
@@ -1149,7 +1161,8 @@
         const dMeta = this.daoById.get(p.dao_id);
         const tint = dMeta ? dMeta.tint : '#8f4b32';
         const isSel = this.selectedPref && this.selectedPref.id === p.id;
-        html += `<path class="pref-poly${isSel ? ' is-selected' : ''}" data-pref-id="${escHtml(p.id)}" d="${p._pathD}" fill="${escHtml(tint)}" style="cursor:pointer"/>`;
+        const estCls = p.coord_estimated ? ' is-estimated' : '';
+        html += `<path class="pref-poly${isSel ? ' is-selected' : ''}${estCls}" data-pref-id="${escHtml(p.id)}" d="${p._pathD}" fill="${escHtml(tint)}" style="cursor:pointer"/>`;
       }
       this.grpPrefectures.innerHTML = html;
     }
@@ -1361,13 +1374,17 @@
       let html = '';
       for (const { p, isCap, isFu, isSel, r, fSize } of items) {
         const labelPos = shown.get(p.id);
-        const fill = isSel ? '#b5452f' : isCap ? '#b5452f' : isFu ? '#8f3524' : '#3a322b';
-        const labelFill = isSel ? '#9c2c18' : isCap ? '#9c2c18' : '#2b2622';
+        const isEst = !!p.coord_estimated;
+        const fill = isSel ? '#b5452f' : isCap ? '#b5452f' : isFu ? '#8f3524' : (isEst ? '#fbf8f1' : '#3a322b');
+        const strokeCol = isEst && !isSel ? '#6e5c4f' : '#fbf8f1';
+        const strokeDash = isEst && !isSel ? ' stroke-dasharray="1.8 1.2"' : '';
+        const strokeWCircle = isEst && !isSel ? '1.15' : '0.8';
+        const labelFill = isSel ? '#9c2c18' : isCap ? '#9c2c18' : (isEst ? '#6e5c4f' : '#2b2622');
         const fontW = isSel ? '800' : (isCap || isFu ? '700' : '500');
         const strokeW = isSel ? 3.0 : 2.4;
-        html += `<g class="pref-node${isSel ? ' is-selected-pref' : ''}" data-pref-id="${escHtml(p.id)}" transform="translate(${p._sx.toFixed(3)},${p._sy.toFixed(3)})" style="cursor:pointer">
+        html += `<g class="pref-node${isSel ? ' is-selected-pref' : ''}${isEst ? ' is-estimated' : ''}" data-pref-id="${escHtml(p.id)}" transform="translate(${p._sx.toFixed(3)},${p._sy.toFixed(3)})" style="cursor:pointer">
           <g class="inv-scale">
-            <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="#fbf8f1" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="${r}" fill="${fill}" stroke="${strokeCol}" stroke-width="${strokeWCircle}"${strokeDash}/>
             ${
               labelPos
                 ? `<text x="${labelPos.dx.toFixed(1)}" y="${labelPos.dy.toFixed(1)}" text-anchor="${labelPos.anchor}" font-family="var(--serif-stack)" font-size="${fSize}" font-weight="${fontW}" fill="${labelFill}" stroke="rgba(251,248,241,0.85)" stroke-width="${strokeW}" paint-order="stroke fill">${escHtml(p.name)}</text>`
@@ -1501,12 +1518,16 @@
             const halfH = 5.4 * visualBoost;
             drawLabel = canPlaceBox(scrX, scrY - 5.5 * visualBoost, halfW, halfH);
           }
-          cHtml += `<g class="cnty-node" data-cnty-idx="${i}" transform="translate(${c._sx.toFixed(3)},${c._sy.toFixed(3)})" style="cursor:pointer">
+          const isEstC = !!c.coord_estimated;
+          const cFill = isSelPref ? (isEstC ? '#e7b5a8' : '#b5452f') : (isEstC ? '#dbe6ef' : '#2e5f85');
+          const cStroke = isEstC ? (isSelPref ? '#b5452f' : '#2e5f85') : '#fff';
+          const cDash = isEstC ? ' stroke-dasharray="1.4 1.0"' : '';
+          cHtml += `<g class="cnty-node${isEstC ? ' is-estimated' : ''}" data-cnty-idx="${i}" transform="translate(${c._sx.toFixed(3)},${c._sy.toFixed(3)})" style="cursor:pointer">
             <g class="inv-scale">
-              <circle cx="0" cy="0" r="${isSelPref ? 2.4 : 2.0}" fill="${isSelPref ? '#b5452f' : '#2e5f85'}" stroke="#fff" stroke-width="0.6"/>
+              <circle cx="0" cy="0" r="${isSelPref ? 2.4 : 2.0}" fill="${cFill}" stroke="${cStroke}" stroke-width="${isEstC ? 0.85 : 0.6}"${cDash}/>
               ${
                 drawLabel
-                  ? `<text x="0" y="-3.8" text-anchor="middle" font-size="8.4" font-weight="600" fill="#1f496b" stroke="rgba(251,248,241,0.8)" stroke-width="2.0" paint-order="stroke fill">${escHtml(c.name)}</text>`
+                  ? `<text x="0" y="-3.8" text-anchor="middle" font-size="8.4" font-weight="600" fill="${isEstC ? '#4d6f8a' : '#1f496b'}" stroke="rgba(251,248,241,0.8)" stroke-width="2.0" paint-order="stroke fill">${escHtml(c.name)}</text>`
                   : ''
               }
             </g>
@@ -1714,7 +1735,7 @@
       const ja = (introJa || '').trim();
       const boxCls = isPref ? 'intro-box is-pref' : 'intro-box';
       if (!zh && !ja) {
-        return `<div class="section-subhead"><span>${escHtml(title)}</span></div><div class="${boxCls}"><span style="color:var(--text-muted);">沿革本文の抽出なし</span></div>`;
+        return `<div class="section-subhead"><span>${escHtml(title)}</span></div><div class="${boxCls}"><span style="color:var(--text-muted);">沿革未収録（底本に個別記事なし・欠損、または複数県一括記載／古跡記事へ統合）</span></div>`;
       }
       const heading = ja ? `${title}（現代語訳）` : `${title}（原典）`;
       let html = `<div class="section-subhead"><span>${escHtml(heading)}</span></div><div class="${boxCls}">`;
@@ -1757,10 +1778,19 @@
       html += `<div class="section-subhead"><span>州境・八到（四至里程）</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">${p.badao ? p.badao.length : 0}件</span></div>`;
       html += `<div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:4px;">州境: 東西 ${p.east_west_li != null ? fmtNum(p.east_west_li) + '里' : '記載なし'} ／ 南北 ${p.north_south_li != null ? fmtNum(p.north_south_li) + '里' : '記載なし'}</div>`;
       if (p.badao && p.badao.length) {
+        const edgeList = this.edgesBySource.get(p.name) || [];
         html += `<div class="genealogy-list">`;
-        for (const b of p.badao) {
-          html += `<div class="sizhi-row" style="cursor:default;"><span>${escHtml(b.raw || `${b.direction || ''}至${b.target || ''}${b.distance_li != null ? b.distance_li + '里' : ''}`)}</span><span style="font-size:10.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;flex:none;">${b.distance_li != null ? fmtNum(b.distance_li) + '里' : ''}</span></div>`;
-        }
+        p.badao.forEach((b, bi) => {
+          const edgeObj = edgeList[bi] || null;
+          const et = edgeObj && edgeObj.edge_type ? edgeObj.edge_type : '';
+          const unresBadge = edgeObj && !edgeObj.resolved
+            ? `<span style="font-size:9.5px;color:#8a5a1f;background:rgba(217,138,60,0.16);border:1px solid rgba(217,138,60,0.4);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap;">未解決</span>`
+            : '';
+          const typeBadge = et
+            ? `<span style="font-size:9.5px;color:var(--text-muted);background:rgba(43,38,34,0.06);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap;">${escHtml(et)}</span>`
+            : '';
+          html += `<div class="sizhi-row" style="cursor:default;"><span>${escHtml(b.raw || `${b.direction || ''}至${b.target || ''}${b.distance_li != null ? b.distance_li + '里' : ''}`)}${typeBadge}${unresBadge}</span><span style="font-size:10.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;flex:none;">${b.distance_li != null ? fmtNum(b.distance_li) + '里' : ''}</span></div>`;
+        });
         html += `</div>`;
       } else {
         html += `<div style="font-size:11.5px;color:var(--text-muted);">八到里程の記載は抽出されていません。</div>`;
@@ -1768,11 +1798,21 @@
 
       // 4. 管轄県
       const counties = this.countiesByPref.get(p.name) || [];
-      html += `<div class="section-subhead"><span>管轄県</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">${counties.length}県（『元和郡県図志』記載）</span></div>`;
+      const listedNames = p.county_names || [];
+      html += `<div class="section-subhead"><span>管轄県</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">配置済 ${counties.length}県${listedNames.length !== counties.length ? ` ／ 本文延べ ${listedNames.length}県` : ''}</span></div>`;
       if (counties.length) {
         html += `<div class="tag-cloud">`;
         for (const c of counties) {
-          html += `<button type="button" class="info-tag county-tag" data-act="county" data-cnty-idx="${c._idx}" style="font-family:inherit;">${escHtml(c.name)}</button>`;
+          html += `<button type="button" class="info-tag county-tag" data-act="county" data-cnty-idx="${c._idx}" style="font-family:inherit;">${escHtml(c.name)}${c.coord_estimated ? ' ※' : ''}</button>`;
+        }
+        html += `</div>`;
+        if (counties.some((c) => c.coord_estimated)) {
+          html += `<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">※は州治周辺の推定配置</div>`;
+        }
+      } else if (listedNames.length) {
+        html += `<div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">個別県条欠落／集合見出しのため点配置なし（本文記載の延べ ${listedNames.length} 県を参考表示）</div><div class="tag-cloud">`;
+        for (const cn of listedNames) {
+          html += `<span class="info-tag county-tag" style="cursor:default;opacity:0.78;">${escHtml(cn)}</span>`;
         }
         html += `</div>`;
       } else {
@@ -1815,7 +1855,7 @@
       this.genCard.classList.remove('is-hidden');
       this.genKicker.textContent = `唐・${pref.dao} · ${pref.vol} · 州府考証`;
       this.genHeading.textContent = pref.name;
-      this.genSub.textContent = `治所: ${pref.seat || '郭下'} ｜ 州境: 東西${pref.east_west_li != null ? pref.east_west_li + '里' : '—'}・南北${pref.north_south_li != null ? pref.north_south_li + '里' : '—'} ｜ 座標: [${pref.coord[0]}, ${pref.coord[1]}]（${pref.coord_source || '推定'}）`;
+      this.genSub.textContent = `治所: ${pref.seat || '記載なし（本文欠落等）'} ｜ 州境: 東西${pref.east_west_li != null ? pref.east_west_li + '里' : '—'}・南北${pref.north_south_li != null ? pref.north_south_li + '里' : '—'} ｜ 座標: [${pref.coord[0]}, ${pref.coord[1]}]（${pref.coord_source || '推定'}${pref.coord_estimated ? '［推定配置］' : ''}）`;
       if (fly) {
         this.flyToGeo(pref.coord[0], pref.coord[1], Math.max(this.camera.k, 5.2));
       }
@@ -1838,7 +1878,7 @@
       this.genKicker.textContent = `唐・${county.dao} · ${county.prefecture} · ${county.vol} · 管轄県考証`;
       this.genHeading.textContent = county.name;
       const pos = county.direction ? `州の${county.direction}${county.distance_li != null ? county.distance_li + '里' : ''}` : '州郭下または州域内';
-      this.genSub.textContent = `所属: ${county.prefecture} ｜ 等級: ${county.rank || '記載なし'} ｜ 州治からの位置: ${pos} ｜ 座標: [${county.coord[0]}, ${county.coord[1]}]（${county.coord_source || '推定'}）`;
+      this.genSub.textContent = `所属: ${county.prefecture} ｜ 等級: ${county.rank || '記載なし'} ｜ 州治からの位置: ${pos} ｜ 座標: [${county.coord[0]}, ${county.coord[1]}]（${county.coord_source || '推定'}${county.coord_estimated ? '［推定配置］' : ''}）`;
       if (fly) {
         this.flyToGeo(county.coord[0], county.coord[1], Math.max(this.camera.k, 9.0));
       }
@@ -2115,7 +2155,7 @@
         spanEl.textContent = '元和八年（813）・現存三十四巻';
         seatEl.textContent = '上都京兆府（長安） · 東都河南府（洛陽） · 北都太原府';
         descEl.textContent =
-          '唐・李吉甫撰『元和郡県図志』は元和八年（813）に撰進された全四十巻の全国地理総志（現存三十四巻）。関内・河南・河東・河北・山南・淮南・江南・劍南・嶺南・隴右の十道のもと、京畿・都畿・節度使・觀察使・經略使など四十三鎮、二百五十七州府、一千二百八十八県を収録し、州境・八到里程・開元戸と元和戸・貢賦・山川古跡を記す。北宋『太平寰宇記』の宋初十三道データと重ね、唐宋の政区・戸口・距離感の変遷を読む。';
+          `唐・李吉甫撰『元和郡県図志』は元和八年（813）に撰進された全四十巻の全国地理総志（現存三十四巻・欠巻六巻：卷19・20・23・24・35・36）。関内・河南・河東・河北・山南・淮南（卷24全闕）・江南・劍南・嶺南・隴右の十道のもと、四十三鎮、二百五十七州府、配置済み一千二百八十八県（本文延べ一千三百九県）を収録し、州境・八到里程・開元戸と元和戸・貢賦・山川古跡を記す。北宋『太平寰宇記』（${meta.song_data_version || '最新版'}）と重ね、唐宋の政区・戸口・距離感の変遷を読む。`;
 
         const resolved = this.data.edges.filter((e) => e._x1 != null && e.tortuosity != null);
         const avgT = resolved.length ? resolved.reduce((s, e) => s + e.tortuosity, 0) / resolved.length : null;
@@ -2130,19 +2170,22 @@
           ? `<div class="stat-note" title="『太平寰宇記』に主戸・客戸の内訳記載がない${songNoBreakPrefs.length}州府（合計${fmtNum(songNoBreakTotal)}戸）は主戸・客戸の集計対象外です。そのため皇朝戸総計（${fmtNum(meta.song_matched_total)}戸）と主戸＋客戸（${fmtNum((meta.song_matched_zhu || 0) + (meta.song_matched_ke || 0))}戸）は一致しません。" style="font-size:10px;color:var(--text-muted);margin-top:3px;line-height:1.45;cursor:help;">※主客内訳の記載がない${songNoBreakPrefs.length}州府（${fmtNum(songNoBreakTotal)}戸）は内訳に不算入</div>`
           : '';
         statsHtml += `<div class="stat-grid-box">
-          <div class="stat-card"><div class="stat-lbl">唐・州府 / 管轄県</div><div class="stat-val">${meta.prefecture_count} 州府 / ${meta.county_count} 県</div><div class="stat-sub">十道・${meta.zhen_count}鎮（節度使・觀察使等）</div></div>
-          <div class="stat-card"><div class="stat-lbl">開元戸 → 元和戸</div><div class="stat-val">${fmtNum(meta.kaiyuan_total)} → ${fmtNum(meta.yuanhe_total)}</div><div class="stat-sub">元和／開元 ${fmtPct(pctChange(meta.yuanhe_total, meta.kaiyuan_total))}</div></div>
+          <div class="stat-card"><div class="stat-lbl">唐・州府 / 管轄県</div><div class="stat-val">${meta.prefecture_count} 州府 / ${fmtNum(meta.county_count)} 県</div><div class="stat-sub">本文延べ ${fmtNum(meta.listed_county_count || meta.county_count)} 県（差${meta.unmapped_county_diff || 0}）・${meta.zhen_count}鎮</div></div>
+          <div class="stat-card"><div class="stat-lbl">開元戸 → 元和戸</div><div class="stat-val">${fmtNum(meta.kaiyuan_total)} → ${fmtNum(meta.yuanhe_total)}</div><div class="stat-sub">記載州府計（開元欠測${meta.kaiyuan_missing_count || 0}・元和欠測${meta.yuanhe_missing_count || 0}）</div></div>
           <div class="stat-card" title="主戸・客戸の内訳記載がない${songNoBreakPrefs.length}州府（${fmtNum(songNoBreakTotal)}戸）は主客内訳に不算入"><div class="stat-lbl">宋突合 ${meta.matched_song_count}州府 皇朝戸</div><div class="stat-val">${fmtNum(meta.song_matched_total)} 戸</div><div class="stat-sub">主戸 ${fmtNum(meta.song_matched_zhu)} ／ 客戸 ${fmtNum(meta.song_matched_ke)}</div>${songBreakNote}</div>
-          <div class="stat-card"><div class="stat-lbl">八到里程エッジ</div><div class="stat-val">${fmtNum(meta.edge_count)} 件</div><div class="stat-sub">座標解消 ${fmtNum(resolved.length)} ・平均迂回比 ${avgT != null ? avgT.toFixed(2) : '—'}</div></div>
+          <div class="stat-card"><div class="stat-lbl">八到里程エッジ</div><div class="stat-val">${fmtNum(meta.edge_count)} 件</div><div class="stat-sub">解決 ${fmtNum(meta.resolved_edge_count)}・未解決 ${fmtNum(meta.unresolved_edge_count != null ? meta.unresolved_edge_count : (meta.edge_count - meta.resolved_edge_count))} ・平均迂回比 ${avgT != null ? avgT.toFixed(2) : '—'}</div></div>
         </div>`;
 
-        statsHtml += `<div class="section-subhead"><span>十道別 戸口の変遷と宋比較</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">開元 → 元和 → 宋</span></div>`;
+        statsHtml += `<div class="section-subhead"><span>十道別 戸口の変遷と宋比較（現存34巻・欠巻6巻）</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">開元 → 元和 → 宋</span></div>`;
         for (const d of this.data.daos) {
           const change = pctChange(d.yuanhe_hu, d.kaiyuan_hu);
+          const volLine = d.is_missing_dao
+            ? `現存0巻・${(d.missing_vols || []).join('・')}全闕`
+            : `${d.prefecture_count}州府・${d.county_count}県・${d.zhen_count}鎮${(d.missing_vols || []).length ? `（${d.missing_vols.join('・')}闕）` : ''}`;
           statsHtml += `<div class="pref-list-item" data-dao-id="${escHtml(d.id)}" style="align-items:flex-start;gap:6px;">
             <div style="min-width:0;">
-              <strong><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${escHtml(d.tint || '#888')};margin-right:5px;"></span>${escHtml(d.name)}</strong>
-              <div style="font-size:10.5px;color:var(--text-muted);">${d.prefecture_count ? d.prefecture_count + '州府' : '現存巻欠'}${d.county_count ? '・' + d.county_count + '県' : ''}${d.zhen_count ? '・' + d.zhen_count + '鎮' : ''}</div>
+              <strong><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${escHtml(d.tint || '#888')};margin-right:5px;${d.is_missing_dao ? 'opacity:0.45;' : ''}"></span>${escHtml(d.name)}</strong>
+              <div style="font-size:10.5px;color:var(--text-muted);">${escHtml(volLine)}</div>
             </div>
             <div style="text-align:right;font-size:10.5px;line-height:1.5;font-variant-numeric:tabular-nums;flex:none;">
               <div style="color:#8a5a1f;">開元 ${fmtOrDash(d.kaiyuan_hu)}</div>
@@ -2183,9 +2226,12 @@
       const change = pctChange(daoObj.yuanhe_hu, daoObj.kaiyuan_hu);
 
       statsHtml += `<div class="stat-grid-box">
-        <div class="stat-card"><div class="stat-lbl">州府 / 管轄県 / 鎮</div><div class="stat-val">${daoObj.prefecture_count} 州府 / ${daoObj.county_count} 県</div><div class="stat-sub">${daoObj.zhen_count} 鎮（節度使・觀察使等）</div></div>
-        <div class="stat-card"><div class="stat-lbl">開元戸 → 元和戸</div><div class="stat-val">${fmtOrDash(daoObj.kaiyuan_hu)} → ${fmtOrDash(daoObj.yuanhe_hu)}</div><div class="stat-sub">元和／開元 ${fmtPct(change)}</div></div>
+        <div class="stat-card"><div class="stat-lbl">州府 / 管轄県 / 鎮</div><div class="stat-val">${daoObj.prefecture_count} 州府 / ${daoObj.county_count} 県</div><div class="stat-sub">${daoObj.listed_county_count && daoObj.listed_county_count !== daoObj.county_count ? `本文延べ ${daoObj.listed_county_count} 県・` : ''}現存${daoObj.extant_vol_count != null ? daoObj.extant_vol_count : '—'}巻・${daoObj.zhen_count} 鎮</div></div>
+        <div class="stat-card"><div class="stat-lbl">開元戸 → 元和戸</div><div class="stat-val">${fmtOrDash(daoObj.kaiyuan_hu)} → ${fmtOrDash(daoObj.yuanhe_hu)}</div><div class="stat-sub">元和／開元 ${fmtPct(change)}（記載州府計）</div></div>
       </div>`;
+      if (daoObj.missing_note) {
+        statsHtml += `<div style="font-size:11px;color:#7a2e1d;background:rgba(181,69,47,0.08);border:1px solid rgba(181,69,47,0.22);border-radius:7px;padding:6px 8px;margin-bottom:8px;line-height:1.55;">※欠巻・伝写注記: ${escHtml(daoObj.missing_note)}</div>`;
+      }
 
       if (sdaos.length) {
         statsHtml += `<div class="section-subhead" style="margin-top:2px;"><span>北宋『太平寰宇記』対応道</span><span style="font-size:10.5px;font-weight:400;color:var(--text-muted);">${daoObj.matched_song_count || 0}州府突合</span></div>`;
@@ -2360,35 +2406,36 @@
       const box = document.getElementById('map-key');
       if (!box) return;
       const m = this.displayMode;
+      const meta = this.data.meta || {};
       const card = 'font-size:11px;line-height:1.6;background:rgba(251,248,241,0.92);border-radius:8px;border:1px solid rgba(43,38,34,0.15);padding:6px 10px;';
 
       if (m === 'compare') {
         const daoDots = this.data.daos
           .map(
             (d) =>
-              `<span style="white-space:nowrap;margin-right:5px;"><span style="color:${escHtml(d.tint)}">●</span>${escHtml(d.short || d.name)}</span>`
+              `<span style="white-space:nowrap;margin-right:5px;"><span style="color:${escHtml(d.tint)};${d.is_missing_dao ? 'opacity:0.45;' : ''}">●</span>${escHtml(d.short || d.name)}${d.is_missing_dao ? '(欠)' : ''}</span>`
           )
           .join('');
         box.innerHTML = `<div style="${card}max-width:360px;">
-          <strong>唐宋重畳比較</strong>　<span style="color:#b5452f">━</span> 唐・元和十道（塗分け・破線枠）　<span style="color:#2e5f85">┄</span> 北宋・宋初十三道／州府境（389州府）<br/>
+          <strong>唐宋重畳比較</strong>　<span style="color:#b5452f">━</span> 唐・元和十道（模式領域・破線枠）　<span style="color:#2e5f85">┄</span> 北宋・宋初十三道／州府境（${fmtNum(meta.song_prefecture_count || 404)}州府軍監）<br/>
           <div style="margin:3px 0;">${daoDots}</div>
-          <span style="font-size:10.5px;color:var(--text-muted);">上部の切替で「重ねる／唐のみ／宋のみ」。宋州府クリックで唐宋比較カード、宋道をクリックで宋道詳細。${this.activeDaoId !== 'ALL' ? '<br/>選択中の唐道に属する宋道・宋州府のみ表示。' : ''}</span>
+          <span style="font-size:10.5px;color:var(--text-muted);">上部の切替で「重ねる／唐のみ／宋のみ」。宋側は『太平寰宇記』2026-12-28確定版。道境ポリゴンは模式領域です。${this.activeDaoId !== 'ALL' ? '<br/>選択中の唐道に属する宋道・宋州府のみ表示。' : ''}</span>
         </div>`;
       } else if (m === 'household') {
         box.innerHTML = `<div style="${card}max-width:330px;">
           <strong>戸口バブル（円の面積＝戸数、同一縮尺）</strong><br/>
           <span style="color:#d98a3c">○</span> 開元戸（唐・開元末）　<span style="color:#2e5f85">◌</span> 宋皇朝戸（主戸＋客戸）<br/>
           <span style="color:#b5452f">●</span> 元和戸（唐・元和八年）<br/>
-          <span style="font-size:10.5px;color:var(--text-muted);">開元→元和の急減と、北宋期の回復・再分布を比較。バブルをクリックすると戸口比較カードを表示。</span>
+          <span style="font-size:10.5px;color:var(--text-muted);">欠測州府（開元${meta.kaiyuan_missing_count || 0}・元和${meta.yuanhe_missing_count || 0}）は0戸とせず非表示。バブルクリックで戸口比較カードを表示。</span>
         </div>`;
       } else if (m === 'network') {
-        box.innerHTML = `<div style="${card}max-width:360px;">
-          <strong>八到里程網・四至八到（唐里≈${TANG_LI_KM}km換算）</strong><br/>
+        box.innerHTML = `<div style="${card}max-width:370px;">
+          <strong>八到里程網・四至八到（唐里≈${TANG_LI_KM}km／宋里≈${SONG_LI_KM}km）</strong><br/>
           <span style="color:#2e7357">━</span> 唐八到：迂回比 0.7〜1.35（記載里程と直線実測が整合）<br/>
           <span style="color:#2e5f85">━</span> 唐八到：迂回比 &lt; 0.7（山地・河川など長距離迂回）<br/>
           <span style="color:#b5452f">━</span> 唐八到：迂回比 &gt; 1.35（伝写異同・直線短縮など）<br/>
-          <span style="color:#2e5f85">┄</span> 宋四至八到（『太平寰宇記』・青破線）<br/>
-          <span style="font-size:10.5px;color:var(--text-muted);">州府をクリックすると八到の方位・里程を矢印で表示。</span>
+          <span style="color:#2e5f85">┄</span> 宋四至八到（『太平寰宇記』${fmtNum(meta.song_edge_count || 2773)}辺・青破線）<br/>
+          <span style="font-size:10.5px;color:var(--text-muted);">唐八到 ${fmtNum(meta.edge_count || 1618)}件（座標解決 ${fmtNum(meta.resolved_edge_count || 1426)}・未解決 ${fmtNum(meta.unresolved_edge_count != null ? meta.unresolved_edge_count : 192)}：欠巻側州や自然地物等）。自己ループ0件。</span>
         </div>`;
       } else if (m === 'landmarks') {
         const counts = {};
@@ -2407,12 +2454,12 @@
           <span style="font-size:10.5px;color:var(--text-muted);">上部のカテゴリボタンで抽出種別を絞り込み。拡大で名称ラベルを自動表示。</span>
         </div>`;
       } else {
-        box.innerHTML = `<div style="${card}max-width:340px;">
-          <strong>唐・元和八年 天下輿図</strong>（現存三十四巻）<br/>
-          <span style="color:#b5452f">●</span> 三都（京兆府・河南府・太原府） <span style="color:#8f3524">●</span> 府 <span style="color:#3a322b">●</span> 州<br/>
-          塗分け: 唐十道 ／ <span style="color:#8f3524">┄</span> 節度使・觀察使境（43鎮）<br/>
-          <span style="color:#2e5f85">●</span> 管轄県（拡大で自動表示） <span style="color:#6e5034">●</span> 山川古跡<br/>
-          <span style="font-size:10.5px;color:var(--text-muted);">州府クリックで原文・八到・戸口と宋比較カード。${this.activeDaoId !== 'ALL' ? '<br/>現在は選択中の道のみ表示。' : ''}</span>
+        box.innerHTML = `<div style="${card}max-width:355px;">
+          <strong>唐・元和八年 天下輿図</strong>（現存34巻・欠巻6巻）<br/>
+          <span style="color:#b5452f">●</span> 三都 <span style="color:#8f3524">●</span> 府 <span style="color:#3a322b">●</span> 州（CHGIS） <span style="color:#6e5c4f">◌</span> 推定配置州（${meta.pref_estimated_count || 18}）<br/>
+          <span style="color:#2e5f85">●</span> 管轄県（基準点） <span style="color:#4d6f8a">◌</span> 推定配置県（${meta.county_estimated_count || 505}） <span style="color:#6e5034">●</span> 山川古跡<br/>
+          塗分け: 唐十道（淮南道は卷24全闕） ／ <span style="color:#8f3524">┄</span> 43鎮<br/>
+          <span style="font-size:10.5px;color:var(--text-muted);">※道・鎮・州府ポリゴンは模式領域（実際の行政界ではない）。${this.activeDaoId !== 'ALL' ? '<br/>現在は選択中の道のみ表示。' : ''}</span>
         </div>`;
       }
     }
@@ -2425,7 +2472,7 @@
       if (ds.daoId) {
         const d = this.daoById.get(ds.daoId);
         if (!d) return '';
-        return `<strong>唐・${escHtml(d.name)}</strong>（${escHtml(d.vols)}）<br/>${escHtml(d.capital)}<br/>州府 ${d.prefecture_count}${d.county_count ? '・県 ' + d.county_count : '（現存巻欠）'}・鎮 ${d.zhen_count}<br/>開元戸 ${fmtOrDash(d.kaiyuan_hu)} → 元和戸 ${fmtOrDash(d.yuanhe_hu)}${d.song_hu ? ` ／ 宋 ${fmtOrDash(d.song_hu)}` : ''}`;
+        return `<strong>唐・${escHtml(d.name)}</strong>（${escHtml(d.vols)}）<br/>${escHtml(d.capital)}<br/>${d.is_missing_dao ? '現存0巻・欠巻のため未収録' : `州府 ${d.prefecture_count}・県 ${d.county_count}・鎮 ${d.zhen_count}`}${d.missing_note ? `<br/><span style="color:#f0c9a8;">${escHtml(d.missing_note)}</span>` : ''}<br/>開元戸 ${fmtOrDash(d.kaiyuan_hu)} → 元和戸 ${fmtOrDash(d.yuanhe_hu)}${d.song_hu ? ` ／ 宋 ${fmtOrDash(d.song_hu)}` : ''}`;
       }
       if (ds.zhenId) {
         const z = this.zhenById.get(ds.zhenId);
@@ -2435,7 +2482,7 @@
       if (ds.prefId) {
         const p = this.prefById.get(ds.prefId);
         if (!p) return '';
-        let s = `<strong>${escHtml(p.name)}</strong>（唐・${escHtml(p.dao)} / ${escHtml(p.zhen || '')}・${escHtml(p.vol)}）<br/>治所: ${escHtml(p.seat || '郭下')}・領県 ${p.county_names.length}<br/>開元戸 ${fmtOrDash(p.kaiyuan_hu)} → 元和戸 ${fmtOrDash(p.yuanhe_hu)}`;
+        let s = `<strong>${escHtml(p.name)}</strong>${p.coord_estimated ? ' <span style="color:#f0c9a8;">［推定配置］</span>' : ''}（唐・${escHtml(p.dao)} / ${escHtml(p.zhen || '')}・${escHtml(p.vol)}）<br/>治所: ${escHtml(p.seat || '記載なし')}・領県 ${p.county_names.length}<br/>開元戸 ${fmtOrDash(p.kaiyuan_hu)} → 元和戸 ${fmtOrDash(p.yuanhe_hu)}`;
         if (p.song) {
           s += `<br/><span style="color:#9fc7e8;">宋・${escHtml(p.song.name)}</span>（${escHtml(p.song.dao)}）皇朝戸 ${fmtOrDash(p.song.total)}（主 ${fmtOrDash(p.song.zhu)} / 客 ${fmtOrDash(p.song.ke)}）`;
         } else {
@@ -2463,7 +2510,7 @@
       if (ds.cntyIdx != null) {
         const c = this.data.counties[Number(ds.cntyIdx)];
         if (!c) return '';
-        return `<strong>${escHtml(c.name)}</strong>（${escHtml(c.prefecture)}管轄・${escHtml(c.dao)}）<br/>${escHtml(c.coord_source || '')}`;
+        return `<strong>${escHtml(c.name)}</strong>${c.coord_estimated ? ' <span style="color:#f0c9a8;">［推定配置］</span>' : ''}（${escHtml(c.prefecture)}管轄・${escHtml(c.dao)}）<br/>${escHtml(c.coord_source || '')}`;
       }
       if (ds.lmIdx != null) {
         const lm = this.data.landmarks[Number(ds.lmIdx)];

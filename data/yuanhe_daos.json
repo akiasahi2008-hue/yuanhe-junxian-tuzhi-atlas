@@ -4,6 +4,10 @@
   "name": "關內道",
   "short": "關內",
   "vols": "卷01–04",
+  "extant_vol_count": 4,
+  "missing_vols": [],
+  "missing_note": "",
+  "is_missing_dao": false,
   "capital": "京兆府（上都・長安）",
   "tint": "#b5452f",
   "desc": "唐の首都・長安（京兆府）を擁する王畿。京兆府・鳳翔・涇原・邠寧・鄜坊・靈武・夏綏銀・振武・天德軍の各鎮を管轄し、關中平原から河套・鄂爾多斯南縁に及ぶ。",
@@ -1819,22 +1823,28 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "guanxi"
   ],
   "prefecture_count": 22,
   "county_count": 130,
+  "listed_county_count": 130,
   "zhen_count": 9,
   "kaiyuan_hu": 692063,
   "yuanhe_hu": 269133,
-  "song_hu": 256354,
-  "matched_song_count": 20
+  "song_hu": 303746,
+  "matched_song_count": 22
  },
  {
   "id": "henan",
   "name": "河南道",
   "short": "河南",
   "vols": "卷05–11",
+  "extant_vol_count": 7,
+  "missing_vols": [],
+  "missing_note": "",
+  "is_missing_dao": false,
   "capital": "河南府（東都・洛陽）",
   "tint": "#b06a2c",
   "desc": "東都・河南府（洛陽）を中心に、汴宋・鄭滑・陳許・徐泗・蔡州・淄青・陝虢の各鎮を擁する中原。黃河下流から山東半島・淮北に及ぶ。",
@@ -3850,11 +3860,13 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "henan"
   ],
   "prefecture_count": 31,
   "county_count": 211,
+  "listed_county_count": 211,
   "zhen_count": 8,
   "kaiyuan_hu": 1401167,
   "yuanhe_hu": 158730,
@@ -3866,6 +3878,10 @@
   "name": "河東道",
   "short": "河東",
   "vols": "卷12–15",
+  "extant_vol_count": 4,
+  "missing_vols": [],
+  "missing_note": "",
+  "is_missing_dao": false,
   "capital": "太原府（北都・晉陽）",
   "tint": "#7c5a38",
   "desc": "河中・河東（太原）・澤潞の各節度使を置く。太行山脈と黃河に挾まれた山西高原の要衝で、北都太原府を擁する。",
@@ -5033,25 +5049,33 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "hedong"
   ],
   "prefecture_count": 21,
   "county_count": 120,
+  "listed_county_count": 120,
   "zhen_count": 3,
   "kaiyuan_hu": 723337,
   "yuanhe_hu": 244188,
-  "song_hu": 346094,
-  "matched_song_count": 20
+  "song_hu": 353565,
+  "matched_song_count": 21
  },
  {
   "id": "hebei",
   "name": "河北道",
   "short": "河北",
-  "vols": "卷16–18",
+  "vols": "卷16–18（卷19闕）",
+  "extant_vol_count": 3,
+  "missing_vols": [
+   "卷19"
+  ],
+  "missing_note": "卷18半欠・卷19（河北道四）全闕",
+  "is_missing_dao": false,
   "capital": "魏州・鎮州・幽州",
   "tint": "#5c6b45",
-  "desc": "河陽三城・魏博・恒冀・易定・滄景の各鎮。河北三鎮は唐代中葉以降の藩鎮体制の中核をなし、太行山東麓から渤海沿岸・遼西に及ぶ。",
+  "desc": "河陽三城・魏博・恒冀・易定・滄景の各鎮。河北三鎮は唐代中葉以降の藩鎮体制の中核をなし、太行山東麓から渤海沿岸・遼西に及ぶ。卷18は半欠、卷19（河北道四）は闕巻のため17州のみの収録。",
   "anchor": [
    116.0,
    38.4
@@ -7232,11 +7256,13 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "hebei"
   ],
   "prefecture_count": 17,
-  "county_count": 120,
+  "county_count": 115,
+  "listed_county_count": 120,
   "zhen_count": 5,
   "kaiyuan_hu": 909904,
   "yuanhe_hu": 185803,
@@ -7247,10 +7273,17 @@
   "id": "shannan",
   "name": "山南道",
   "short": "山南",
-  "vols": "卷21–22",
+  "vols": "卷21–22（卷20・23闕）",
+  "extant_vol_count": 2,
+  "missing_vols": [
+   "卷20",
+   "卷23"
+  ],
+  "missing_note": "卷20（山南道一）・卷23（山南道四・山南西道節度下）全闕",
+  "is_missing_dao": false,
   "capital": "襄州・興元府（梁州）",
   "tint": "#87486d",
-  "desc": "襄陽節度使・山南西道節度使（興元府＝梁州）。漢水流域から秦嶺南麓・四川盆地北縁に及び、唐十道のうち山南東道・山南西道に分かれる。",
+  "desc": "襄陽節度使・山南西道節度使（興元府＝梁州）。漢水流域から秦嶺南麓・四川盆地北縁に及び、唐十道のうち山南東道・山南西道に分かれる。卷20（山南道一）・卷23（山南道四・山南西道節度下）は闕巻。",
   "anchor": [
    110.8,
    31.8
@@ -9313,12 +9346,14 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "shannan_e",
    "shannan_w"
   ],
   "prefecture_count": 16,
   "county_count": 67,
+  "listed_county_count": 67,
   "zhen_count": 2,
   "kaiyuan_hu": 190536,
   "yuanhe_hu": 213849,
@@ -9330,9 +9365,15 @@
   "name": "淮南道",
   "short": "淮南",
   "vols": "卷24（闕）",
+  "extant_vol_count": 0,
+  "missing_vols": [
+   "卷24"
+  ],
+  "missing_note": "卷24（淮南道）全闕のため府州0件（申・光は河南道蔡州節度使、蘄・黃・安は江南道鄂岳觀察使に附見）",
+  "is_missing_dao": true,
   "capital": "揚州（闕巻）",
   "tint": "#684c7d",
-  "desc": "淮河と長江の間にあたる淮南の地。本図は卷第24（淮南道）が闕巻のため、揚州・楚州・廬州・壽州等の条を収録しない。申・光は蔡州節度使、蘄・黃・安は鄂岳觀察使の条に附見する。",
+  "desc": "淮河と長江の間にあたる淮南の地。本図は卷第24（淮南道）が全闕のため、揚州・楚州・廬州・壽州等の条を収録しない（府州0件）。申・光は河南道蔡州節度使、蘄・黃・安は江南道鄂岳觀察使の条に附見する。",
   "anchor": [
    117.8,
    32.2
@@ -10365,11 +10406,13 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "huainan"
   ],
   "prefecture_count": 0,
   "county_count": 0,
+  "listed_county_count": 0,
   "zhen_count": 0,
   "kaiyuan_hu": null,
   "yuanhe_hu": null,
@@ -10381,9 +10424,13 @@
   "name": "江南道",
   "short": "江南",
   "vols": "卷25–30",
+  "extant_vol_count": 6,
+  "missing_vols": [],
+  "missing_note": "卷25二頁欠（四庫提要に卷26闕と記すが底本Wikisourceには卷26浙東觀察使が現存）",
+  "is_missing_dao": false,
   "capital": "潤州・越州・洪州・潭州・福州",
   "tint": "#2e5f85",
-  "desc": "浙西・浙東・鄂岳・江南西道・宣歙・湖南・福建・黔州の各觀察使。長江デルタから福建・江西・湖南・貴州東部に及び、唐十道のうち江南東道・江南西道・黔中道に分かれる。",
+  "desc": "浙西・浙東・鄂岳・江南西道・宣歙・湖南・福建・黔州の各觀察使。長江デルタから福建・江西・湖南・貴州東部に及び、唐十道のうち江南東道・江南西道・黔中道に分かれる。卷25に二頁欠がある（四庫提要に卷26闕と記すが底本Wikisourceには卷26浙東觀察使が現存）。",
   "anchor": [
    116.0,
    28.4
@@ -15044,23 +15091,29 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "jiangnan_e",
    "jiangnan_w"
   ],
   "prefecture_count": 57,
   "county_count": 266,
+  "listed_county_count": 266,
   "zhen_count": 8,
   "kaiyuan_hu": 992018,
   "yuanhe_hu": 742949,
-  "song_hu": 1739061,
-  "matched_song_count": 51
+  "song_hu": 1786008,
+  "matched_song_count": 52
  },
  {
   "id": "jiannan",
   "name": "劍南道",
   "short": "劍南",
   "vols": "卷31–33",
+  "extant_vol_count": 3,
+  "missing_vols": [],
+  "missing_note": "",
+  "is_missing_dao": false,
   "capital": "成都府・梓州",
   "tint": "#3b7366",
   "desc": "西川・東川の両節度使。成都平原を中心とする四川盆地と、西は吐蕃・南は西南夷に接する邊防の地。",
@@ -16452,26 +16505,35 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "jiannan_w",
    "jiannan_e"
   ],
   "prefecture_count": 38,
   "county_count": 181,
+  "listed_county_count": 181,
   "zhen_count": 2,
   "kaiyuan_hu": 671963,
   "yuanhe_hu": 163037,
-  "song_hu": 742530,
-  "matched_song_count": 32
+  "song_hu": 828623,
+  "matched_song_count": 34
  },
  {
   "id": "lingnan",
   "name": "嶺南道",
   "short": "嶺南",
-  "vols": "卷34・37・38",
+  "vols": "卷34・37・38（卷35・36闕）",
+  "extant_vol_count": 3,
+  "missing_vols": [
+   "卷35",
+   "卷36"
+  ],
+  "missing_note": "卷35（嶺南道二・嶺南節度使下）・卷36（嶺南道三）全闕",
+  "is_missing_dao": false,
   "capital": "廣州・桂州・邕州・安南",
   "tint": "#4d784e",
-  "desc": "嶺南（廣州）・桂管・邕管・安南都護府。南嶺以南の沿海部から紅河デルタ（交州＝安南）に及び、南海貿易の門戶をなす。",
+  "desc": "嶺南（廣州）・桂管・邕管・安南都護府。南嶺以南の沿海部から紅河デルタ（交州＝安南）に及び、南海貿易の門戶をなす。卷35（嶺南道二）・卷36（嶺南道三）は闕巻。",
   "anchor": [
    110.4,
    23.4
@@ -18488,22 +18550,28 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "lingnan"
   ],
   "prefecture_count": 34,
-  "county_count": 152,
+  "county_count": 136,
+  "listed_county_count": 152,
   "zhen_count": 4,
   "kaiyuan_hu": 258757,
   "yuanhe_hu": 143415,
-  "song_hu": 89287,
-  "matched_song_count": 26
+  "song_hu": 105346,
+  "matched_song_count": 29
  },
  {
   "id": "longyou",
   "name": "隴右道",
   "short": "隴右",
   "vols": "卷39–40",
+  "extant_vol_count": 2,
+  "missing_vols": [],
+  "missing_note": "",
+  "is_missing_dao": false,
   "capital": "秦州・涼州・沙州",
   "tint": "#a86832",
   "desc": "秦州以下の隴右諸州と河西回廊（涼州・甘州・肅州・沙州・瓜州・伊州・西州・庭州）。秦嶺西端から河西走廊・西域東端に及ぶ。",
@@ -18578,8 +18646,8 @@
      35.32
     ],
     [
-     107.08,
-     36.28
+     106.89,
+     36.12
     ],
     [
      107.25,
@@ -18587,23 +18655,19 @@
     ],
     [
      107.04,
-     35.36
+     35.24
     ],
     [
-     107.04,
-     34.89
+     106.29,
+     34.76
     ],
     [
-     106.72,
-     34.55
-    ],
-    [
-     106.4,
-     34.58
+     106.35,
+     34.52
     ],
     [
      106.04,
-     34.17
+     34.16
     ],
     [
      106.1,
@@ -18720,12 +18784,12 @@
      38.82
     ],
     [
-     101.44,
-     38.33
+     101.34,
+     38.18
     ],
     [
-     100.94,
-     37.83
+     100.79,
+     37.75
     ],
     [
      100.45,
@@ -19093,15 +19157,17 @@
     ]
    ]
   ],
+  "geometry_note": "模式領域（CHGIS参照または所属州府の凸包・簡易円による近似領域。実際の唐代行政界ではない）",
   "song_dao_ids": [
    "longyou"
   ],
   "prefecture_count": 21,
   "county_count": 62,
+  "listed_county_count": 62,
   "zhen_count": 2,
   "kaiyuan_hu": 120031,
   "yuanhe_hu": null,
-  "song_hu": 45844,
-  "matched_song_count": 18
+  "song_hu": 52154,
+  "matched_song_count": 19
  }
 ]

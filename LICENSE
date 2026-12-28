@@ -1,0 +1,54 @@
+MIT License
+
+Copyright (c) 2026 akiasahi2008-hue
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Generated Data License
+
+Unless otherwise noted below, generated datasets in this repository (`data/*.json`,
+`data/*.csv`, `geojson/*.geojson`, `js/yuanhe_atlas_data.js`) are licensed under
+**Creative Commons Attribution 4.0 International (CC-BY-4.0)**, preserving the
+attribution requirements of their upstream sources listed below.
+
+## Data & Source Attributions
+
+- **Source text (`原文/*.wikitext`)**:
+  唐・李吉甫撰『元和郡県図志』（全40巻・現存34巻、欠巻6巻：卷19・20・23・24・35・36、卷18半欠・卷25二頁欠）。
+  底本: Wikisource『元和郡縣圖志』（四庫全書本系統）
+  https://zh.wikisource.org/wiki/元和郡縣圖志
+  ※原典テキストはパブリックドメイン。Wikisource 由来の翻刻テキストは CC BY-SA 4.0 に準拠する。
+- **Comparative Song-dynasty dataset (`song_daos`, `song_prefs`, `song_edges`)**:
+  北宋・楽史撰『太平寰宇記』歴史地理情報システム（姉妹プロジェクト、2026-12-28確定版：
+  404州府軍監・2,773辺・皇朝総戸数6,544,528）
+  https://github.com/akiasahi2008-hue/taiping-huanyuji-atlas
+- **Base geographic outlines, hydrography & coordinates (`js/china_geo_data.js`, `coord`, `coord_source`)**:
+  CHGIS（Harvard Yenching Institute / Fudan University）および姉妹プロジェクト『太平寰宇記』参照データ。
+  州府257件のうち CHGIS 系基準点239件・歴史地理推定18件、県1,288件のうち座標基準点783件・州治周辺推定配置505件。
+  道・鎮・州府のポリゴンは CHGIS 参照または凸包・簡易円による模式領域であり、実際の唐代行政界ではない。
+- **Terrain relief basemap (`assets/terrain_relief.webp`)**:
+  Natural Earth — Public Domain.
+- **Japanese modern translation (`data/yuanhe_intro_ja.json`, `data/yuanhe_landmarks_ja.json`)**:
+  AI による現代日本語訳生成データ（沿革：州府257件・県1,259件、山川古跡2,757件。
+  既存189州府・1,259県・古跡2,757件は DeepSeek 系モデル、補完68州府は AI 追記、年号西暦は後処理付与）。
+  OCR・伝写由来の誤字や固有名詞の解釈に限界があるため、研究利用時は必ず漢文原文（「漢文原文を表示」）と照合すること。
+- **Application template**:
+  『太平寰宇記』歴史地理情報システム（https://github.com/akiasahi2008-hue/taiping-huanyuji-atlas ）。
