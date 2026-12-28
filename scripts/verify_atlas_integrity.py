@@ -52,7 +52,7 @@ EXPECTED_MATCHED_SONG = 239
 EXPECTED_SONG_PREFS = 404
 EXPECTED_SONG_EDGES = 2773
 EXPECTED_SONG_ALL_HH = 6544528
-EXPECTED_ASSET_VER = "20261229a"
+EXPECTED_ASSET_VER = "20261229b"
 VALID_EDGE_TYPES = {"都城", "治所間", "境界・県・地物"}
 
 
@@ -330,7 +330,17 @@ def main() -> int:
                 errors.append(f"LICENSE missing required keyword: {kw}")
 
     idx_html = (BASE / "index.html").read_text(encoding="utf-8")
-    for kw in ("og:title", "og:description", "og:image", "twitter:card", "<noscript>", f"?v={EXPECTED_ASSET_VER}"):
+    for kw in (
+        "og:title",
+        "og:description",
+        "og:image",
+        "twitter:card",
+        "<noscript>",
+        'id="act-guide-link"',
+        'href="guide.html"',
+        "はじめに",
+        f"?v={EXPECTED_ASSET_VER}",
+    ):
         if kw not in idx_html:
             errors.append(f"index.html missing required tag/version: {kw}")
     asset_vers = set(re.findall(r"(?:css|js)/[a-zA-Z0-9_.-]+\?v=([a-zA-Z0-9]+)", idx_html))
@@ -340,8 +350,62 @@ def main() -> int:
         if old in idx_html:
             errors.append(f"Stale number '{old}' still present in index.html")
 
+    # guide.html & css/guide.css checks
+    guide_path = BASE / "guide.html"
+    guide_css_path = BASE / "css" / "guide.css"
+    if not guide_path.is_file():
+        errors.append("guide.html missing")
+    else:
+        guide_html = guide_path.read_text(encoding="utf-8")
+        for kw in (
+            'property="og:title"',
+            'property="og:description"',
+            'property="og:url"',
+            'name="twitter:card"',
+            'rel="canonical"',
+            "https://aki-asahi.com/hobby/史書/元和郡県図志/guide.html",
+            'href="index.html"',
+            f"css/guide.css?v={EXPECTED_ASSET_VER}",
+            "257",
+            "1,288",
+            "1,309",
+            "2,757",
+            "1,618",
+            "1,426",
+            "192",
+            "43",
+            "239",
+            "404",
+            "2,773",
+            "6,544,528",
+            "38",
+            "87",
+            "29",
+            "18",
+            "505",
+            "淮南道",
+            "模式領域",
+            "Wikisource",
+            "CHGIS",
+            "AI",
+            "CC-BY-4.0",
+            "MIT",
+            "輿図政区",
+            "唐宋比較",
+            "唐宋戸口",
+            "八到里程網",
+            "山川古跡",
+        ):
+            if kw not in guide_html:
+                errors.append(f"guide.html missing required token: {kw}")
+        for old in ("389州府", "1,670", "229州府", "0.372km"):
+            if old in guide_html:
+                errors.append(f"Stale number '{old}' still present in guide.html")
+    if not guide_css_path.is_file():
+        errors.append("css/guide.css missing")
+
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    for kw in ("257州府", "1,288県", "1,309県", "2,757", "1,618", "1,426", "404州府軍監", "2,773", "6,544,528", "239州府", "0.3559", "CC-BY-4.0", "LICENSE"):
+    for kw in ("257州府", "1,288県", "1,309県", "2,757", "1,618", "1,426", "404州府軍監", "2,773", "6,544,528", "239州府", "0.3559", "CC-BY-4.0", "LICENSE", "guide.html"):
         if kw not in readme:
             errors.append(f"README.md missing expected value/keyword: {kw}")
     for old in ("389州府", "1,670本", "6,238,958", "0.372 km", "229州府"):
@@ -387,6 +451,10 @@ def main() -> int:
         for fname in allow_sets[const_name]:
             if not (BASE / sd / fname).is_file():
                 errors.append(f"ftp_upload_yuanhe.py allowlisted file missing: {sd}/{fname}")
+    if "guide.css" not in allow_sets.get("PUBLISH_CSS_FILES", set()):
+        errors.append("ftp_upload_yuanhe.py PUBLISH_CSS_FILES missing guide.css")
+    if '"guide.html"' not in ftp_src:
+        errors.append("ftp_upload_yuanhe.py does not upload guide.html")
 
     # Summary
     print("=== 元和郡県図志 整合性検証結果 ===")

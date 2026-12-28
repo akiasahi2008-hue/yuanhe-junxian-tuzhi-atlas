@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261229a" />
+  <link rel="stylesheet" href="css/style.css?v=20261229b" />
   <style>
     .back-to-portal-btn {
       display: inline-flex;
@@ -361,7 +361,9 @@
   <noscript>
     <div style="padding:16px 20px;margin:16px;background:#fbf8f1;border:1px solid #b5452f;border-radius:10px;font-family:sans-serif;line-height:1.7;color:#2b2622;">
       <strong>『元和郡県図志』歴史GIS（唐宋比較）</strong>を表示するには、JavaScript を有効にしてください。<br />
-      構造化データ（CSV / JSON / GeoJSON）と解析スクリプトは <a href="https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas">GitHub リポジトリ</a> で公開しています。
+      構造化データ（CSV / JSON / GeoJSON）と解析スクリプトは <a href="https://github.com/akiasahi2008-hue/yuanhe-junxian-tuzhi-atlas">GitHub リポジトリ</a> で公開しています。／
+      <a href="guide.html">使い方ガイド（はじめに）</a> ／
+      <a href="../史書.html">← 史書ポータルへ戻る</a>
     </div>
   </noscript>
   <div id="atlas-shell">
@@ -403,6 +405,10 @@
           <span>レイヤー</span>
           <span class="caret-mark" aria-hidden="true">▾</span>
         </button>
+
+        <a id="act-guide-link" class="action-btn subtle" href="guide.html" title="このサイトの見どころ・基本的な使い方を表示" style="text-decoration:none;display:inline-flex;align-items:center;">
+          <span>はじめに</span>
+        </a>
 
         <button id="act-data-modal" class="action-btn subtle" type="button" title="構造化データ・GeoJSON・解析統計・パイプラインを表示">
           <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 13.5h11M8 2v8.5M4.8 7.5L8 10.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -681,9 +687,9 @@
     </div>
   </div>
 
-  <script src="js/china_geo_data.js?v=20261229a"></script>
-  <script src="js/yuanhe_atlas_data.js?v=20261229a"></script>
-  <script src="js/search_norm.js?v=20261229a"></script>
-  <script src="js/app.js?v=20261229a"></script>
+  <script src="js/china_geo_data.js?v=20261229b"></script>
+  <script src="js/yuanhe_atlas_data.js?v=20261229b"></script>
+  <script src="js/search_norm.js?v=20261229b"></script>
+  <script src="js/app.js?v=20261229b"></script>
 </body>
 </html>
