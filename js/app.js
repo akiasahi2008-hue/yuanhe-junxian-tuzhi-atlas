@@ -448,7 +448,7 @@
         }
         for (const r of flatRings) d += this.projector.ringToSvgPath(r);
         if (d) {
-          provPaths += `<path class="province-path" d="${d}" fill="none" stroke="rgba(120,108,92,0.28)" stroke-width="0.6" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`;
+          provPaths += `<path class="province-path" d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
         }
         if (p.hub) {
           const [hx, hy] = this.projector.toScreen(p.hub[0], p.hub[1]);
